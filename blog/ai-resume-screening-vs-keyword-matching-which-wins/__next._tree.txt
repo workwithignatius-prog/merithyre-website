@@ -1,0 +1,8 @@
+:HL["/merithyre-website/_next/static/chunks/1-94if77d_2fn.css","style"]
+:HL["/merithyre-website/_next/static/media/GeistMono_Variable.p.2vtemngyy8z-u.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/merithyre-website/_next/static/media/Geist_Variable-s.p.43azbxi7zpibd.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/merithyre-website/_next/static/media/bricolage_grotesque_variable-s.p.2ej1fmte5yjhi.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"ai-resume-screening-vs-keyword-matching-which-wins","s":[]},"h":96,"c":"$Q3"}]]
+1:[["children",{"s":"blog","h":64,"c":"$Q2"}]]
+0:{"b":"u3kc2kOWl9sfMe1i3No_G","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
