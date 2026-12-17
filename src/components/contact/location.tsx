@@ -1,12 +1,16 @@
 import { ArrowUpRight, Clock, Globe2, Mail, MapPin, Navigation, Phone, type LucideIcon } from "lucide-react";
 import { FacebookIcon, LinkedInIcon, XIcon, YouTubeIcon } from "@/components/ui/social-icons";
 import { site } from "@/content/site";
+import { Text, edItem, edList, edText, items } from "@/components/cms/editable";
 
 /*
  * "Where to find us" on the contact page: every way to reach the team, next to a map.
  * The map shows site.contact.address. While that is only the city, it shows the city;
- * add the street line in src/content/site.ts and the pin and directions become exact.
+ * add the street line to the address in the site settings (WordPress) and the pin and directions become exact.
+ * Copy: cms.json pages.contact.location; the contact details come from settings.contact.
  */
+
+const L = "pages.contact.location";
 
 const hasStreet = site.contact.address.length > 1;
 const query = hasStreet ? `MeritHyre, ${site.contact.address.join(", ")}` : site.contact.address.join(", ");
@@ -21,16 +25,18 @@ const socials = [
   { href: site.socials.youtube, label: "YouTube", Icon: YouTubeIcon },
 ];
 
-type Row = { icon: LucideIcon; label: string; value: React.ReactNode; note?: string };
+/** label/note: cms.json paths. list: cms.json path of a list whose items are direct children of the value. */
+type Row = { icon: LucideIcon; label: string; value: React.ReactNode; note?: string; list?: string };
 
 const rows: Row[] = [
   {
     icon: MapPin,
-    label: "Office",
+    label: `${L}.office.label`,
+    list: "settings.contact.address",
     value: (
       <>
-        {site.contact.address.map((line) => (
-          <span key={line} className="block">
+        {items<string>("settings.contact.address").map(([line, i, p]) => (
+          <span key={i} {...edItem(i)} {...edText(p)} className="block">
             {line}
           </span>
         ))}
@@ -40,7 +46,7 @@ const rows: Row[] = [
           rel="noreferrer"
           className="mt-1 inline-flex items-center gap-1 text-sm font-medium text-mh-300 hover:text-mh-200"
         >
-          Open in Google Maps
+          <Text path={`${L}.office.mapsLink`} />
           <ArrowUpRight aria-hidden className="size-3.5" />
         </a>
       </>
@@ -48,26 +54,26 @@ const rows: Row[] = [
   },
   {
     icon: Phone,
-    label: "Phone",
+    label: `${L}.phone.label`,
     value: (
-      <a href={site.contact.phoneHref} className="-my-2 inline-block py-2 hover:text-mh-200">
+      <a href={site.contact.phoneHref} className="-my-2 inline-block py-2 hover:text-mh-200" {...edText("settings.contact.phone")}>
         {site.contact.phone}
       </a>
     ),
-    note: "Call us with any question",
+    note: `${L}.phone.note`,
   },
   {
     icon: Mail,
-    label: "Email",
+    label: `${L}.email.label`,
     value: (
-      <a href={`mailto:${site.contact.email}`} className="-my-2 inline-block break-all py-2 hover:text-mh-200">
+      <a href={`mailto:${site.contact.email}`} className="-my-2 inline-block break-all py-2 hover:text-mh-200" {...edText("settings.contact.email")}>
         {site.contact.email}
       </a>
     ),
-    note: "Product questions, pricing, partnerships, anything else",
+    note: `${L}.email.note`,
   },
-  { icon: Clock, label: "Response time", value: "Within one business day" },
-  { icon: Globe2, label: "Time zone", value: "Pacific Time (PT)" },
+  { icon: Clock, label: `${L}.response.label`, value: <Text path={`${L}.response.value`} /> },
+  { icon: Globe2, label: `${L}.timezone.label`, value: <Text path={`${L}.timezone.value`} /> },
 ];
 
 export function ContactLocation() {
@@ -75,14 +81,14 @@ export function ContactLocation() {
     <section id="location" aria-labelledby="location-title" className="scroll-mt-4 px-5 pb-24 sm:px-6 sm:pb-32">
       <div className="mx-auto max-w-[1100px]">
         <div className="reveal max-w-2xl">
-          <p className="text-[15px] font-medium text-mh-300">Where to find us</p>
-          <h2 id="location-title" className="mt-3 font-display text-[clamp(1.9rem,3.6vw,2.8rem)] font-bold leading-[1.05] tracking-[-0.035em] text-fg">
-            San Jose, California.
-          </h2>
-          <p className="mt-4 text-[17px] leading-relaxed text-muted">
-            Our team is based in San Jose, in the heart of Silicon Valley. Call, email or send a message, and a person gets back to you within one
-            business day.
-          </p>
+          <Text as="p" path={`${L}.eyebrow`} className="text-[15px] font-medium text-mh-300" />
+          <Text
+            as="h2"
+            id="location-title"
+            path={`${L}.title`}
+            className="mt-3 font-display text-[clamp(1.9rem,3.6vw,2.8rem)] font-bold leading-[1.05] tracking-[-0.035em] text-fg"
+          />
+          <Text as="p" path={`${L}.body`} className="mt-4 text-[17px] leading-relaxed text-muted" />
         </div>
 
         <div className="mt-10 grid gap-4 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
@@ -96,15 +102,17 @@ export function ContactLocation() {
                     <span aria-hidden className="absolute left-0 top-4 grid size-10 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-mh-300 group-first:top-0">
                       <r.icon className="size-5" />
                     </span>
-                    {r.label}
+                    <Text path={r.label} />
                   </dt>
-                  <dd className="mt-0.5 text-[16px] font-medium text-fg">{r.value}</dd>
-                  {r.note && <dd className="mt-0.5 text-sm text-muted">{r.note}</dd>}
+                  <dd className="mt-0.5 text-[16px] font-medium text-fg" {...(r.list ? edList(r.list) : {})}>
+                    {r.value}
+                  </dd>
+                  {r.note && <Text as="dd" path={r.note} className="mt-0.5 text-sm text-muted" />}
                 </div>
               ))}
             </dl>
             <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.07] pt-5">
-              <p className="text-sm text-muted">Follow MeritHyre</p>
+              <Text as="p" path={`${L}.follow`} className="text-sm text-muted" />
               <ul className="flex gap-2">
                 {socials.map(({ href, label, Icon }) => (
                   <li key={label}>
@@ -152,8 +160,12 @@ export function ContactLocation() {
                   <MapPin aria-hidden className="size-5" />
                 </span>
                 <div className="min-w-0">
-                  <p className="truncate text-[15px] font-semibold text-fg">MeritHyre</p>
-                  <p className="truncate text-[13px] text-muted">{hasStreet ? site.contact.address.join(", ") : "San Jose, California"}</p>
+                  <Text as="p" path={`${L}.mapCard.name`} className="truncate text-[15px] font-semibold text-fg" />
+                  {hasStreet ? (
+                    <p className="truncate text-[13px] text-muted">{site.contact.address.join(", ")}</p>
+                  ) : (
+                    <Text as="p" path={`${L}.mapCard.place`} className="truncate text-[13px] text-muted" />
+                  )}
                 </div>
               </div>
               <div className="mt-3 grid grid-cols-2 gap-2">
@@ -163,7 +175,7 @@ export function ContactLocation() {
                   rel="noreferrer"
                   className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full bg-mh-400/15 text-[13px] font-medium text-mh-200 ring-1 ring-mh-400/25 transition-colors hover:bg-mh-400/25"
                 >
-                  Open in Maps
+                  <Text path={`${L}.mapCard.open`} />
                   <ArrowUpRight aria-hidden className="size-3.5" />
                 </a>
                 <a
@@ -173,7 +185,7 @@ export function ContactLocation() {
                   className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full bg-white/[0.05] text-[13px] font-medium text-fg ring-1 ring-white/10 transition-colors hover:bg-white/[0.1]"
                 >
                   <Navigation aria-hidden className="size-3.5" />
-                  Directions
+                  <Text path={`${L}.mapCard.directions`} />
                 </a>
               </div>
             </div>

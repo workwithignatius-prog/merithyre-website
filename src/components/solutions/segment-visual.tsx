@@ -2,9 +2,13 @@ import { Check, Lock } from "lucide-react";
 import type { Segment } from "@/content/segments";
 import { stages } from "@/content/pipeline";
 import { cn } from "@/lib/cn";
+import { Text } from "@/components/cms/editable";
 
-/** Illustrative overnight-run card for a segment hero, shown on the brand backdrop. */
-export function SegmentVisual({ visual }: { visual: Segment["visual"] }) {
+/**
+ * Illustrative overnight-run card for a segment hero, shown on the brand backdrop.
+ * The card is sample data (not editable); `caption` is the cms.json path of the note below it.
+ */
+export function SegmentVisual({ visual, caption }: { visual: Segment["visual"]; caption: string }) {
   return (
     <figure>
       <div className="relative overflow-hidden rounded-[28px] border border-white/25 bg-[linear-gradient(150deg,rgb(255_255_255/0.2),rgb(255_255_255/0.06)_45%,rgb(246_183_78/0.16))] p-6 shadow-[0_50px_120px_-50px_rgb(0_0_0/0.9)] backdrop-blur-md sm:p-10">
@@ -41,7 +45,7 @@ export function SegmentVisual({ visual }: { visual: Segment["visual"] }) {
           </div>
         </div>
       </div>
-      <figcaption className="mt-3 text-center text-xs text-white/60">Product preview with sample data</figcaption>
+      <Text as="figcaption" path={caption} className="mt-3 text-center text-xs text-white/60" />
     </figure>
   );
 }

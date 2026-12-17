@@ -790,6 +790,703 @@
         "text": "Start a Free Trial",
         "href": "https://app.merithyre.ai/"
       }
+    },
+    "staffing": {
+      "seo": {
+        "title": "",
+        "description": ""
+      },
+      "card": {
+        "title": "Staffing agencies",
+        "body": "Submit faster. Win more mandates.",
+        "price": "Growth from $449/month · 10 users"
+      },
+      "hero": {
+        "eyebrow": "For staffing agencies",
+        "title": "Submit faster.\nWin more *mandates.*",
+        "body": "MeritHyre runs your first-round pipeline the moment a job order lands. Sourcing, screening and AI interviews happen overnight, so recruiters spend the day submitting, not screening.",
+        "primary": {
+          "text": "Book a demo",
+          "href": "/contact-us/?topic=demo"
+        },
+        "secondary": {
+          "text": "See pricing",
+          "href": "/pricing/"
+        },
+        "points": [
+          "Growth from $449/month · 10 users",
+          "No long-term contract",
+          "Setup in under a day"
+        ],
+        "previewNote": "Product preview with sample data"
+      },
+      "stats": [
+        {
+          "value": "24/7",
+          "label": "AI interviews, nothing to schedule"
+        },
+        {
+          "value": "<1 day",
+          "label": "to set up"
+        },
+        {
+          "value": "0",
+          "label": "CVs read by hand before the shortlist"
+        },
+        {
+          "value": "$45",
+          "label": "per recruiter a month, on Growth with 10 users"
+        }
+      ],
+      "problem": {
+        "eyebrow": "The problem",
+        "title": "Sound familiar? Here's the fix.",
+        "beforeLabel": "Before",
+        "afterLabel": "With MeritHyre",
+        "items": [
+          {
+            "before": "Slow to submit, losing mandates",
+            "beforeBody": "Competitors submit before your recruiters finish reading the brief.",
+            "after": "Submit before the competition calls",
+            "afterBody": "AI scans boards and screens applicants the moment a job order arrives. You review a ranked, interviewed shortlist."
+          },
+          {
+            "before": "Recruiters buried in CVs",
+            "beforeBody": "Half the day goes on CVs that don't meet the brief.",
+            "after": "AI reads every CV. Recruiters review results",
+            "afterBody": "Every applicant is scored against the job criteria. Your team sees a ranked list, not a pile."
+          },
+          {
+            "before": "Scheduling delays lose candidates",
+            "beforeBody": "Back-and-forth on first-round calls lets candidates take other placements.",
+            "after": "Interviews happen on demand",
+            "afterBody": "AI voice and video interviews run 24/7. Candidates finish the same day they apply."
+          }
+        ]
+      },
+      "results": {
+        "eyebrow": "Customers",
+        "title": "In their own words."
+      },
+      "quotes": [
+        {
+          "quote": "Our fill rate went up, client satisfaction went up, and we didn't add a single recruiter. We changed what our recruiters actually spend their time on.",
+          "author": "MD",
+          "company": "Mitchell Recruitment Group"
+        },
+        {
+          "quote": "The Candidate Insights Report is something we now send to clients as standard. No other agency in our market does this.",
+          "author": "Director",
+          "company": "Reynolds Staffing"
+        },
+        {
+          "quote": "I was skeptical AI interviews would work for light industrial roles. Within the first week, candidates were completing them at 10pm and 6am. The pipeline doesn't stop.",
+          "author": "Operations",
+          "company": "FastTrack Staffing"
+        }
+      ],
+      "others": {
+        "eyebrow": "Also built for",
+        "title": "One pipeline.\nEvery kind of hiring team."
+      }
+    },
+    "smbsMidmarket": {
+      "seo": {
+        "title": "",
+        "description": ""
+      },
+      "card": {
+        "title": "SMBs & mid-market",
+        "body": "Enterprise-grade hiring without the budget.",
+        "price": "Growth from $449/month · 25 active jobs"
+      },
+      "hero": {
+        "eyebrow": "For SMBs & mid-market",
+        "title": "Enterprise-grade hiring.\nWithout the enterprise *budget.*",
+        "body": "A two-person HR team can't run 40 open roles by hand. MeritHyre gives lean HR teams the automated pipeline big TA departments spend millions to build.",
+        "primary": {
+          "text": "Book a demo",
+          "href": "/contact-us/?topic=demo"
+        },
+        "secondary": {
+          "text": "See pricing",
+          "href": "/pricing/"
+        },
+        "points": [
+          "Growth from $449/month · 25 active jobs",
+          "No long-term contract",
+          "Setup in under a day"
+        ],
+        "previewNote": "Product preview with sample data"
+      },
+      "stats": [
+        {
+          "value": "Days",
+          "label": "from job post to interviewed shortlist"
+        },
+        {
+          "value": "0",
+          "label": "CVs read by hand"
+        },
+        {
+          "value": "100",
+          "label": "active jobs on the Scale plan"
+        },
+        {
+          "value": "Always",
+          "label": "human approval before anyone advances"
+        }
+      ],
+      "problem": {
+        "eyebrow": "The problem",
+        "title": "Sound familiar? Here's the fix.",
+        "beforeLabel": "Before",
+        "afterLabel": "With MeritHyre",
+        "items": [
+          {
+            "before": "Small HR team, too many open roles",
+            "beforeBody": "Two people can't give 30+ roles the attention they need. The best candidates move on first.",
+            "after": "Scale without new headcount",
+            "afterBody": "Sourcing, screening and first interviews run in parallel across every open role."
+          },
+          {
+            "before": "No time to build a structured process",
+            "beforeBody": "Structured criteria and consistent questions take time you don't have.",
+            "after": "Structure is built in",
+            "afterBody": "MeritHyre drafts JDs, criteria and competency questions from your brief. You review and approve."
+          },
+          {
+            "before": "Candidates wait days to hear back",
+            "beforeBody": "Slow replies and patchy updates hurt your employer brand.",
+            "after": "A professional experience for everyone",
+            "afterBody": "Instant acknowledgment, automated updates and an interview on the candidate's schedule."
+          }
+        ]
+      },
+      "results": {
+        "eyebrow": "Customers",
+        "title": "In their own words."
+      },
+      "quotes": [
+        {
+          "quote": "We were managing 40 roles with 2 people. MeritHyre didn't just help. It changed what those 2 people could actually accomplish in a week.",
+          "author": "HR Director",
+          "company": "Kellerton Logistics"
+        },
+        {
+          "quote": "The AI interviews were better than our manual first-round calls. More consistent questions, better scoring, full transcript. Our hiring manager stopped asking for phone screens.",
+          "author": "Head of People",
+          "company": "Meridian Tech"
+        },
+        {
+          "quote": "Setup was genuinely under a day. Connected our ATS, configured two roles, and had a ranked shortlist by the next morning. I didn't expect it to be that fast.",
+          "author": "HR Manager",
+          "company": "Crestview Solutions"
+        }
+      ],
+      "others": {
+        "eyebrow": "Also built for",
+        "title": "One pipeline.\nEvery kind of hiring team."
+      }
+    },
+    "enterprise": {
+      "seo": {
+        "title": "",
+        "description": ""
+      },
+      "card": {
+        "title": "Enterprise",
+        "body": "Scale hiring volume, not headcount.",
+        "price": "Custom, from $2,499/month · 1-hour SLA"
+      },
+      "hero": {
+        "eyebrow": "For enterprise TA",
+        "title": "Scale hiring volume.\nNot hiring *headcount.*",
+        "body": "An AI-native pipeline that absorbs volume without sacrificing consistency, compliance or candidate experience.",
+        "primary": {
+          "text": "Book a demo",
+          "href": "/contact-us/?topic=demo"
+        },
+        "secondary": {
+          "text": "See pricing",
+          "href": "/pricing/"
+        },
+        "points": [
+          "Custom, from $2,499/month · 1-hour SLA",
+          "Annual contract, custom terms",
+          "Setup in under a day"
+        ],
+        "previewNote": "Product preview with sample data"
+      },
+      "stats": [
+        {
+          "value": "100%",
+          "label": "of evaluations in the audit trail"
+        },
+        {
+          "value": "0",
+          "label": "auto-advancements without approval"
+        },
+        {
+          "value": "Hours",
+          "label": "from job post to ranked shortlist"
+        },
+        {
+          "value": "Always",
+          "label": "a human at every gate"
+        }
+      ],
+      "problem": {
+        "eyebrow": "The problem",
+        "title": "Sound familiar? Here's the fix.",
+        "beforeLabel": "Before",
+        "afterLabel": "With MeritHyre",
+        "items": [
+          {
+            "before": "TA capacity can't match hiring volume",
+            "beforeBody": "New headcount needs budget cycles while the business wants 3× the roles.",
+            "after": "AI absorbs the volume",
+            "afterBody": "Sourcing, screening and first-round interviews run in parallel on every role, with no recruiter needed until the shortlist."
+          },
+          {
+            "before": "Compliance is an afterthought",
+            "beforeBody": "“It depends who screened them” isn't defensible under NYC LL144.",
+            "after": "Compliance is the architecture",
+            "afterBody": "Every score documented, every threshold set by your team, every evaluation reviewable in Hybrid Mode."
+          },
+          {
+            "before": "Inconsistent experience at scale",
+            "beforeBody": "Different teams, different processes, different standards.",
+            "after": "One standard, every hire",
+            "afterBody": "The same structured process and communication for every candidate, on every team."
+          }
+        ]
+      },
+      "results": {
+        "eyebrow": "Customers",
+        "title": "In their own words."
+      },
+      "quotes": [
+        {
+          "quote": "Our legal team asked us to demonstrate how AI is used in our hiring process. The MeritHyre audit trail answered every question. Nothing was opaque.",
+          "author": "VP Talent Acquisition",
+          "company": "Northway Financial"
+        },
+        {
+          "quote": "We went from 6 rounds of manual screening per role to: AI handles 4, recruiter reviews 1. Time-to-offer dropped by more than half.",
+          "author": "Director TA",
+          "company": "Verano Group"
+        },
+        {
+          "quote": "The thing I didn't expect was how much our hiring managers liked it. They get a structured report with transcript and scores instead of 'I think they seemed good'.",
+          "author": "CHRO",
+          "company": "Meridian Health"
+        }
+      ],
+      "others": {
+        "eyebrow": "Also built for",
+        "title": "One pipeline.\nEvery kind of hiring team."
+      }
+    },
+    "startups": {
+      "seo": {
+        "title": "",
+        "description": ""
+      },
+      "card": {
+        "title": "Startups",
+        "body": "Hire well before your first recruiter.",
+        "price": "Starter from $149/month · cancel any time"
+      },
+      "hero": {
+        "eyebrow": "For startups",
+        "title": "Hire well.\nBefore you have a *recruiter.*",
+        "body": "Need 15 hires in 90 days and no recruiter? MeritHyre runs the whole pipeline, so founders can focus on the company, not the process.",
+        "primary": {
+          "text": "Book a demo",
+          "href": "/contact-us/?topic=demo"
+        },
+        "secondary": {
+          "text": "See pricing",
+          "href": "/pricing/"
+        },
+        "points": [
+          "Starter from $149/month · cancel any time",
+          "No long-term contract",
+          "Setup in under a day"
+        ],
+        "previewNote": "Product preview with sample data"
+      },
+      "stats": [
+        {
+          "value": "Days",
+          "label": "from job post to interviewed shortlist"
+        },
+        {
+          "value": "$149",
+          "label": "a month on Starter, no per-role fees"
+        },
+        {
+          "value": "0",
+          "label": "CVs read by hand"
+        },
+        {
+          "value": "<1 day",
+          "label": "to set up"
+        }
+      ],
+      "problem": {
+        "eyebrow": "The problem",
+        "title": "Sound familiar? Here's the fix.",
+        "beforeLabel": "Before",
+        "afterLabel": "With MeritHyre",
+        "items": [
+          {
+            "before": "No recruiter, no process, no time",
+            "beforeBody": "Founders interview everyone and every hire is a one-off.",
+            "after": "A full pipeline from day one",
+            "afterBody": "MeritHyre writes the JD, screens applicants, runs first interviews and delivers a ranked shortlist."
+          },
+          {
+            "before": "Slow hiring stalls growth",
+            "beforeBody": "Every day a key role sits open, the product and pipeline slow down.",
+            "after": "Candidates before you hit publish",
+            "afterBody": "AI starts sourcing the moment you open a role. You review a shortlist, not an inbox."
+          },
+          {
+            "before": "You can't afford a bad hire",
+            "beforeBody": "At 20 people, one bad hire is 5% of the company.",
+            "after": "Structured evaluation, every time",
+            "afterBody": "Competency-based questions, the same criteria for everyone, and a full report on every candidate."
+          }
+        ]
+      },
+      "results": {
+        "eyebrow": "Customers",
+        "title": "In their own words."
+      },
+      "quotes": [
+        {
+          "quote": "We needed to go from 40 to 55 people in three months. I was doing every first-round interview myself. MeritHyre took that off my plate completely.",
+          "author": "CEO",
+          "company": "Vertal AI"
+        },
+        {
+          "quote": "The first week, I got a ranked shortlist of 8 candidates with full transcripts and competency scores. I spent 20 minutes reviewing it and scheduled final interviews. That was the whole process.",
+          "author": "COO",
+          "company": "Stackwise"
+        },
+        {
+          "quote": "Setup on a Sunday afternoon. First AI interviews completed by Monday morning. I wasn't expecting it to work that fast.",
+          "author": "Founder",
+          "company": "Helix Labs"
+        }
+      ],
+      "others": {
+        "eyebrow": "Also built for",
+        "title": "One pipeline.\nEvery kind of hiring team."
+      }
+    },
+    "about": {
+      "seo": {
+        "title": "",
+        "description": ""
+      },
+      "hero": {
+        "eyebrow": "About MeritHyre",
+        "title": "Built by recruiters.\n*Not by engineers.*",
+        "body": "MeritHyre was founded by a team that spent 20 years running a staffing and recruiting agency. We lived the problem before we built the solution."
+      },
+      "stats": [
+        {
+          "value": "20 yrs",
+          "label": "running a staffing and recruiting agency"
+        },
+        {
+          "value": "6 of 7",
+          "label": "pipeline stages run by AI"
+        },
+        {
+          "value": "1",
+          "label": "decision that's always yours"
+        }
+      ],
+      "origin": {
+        "eyebrow": "Our origin",
+        "title": "We didn't read about the problem. We lived it.",
+        "paragraphs": [
+          "Drowning in applications. Inconsistent screening. Endless scheduling. First-round interviews that should have been automated years ago. We spent two decades inside that problem before writing a line of code.",
+          "We know how staffing firms think and how HR teams work. We know what hiring means at 2am on a Tuesday, when a client is waiting on a submission and the application pile hasn't been touched."
+        ],
+        "quote": "Our product decisions come from recruiters who have felt the pain, not product managers who have read about it."
+      },
+      "mission": {
+        "eyebrow": "Our mission",
+        "title": "Make the decision.\nNot the process.",
+        "body": "Recruiters spend most of their day on work that needs no judgment: reading CVs, writing screening questions, scheduling calls, running first rounds, comparing notes. MeritHyre handles all of it, so your team gets back the work that matters: assessing people, building relationships and making smart decisions."
+      },
+      "category": {
+        "eyebrow": "Our category",
+        "title": "We're not an ATS. Keep yours.",
+        "body": "MeritHyre is a recruitment automation platform: the layer between your job boards and your ATS that does the sourcing, screening, interviewing and reporting at machine speed.",
+        "from": {
+          "label": "Job boards",
+          "value": "LinkedIn · Indeed · more"
+        },
+        "to": {
+          "label": "Your ATS",
+          "value": "Any ATS, CRM or HRIS"
+        }
+      },
+      "principles": {
+        "eyebrow": "What we believe",
+        "title": "The principles we build by.",
+        "items": [
+          {
+            "title": "Humans always make the call",
+            "body": "AI handles the pipeline. Your team decides who advances. The shortlist gate is hardcoded and the audit trail is permanent."
+          },
+          {
+            "title": "AI-native, not AI-added",
+            "body": "Most recruiting tools were built in 2015 and added AI in 2023. We started with AI as the operating model."
+          },
+          {
+            "title": "Credibility over claims",
+            "body": "We don't claim to eliminate bias or publish numbers we can't back up. If we can't show it in a live demo, it's not on our platform."
+          },
+          {
+            "title": "Compliance is architecture",
+            "body": "Built for NYC LL144 from day one. Every score is auditable and every threshold is yours."
+          },
+          {
+            "title": "Operator mindset",
+            "body": "We're not here to replace recruiters. We give them the infrastructure to do their best work at scale."
+          }
+        ],
+        "card": {
+          "title": "Hold us to it.",
+          "body": "Every principle here is something we can show you on one of your real roles.",
+          "button": {
+            "text": "Book a demo",
+            "href": "/contact-us/?topic=demo"
+          }
+        }
+      },
+      "cta": {
+        "title": "Start hiring.\nToday.",
+        "body": "A 30-minute demo on a real role, from job post to AI-interviewed shortlist.",
+        "primary": {
+          "text": "Book a demo",
+          "href": "/contact-us/?topic=demo"
+        },
+        "secondary": {
+          "text": "See pricing",
+          "href": "/pricing/"
+        }
+      }
+    },
+    "contact": {
+      "seo": {
+        "title": "",
+        "description": ""
+      },
+      "hero": {
+        "eyebrow": "Contact",
+        "title": "*Let's talk.*",
+        "body": "Book a demo, ask a product question or talk partnerships. We're a small team and we respond to everything."
+      },
+      "options": [
+        {
+          "icon": "demo",
+          "title": "Book a live demo",
+          "body": "30 minutes. A real role. The full pipeline, from job post to Insights Report.",
+          "link": {
+            "text": "Use the form",
+            "href": "#form"
+          }
+        },
+        {
+          "icon": "email",
+          "title": "Email",
+          "body": "Product questions, pricing, partnerships, anything else."
+        },
+        {
+          "icon": "phone",
+          "title": "Phone",
+          "body": "Call us with any question."
+        },
+        {
+          "icon": "office",
+          "title": "Office",
+          "link": {
+            "text": "See where we are",
+            "href": "#location"
+          }
+        }
+      ],
+      "form": {
+        "title": "Send us a message",
+        "body": "We respond within one business day.",
+        "fields": {
+          "name": {
+            "label": "Name",
+            "placeholder": "Jordan Ortiz"
+          },
+          "company": {
+            "label": "Company",
+            "placeholder": "Acme Staffing"
+          },
+          "email": {
+            "label": "Work email",
+            "placeholder": "jordan@acme.com"
+          },
+          "phone": {
+            "label": "Phone",
+            "placeholder": "(555) 010-0000"
+          }
+        },
+        "topicLabel": "What can we help with?",
+        "topics": {
+          "demo": "Book a live demo",
+          "product": "Product question",
+          "pricing": "Pricing",
+          "partnership": "Partnerships",
+          "careers": "Careers",
+          "other": "Something else"
+        },
+        "messageLabel": "Message",
+        "messageOptional": "(optional)",
+        "messagePlaceholder": "Tell us about your roles and hiring volume.",
+        "button": "Send message",
+        "sending": "Sending…",
+        "errors": {
+          "name": "Please add your name.",
+          "company": "Please add your company.",
+          "email": "Please use a valid work email.",
+          "phone": "Please add a valid phone number.",
+          "form": "Something went wrong. Please email support@merithyre.ai or call 650-374-4160."
+        },
+        "success": {
+          "title": "Thanks, {name}.",
+          "body": "We'll get back to you within one business day."
+        }
+      },
+      "location": {
+        "eyebrow": "Where to find us",
+        "title": "San Jose, California.",
+        "body": "Our team is based in San Jose, in the heart of Silicon Valley. Call, email or send a message, and a person gets back to you within one business day.",
+        "office": {
+          "label": "Office",
+          "mapsLink": "Open in Google Maps"
+        },
+        "phone": {
+          "label": "Phone",
+          "note": "Call us with any question"
+        },
+        "email": {
+          "label": "Email",
+          "note": "Product questions, pricing, partnerships, anything else"
+        },
+        "response": {
+          "label": "Response time",
+          "value": "Within one business day"
+        },
+        "timezone": {
+          "label": "Time zone",
+          "value": "Pacific Time (PT)"
+        },
+        "follow": "Follow MeritHyre",
+        "mapCard": {
+          "name": "MeritHyre",
+          "place": "San Jose, California",
+          "open": "Open in Maps",
+          "directions": "Directions"
+        }
+      },
+      "steps": {
+        "eyebrow": "What happens next",
+        "title": "From hello to your first shortlist.",
+        "items": [
+          {
+            "title": "We reply within one business day",
+            "body": "Someone from our team gets back to you to answer your questions and set up a time."
+          },
+          {
+            "title": "A 30-minute live demo on your role",
+            "body": "Bring a role you're hiring for. We run it through the full pipeline, from job post to Insights Report."
+          },
+          {
+            "title": "Start free, or pick a plan",
+            "body": "Start with $10 in free credit, or go straight to a plan. Cancel any time."
+          }
+        ]
+      },
+      "routes": {
+        "eyebrow": "Who should I talk to?",
+        "title": "Pick the right team. Get the right answer.",
+        "items": [
+          {
+            "icon": "sales",
+            "title": "Sales and demos",
+            "body": "See MeritHyre on a real role, get a quote or talk through plans for your team.",
+            "topic": "demo",
+            "cta": "Book a demo"
+          },
+          {
+            "icon": "support",
+            "title": "Customer support",
+            "body": "Already using MeritHyre? Sign in to the app, or email support@merithyre.ai and we'll help.",
+            "topic": "",
+            "cta": "Email support",
+            "signIn": "Sign in"
+          },
+          {
+            "icon": "partners",
+            "title": "Partnerships",
+            "body": "ATS, job board, staffing network or reseller? Let's see how we can work together.",
+            "topic": "partnership",
+            "cta": "Talk partnerships"
+          },
+          {
+            "icon": "careers",
+            "title": "Careers",
+            "body": "We're a small team. Tell us about yourself and what you'd like to work on.",
+            "topic": "careers",
+            "cta": "Get in touch"
+          }
+        ]
+      },
+      "faqHeading": {
+        "eyebrow": "FAQ",
+        "title": "Before you reach out.",
+        "body": "Quick answers to what people ask us most. Anything else, just send it over."
+      },
+      "faq": [
+        {
+          "q": "How quickly will you get back to me?",
+          "a": "Within one business day. For anything urgent, call us on 650-374-4160."
+        },
+        {
+          "q": "What happens in the demo?",
+          "a": "It takes 30 minutes. Bring a role you're hiring for and we'll run it through MeritHyre live: sourcing, screening, ranking and the AI interview, through to the Insights Report your team reviews."
+        },
+        {
+          "q": "Can I try MeritHyre without a call?",
+          "a": "Yes. Every new account gets $10 in free credit to spend on any feature. Sign up with your work email and click the verification link we send."
+        },
+        {
+          "q": "Does it work with our ATS?",
+          "a": "Yes. MeritHyre works with any ATS, CRM, HRIS or other tool you already use, or runs on its own. Setup takes under a day."
+        },
+        {
+          "q": "How much does it cost?",
+          "a": "Plans start at $149 a month, or $119 a month billed annually, with no per-role or per-hire fees. Enterprise starts at $2,499 a month. See the pricing page for every plan."
+        },
+        {
+          "q": "I'm already a customer. Where do I get help?",
+          "a": "Sign in to the MeritHyre app, or email support@merithyre.ai or call 650-374-4160. We answer support requests within one business day."
+        }
+      ]
     }
   }
 }
