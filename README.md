@@ -4,8 +4,9 @@ Files for a free, in-browser test of the MeritHyre CMS with WordPress Playground
 
 Open: https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/workwithignatius-prog/merithyre-website/cms-demo/blueprint.json
 
-It installs WordPress, Secure Custom Fields and the MeritHyre CMS plugin, imports the website's blog posts
-and legal pages, and adds three logins:
+It installs WordPress and the MeritHyre CMS plugin, imports the website's blog posts and legal pages,
+opens the "Edit website" screen (click any text, button or picture on the page to change it) and adds
+three logins:
 
 | Login | Password | Role |
 |---|---|---|

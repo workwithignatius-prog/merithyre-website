@@ -2,10 +2,10 @@
   "$schema": "https://playground.wordpress.net/blueprint-schema.json",
   "meta": {
     "title": "MeritHyre CMS demo",
-    "description": "WordPress with the MeritHyre CMS plugin and the website's content, for trying the editor.",
+    "description": "WordPress with the MeritHyre CMS plugin and the website's content, for trying the visual editor.",
     "author": "MeritHyre"
   },
-  "landingPage": "/wp-admin/",
+  "landingPage": "/wp-admin/admin.php?page=mh-editor",
   "preferredVersions": {
     "php": "8.3",
     "wp": "latest"
@@ -17,13 +17,6 @@
       "options": {
         "blogname": "MeritHyre CMS (demo)",
         "permalink_structure": "/%postname%/"
-      }
-    },
-    {
-      "step": "installPlugin",
-      "pluginData": {
-        "resource": "wordpress.org/plugins",
-        "slug": "secure-custom-fields"
       }
     },
     {
