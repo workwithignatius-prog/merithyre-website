@@ -292,7 +292,11 @@
           "Email support, 48-hour SLA (business hours)"
         ],
         "tag": "",
-        "featured": false
+        "featured": false,
+        "cta": {
+          "text": "Get started",
+          "href": "https://app.merithyre.ai/"
+        }
       },
       {
         "id": "growth",
@@ -312,7 +316,11 @@
           "3 phone numbers",
           "1 native ATS connector with two-way sync",
           "Priority email support, 24-hour SLA"
-        ]
+        ],
+        "cta": {
+          "text": "Get started",
+          "href": "https://app.merithyre.ai/"
+        }
       },
       {
         "id": "scale",
@@ -332,7 +340,11 @@
           "Dedicated email support, 4-hour SLA"
         ],
         "tag": "",
-        "featured": false
+        "featured": false,
+        "cta": {
+          "text": "Get started",
+          "href": "https://app.merithyre.ai/"
+        }
       }
     ],
     "enterprise": {
@@ -347,7 +359,14 @@
         "Signed DPA and MSA available",
         "White-glove onboarding",
         "Priority support, 1-hour SLA"
-      ]
+      ],
+      "priceLabel": "Custom",
+      "fromLabel": "From",
+      "terms": "/ month · annual contract",
+      "cta": {
+        "text": "Talk to sales",
+        "href": "/contact-us/?topic=demo&plan=enterprise"
+      }
     },
     "addOns": [
       {
@@ -404,6 +423,52 @@
         "q": "How long does setup take?",
         "a": "Under a day. Connect your ATS (or don't), configure a role, and the pipeline starts working right away."
       }
+    ],
+    "trial": {
+      "name": "Free Trial",
+      "tag": "$10 free credit",
+      "blurb": "Get $10 in free credit and spend it on any feature, on your own real roles.",
+      "price": "$0",
+      "unit": "to start",
+      "meterLabel": "Free credit",
+      "meterNote": "Spend it on sourcing, screening or interviews",
+      "cta": {
+        "text": "Start a Free Trial",
+        "href": "https://app.merithyre.ai/"
+      }
+    },
+    "billing": {
+      "monthly": "Monthly",
+      "annual": "Annual",
+      "save": "Save 20%"
+    },
+    "labels": {
+      "perMonth": "/ month",
+      "fits": "Fits your desk",
+      "billedYearly": "billed once a year",
+      "youSave": "You save",
+      "aYear": "a year",
+      "billedMonthly": "Billed monthly, cancel any time",
+      "or": "or",
+      "billedAnnually": "/ month billed annually",
+      "addOnPeriod": "per month"
+    },
+    "slider": {
+      "question": "How many recruiters on your desk?",
+      "users": "users",
+      "recommended": "Recommended:",
+      "billedMonthly": "Billed monthly",
+      "billedAnnually": "Billed annually",
+      "upTo": "up to",
+      "about": "about",
+      "perRecruiter": "per recruiter",
+      "enterpriseNote": "/ month · unlimited users and jobs"
+    },
+    "notes": [
+      "Prices in USD",
+      "Annual billing saves about 20%",
+      "No per-role or per-hire fees",
+      "$10 free credit to start"
     ]
   },
   "testimonials": [
@@ -652,6 +717,90 @@
       "secondary": {
         "text": "Read the blog",
         "href": "/blog/"
+      }
+    },
+    "pricing": {
+      "seo": {
+        "title": "",
+        "description": ""
+      },
+      "hero": {
+        "eyebrow": "Pricing",
+        "title": "Simple pricing.\n*Serious hiring.*",
+        "intro": "Every plan includes the full AI pipeline. Pay monthly or save 20% annually, with no per-role fees."
+      },
+      "addOns": {
+        "eyebrow": "Monthly add-ons",
+        "title": "Need more? Add it to any plan.",
+        "body": "Top up messages, minutes or AI tokens without changing plans. Add-ons renew with your subscription, and you can add or remove them in the app."
+      },
+      "everyPlan": {
+        "eyebrow": "Every plan",
+        "title": "The whole pipeline. On every plan.",
+        "items": [
+          {
+            "title": "AI sourcing",
+            "body": "Boards scanned and JD drafted for you",
+            "icon": "sourcing"
+          },
+          {
+            "title": "Screening & ranking",
+            "body": "Your criteria, applied to everyone",
+            "icon": "screening"
+          },
+          {
+            "title": "AI interviews",
+            "body": "Voice, video or text, any hour",
+            "icon": "interviews"
+          },
+          {
+            "title": "Insights Reports",
+            "body": "Transcript, scores, strengths, gaps",
+            "icon": "reports"
+          },
+          {
+            "title": "Human approval gate",
+            "body": "Nothing advances without you",
+            "icon": "approval"
+          },
+          {
+            "title": "Audit trail",
+            "body": "Every score and decision logged",
+            "icon": "audit"
+          }
+        ]
+      },
+      "faq": {
+        "eyebrow": "FAQ",
+        "title": "Pricing questions, answered.",
+        "body": "Anything else? We're a small team and we reply within one business day."
+      },
+      "cta": {
+        "title": "Make the decision.\nNot the process.",
+        "body": "See MeritHyre run one of your real roles in a 30-minute live demo. No setup. No commitment.",
+        "primary": {
+          "text": "Book a demo",
+          "href": "/contact-us/?topic=demo"
+        },
+        "secondary": {
+          "text": "See pricing",
+          "href": "/pricing/"
+        }
+      }
+    },
+    "startFreeTrial": {
+      "seo": {
+        "title": "",
+        "description": ""
+      },
+      "hero": {
+        "eyebrow": "Free trial",
+        "title": "Taking you to MeritHyre…",
+        "body": "Get $10 in free credit to spend on any feature. If nothing happens, use the button below."
+      },
+      "button": {
+        "text": "Start a Free Trial",
+        "href": "https://app.merithyre.ai/"
       }
     }
   }
