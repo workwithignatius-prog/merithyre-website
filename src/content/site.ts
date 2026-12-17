@@ -87,4 +87,5 @@ export const site = {
 } as const;
 
 // Only NYC Local Law 144 applies today; add others here as they come into scope.
-export const regulations = [{ name: "NYC Local Law 144", detail: "Automated employment decision tools" }] as const;
+/** Same list as the compliance section (editable there). */
+export const regulations = cms.shared.compliance.regulations;
