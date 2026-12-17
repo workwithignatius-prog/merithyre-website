@@ -1,0 +1,41 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "meta": {
+    "title": "MeritHyre CMS demo",
+    "description": "WordPress with the MeritHyre CMS plugin and the website's content, for trying the editor.",
+    "author": "MeritHyre"
+  },
+  "landingPage": "/wp-admin/",
+  "preferredVersions": {
+    "php": "8.3",
+    "wp": "latest"
+  },
+  "login": true,
+  "steps": [
+    {
+      "step": "setSiteOptions",
+      "options": {
+        "blogname": "MeritHyre CMS (demo)",
+        "permalink_structure": "/%postname%/"
+      }
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "wordpress.org/plugins",
+        "slug": "secure-custom-fields"
+      }
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/workwithignatius-prog/merithyre-website/cms-demo/merithyre-cms.zip"
+      }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php\nrequire '/wordpress/wp-load.php';\n// MeritHyre CMS demo setup (WordPress Playground): import the website content and add demo logins.\ndefine( 'MH_CMS_IMPORTING', true );\nrequire_once ABSPATH . 'wp-admin/includes/media.php';\nrequire_once ABSPATH . 'wp-admin/includes/file.php';\nrequire_once ABSPATH . 'wp-admin/includes/image.php';\nadd_filter( 'intermediate_image_sizes_advanced', '__return_empty_array' ); // Faster in the browser.\nupdate_option( 'mh_publish', array( 'site_url' => 'https://workwithignatius-prog.github.io/merithyre-website' ) );\n$log = array();\nmh_starter_remove_samples( $log );\n$done = array();\nforeach ( mh_starter_steps() as $step ) {\n\t'page' === $step[0] ? mh_starter_import_page( $step[1] ) : mh_starter_import_post( $step[1] );\n\t$done[] = $step[0] . ':' . $step[1];\n}\nupdate_option( 'mh_starter_done', $done, false );\nupdate_option( 'mh_starter_published', 1, false );\nforeach ( array(\n\tarray( 'marketing', 'marketing-demo', 'mh_marketing', 'Maya (Marketing demo)' ),\n\tarray( 'sales', 'sales-demo', 'mh_sales', 'Sam (Sales demo)' ),\n) as $u ) {\n\tif ( ! username_exists( $u[0] ) ) {\n\t\twp_insert_user( array( 'user_login' => $u[0], 'user_pass' => $u[1], 'role' => $u[2], 'display_name' => $u[3], 'user_email' => $u[0] . '@example.com' ) );\n\t}\n}\necho count( $done ) . \" items imported\\n\";\n"
+    }
+  ]
+}
