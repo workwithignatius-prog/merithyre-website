@@ -1,12 +1,11 @@
 import { Check } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 import { site } from "@/content/site";
+import { Text, get, link, type ContentLink } from "@/components/cms/editable";
 
 type Props = {
-  title?: React.ReactNode;
-  body?: string;
-  /** Second button; defaults to the pricing page. */
-  secondary?: { href: string; label: string };
+  /** cms.json path of { title, body, primary, secondary }. Defaults to the shared band. */
+  path?: string;
 };
 
 const picks = [
@@ -39,38 +38,28 @@ function ShortlistStack() {
   );
 }
 
-export function CtaBand({
-  title = (
-    <>
-      Make the decision.
-      <br />
-      Not the process.
-    </>
-  ),
-  body = "See MeritHyre run one of your real roles in a 30-minute live demo. No setup. No commitment.",
-  secondary = { href: "/pricing/", label: "See pricing" },
-}: Props) {
+export function CtaBand({ path = "shared.cta" }: Props) {
+  const secondary = get<ContentLink>(`${path}.secondary`);
   return (
     <section className="px-5 py-14 sm:px-6 sm:py-20">
       <div className="reveal bg-backdrop relative mx-auto max-w-[1180px] overflow-hidden rounded-[32px] px-6 py-16 sm:px-14 sm:py-20">
         <div aria-hidden className="absolute inset-0 bg-[linear-gradient(100deg,rgb(9_9_10/0.55)_0%,rgb(9_9_10/0.16)_55%,transparent_100%)]" />
         <ShortlistStack />
         <div className="relative max-w-2xl">
-          <h2 className="font-display text-[clamp(2.3rem,5vw,4rem)] font-bold leading-[0.98] tracking-[-0.04em] text-white">{title}</h2>
-          <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-white/80">{body}</p>
+          <Text
+            as="h2"
+            rich
+            path={`${path}.title`}
+            className="font-display text-[clamp(2.3rem,5vw,4rem)] font-bold leading-[0.98] tracking-[-0.04em] text-white"
+          />
+          <Text as="p" path={`${path}.body`} className="mt-5 max-w-xl text-[17px] leading-relaxed text-white/80" />
           <div className="mt-9 flex flex-wrap gap-3">
-            <ButtonLink href={site.demoHref} size="lg" arrow>
-              Book a demo
-            </ButtonLink>
+            <ButtonLink {...link(`${path}.primary`)} size="lg" arrow />
             {secondary.href === site.trialHref ? (
               // The free trial is always amber.
-              <ButtonLink href={secondary.href} size="lg" variant="sun">
-                {secondary.label}
-              </ButtonLink>
+              <ButtonLink {...link(`${path}.secondary`)} size="lg" variant="sun" />
             ) : (
-              <ButtonLink href={secondary.href} size="lg" variant="secondary" className="border-white/30 bg-black/20 backdrop-blur-sm">
-                {secondary.label}
-              </ButtonLink>
+              <ButtonLink {...link(`${path}.secondary`)} size="lg" variant="secondary" className="border-white/30 bg-black/20 backdrop-blur-sm" />
             )}
           </div>
         </div>

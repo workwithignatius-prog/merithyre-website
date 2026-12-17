@@ -15,20 +15,17 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { Glow } from "@/components/ui/decor";
 import { SolutionsChips } from "@/components/sections/heading-chips";
 import { JsonLd } from "@/components/seo/json-ld";
-import { homeQuotes } from "@/content/testimonials";
 import { enterprisePlan, paidPlans, trialPlan } from "@/content/pricing";
 import { site } from "@/content/site";
-import { pageMetadata } from "@/lib/metadata";
+import { cmsMetadata, cmsSeo } from "@/lib/metadata";
 import { graph, organizationId, organizationSchema, webPageSchema, websiteSchema } from "@/lib/schema";
 import { usps } from "@/content/usps";
 import { EditPage } from "@/components/cms/editable";
 
-export const metadata: Metadata = pageMetadata({
-  title: "MeritHyre | AI Recruitment Automation Platform",
-  absoluteTitle: true,
-  description: site.description,
-  path: "/",
-});
+const seoDefaults = { title: "MeritHyre | AI Recruitment Automation Platform", description: site.description };
+const seo = cmsSeo("pages.home", seoDefaults);
+
+export const metadata: Metadata = cmsMetadata("pages.home", { ...seoDefaults, absoluteTitle: true, path: "/" });
 
 export default function HomePage() {
   return (
@@ -37,7 +34,7 @@ export default function HomePage() {
         data={graph(
           organizationSchema(),
           websiteSchema(),
-          webPageSchema({ path: "/", name: "MeritHyre | AI Recruitment Automation Platform", description: site.description }),
+          webPageSchema({ path: "/", name: seo.title, description: seo.description }),
           {
             "@type": "SoftwareApplication",
             "@id": `${site.url}/#software`,
@@ -88,12 +85,7 @@ export default function HomePage() {
       <section className="relative px-5 py-14 sm:px-6 sm:py-20">
         <div className="relative mx-auto max-w-[1180px]">
           <Glow color="amber" className="-right-40 top-10 h-[420px] w-[560px]" />
-          <SectionHeading
-            decor={<SolutionsChips />}
-            eyebrow="Solutions"
-            title="Built for teams that hire seriously."
-            body="Same pipeline, tuned to how your team hires."
-          />
+          <SectionHeading decor={<SolutionsChips />} path="pages.home.solutions" />
           <div className="mt-14">
             <SegmentCards />
           </div>
@@ -102,16 +94,13 @@ export default function HomePage() {
 
       <Integrations />
 
-      <Testimonials eyebrow="Results" title="Recruiting teams that made the switch." items={homeQuotes} />
+      <Testimonials heading="pages.home.results" items="testimonials" />
 
       <FreeTrial />
       <FounderNote />
       <Compliance />
       <LatestPosts />
-      <CtaBand
-        body="See MeritHyre run one of your real roles in a 30-minute live demo, or try it yourself with $10 in free credit."
-        secondary={{ href: site.trialHref, label: "Start a Free Trial" }}
-      />
+      <CtaBand path="pages.home.cta" />
     </>
   );
 }

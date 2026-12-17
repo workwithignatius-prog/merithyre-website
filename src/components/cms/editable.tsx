@@ -28,6 +28,16 @@ export function get<T = unknown>(path: string): T {
 
 export const text = (path: string) => get<string>(path);
 
+/** True when cms.json has a (non-empty) value at path. */
+export function has(path: string): boolean {
+  try {
+    const v = get(path);
+    return v !== "" && v !== null && v !== undefined;
+  } catch {
+    return false;
+  }
+}
+
 /** Marker props, for elements that are not rendered with the components below. */
 export const edText = (path: string) => ({ "data-mh": path });
 export const edRich = (path: string) => ({ "data-mh": path, "data-mh-rich": "" });

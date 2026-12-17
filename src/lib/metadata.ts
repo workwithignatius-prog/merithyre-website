@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { site } from "@/content/site";
+import { get } from "@/components/cms/editable";
 
 /** Static share image (public/og.png, 1200×630). Static file = no trailing-slash redirect for crawlers. */
 export const ogImage = {
@@ -43,4 +44,26 @@ export function pageMetadata({
     },
     twitter: { card: "summary_large_image", site: "@merithyre", title: ogTitle, description, images: [ogImage.url] },
   };
+}
+
+/**
+ * pageMetadata() with the search title and description the team can set for the page in
+ * "Edit website" > Page settings (cms.json <page>.seo). Empty fields fall back to the defaults.
+ */
+export function cmsMetadata(
+  page: string,
+  defaults: { title: string; description: string; path: string; absoluteTitle?: boolean },
+): Metadata {
+  const seo = get<{ title?: string; description?: string }>(`${page}.seo`);
+  return pageMetadata({
+    ...defaults,
+    title: seo.title?.trim() || defaults.title,
+    description: seo.description?.trim() || defaults.description,
+  });
+}
+
+/** The page's search title/description as cmsMetadata() resolves them (for JSON-LD). */
+export function cmsSeo(page: string, defaults: { title: string; description: string }) {
+  const seo = get<{ title?: string; description?: string }>(`${page}.seo`);
+  return { title: seo.title?.trim() || defaults.title, description: seo.description?.trim() || defaults.description };
 }

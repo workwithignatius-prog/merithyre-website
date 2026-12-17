@@ -1,5 +1,6 @@
 import type { Quote } from "@/content/testimonials";
 import { cn } from "@/lib/cn";
+import { Text, edItem, edList, items as listAt } from "@/components/cms/editable";
 
 type Tone = "dark" | "light";
 
@@ -20,7 +21,7 @@ function QuoteMark({ className }: { className?: string }) {
   );
 }
 
-function Attribution({ q, className, onColor }: { q: Quote; className?: string; onColor: "dark" | "light" | "gradient" }) {
+function Attribution({ q, p, className, onColor }: { q: Quote; p: string; className?: string; onColor: "dark" | "light" | "gradient" }) {
   return (
     <figcaption className={cn("flex items-center gap-3", className)}>
       <span
@@ -32,21 +33,23 @@ function Attribution({ q, className, onColor }: { q: Quote; className?: string; 
         {initials(q.company && !/company$/i.test(q.company) ? q.company : q.author)}
       </span>
       <span className="text-sm">
-        <span className={cn("block font-medium", onColor === "light" ? "text-ink" : "text-white")}>{q.author}</span>
+        <Text path={`${p}.author`} className={cn("block font-medium", onColor === "light" ? "text-ink" : "text-white")} />
         {q.company && (
-          <span className={cn("block", onColor === "light" ? "text-ink-subtle" : onColor === "gradient" ? "text-white/70" : "text-subtle")}>
-            {q.company}
-          </span>
+          <Text
+            path={`${p}.company`}
+            className={cn("block", onColor === "light" ? "text-ink-subtle" : onColor === "gradient" ? "text-white/70" : "text-subtle")}
+          />
         )}
       </span>
     </figcaption>
   );
 }
 
-function SmallQuote({ q, tone }: { q: Quote; tone: Tone }) {
+function SmallQuote({ q, p, i, tone }: { q: Quote; p: string; i: number; tone: Tone }) {
   const light = tone === "light";
   return (
     <figure
+      {...edItem(i)}
       className={cn(
         "reveal group flex flex-col rounded-[24px] border p-7 transition-[translate,border-color,background-color,box-shadow] duration-300 hover:-translate-y-1",
         light
@@ -60,9 +63,12 @@ function SmallQuote({ q, tone }: { q: Quote; tone: Tone }) {
           light ? "text-mh-600 group-hover:text-sun-700" : "text-mh-400/70 group-hover:text-sun-300",
         )}
       />
-      <blockquote className={cn("mt-5 flex-1 text-[16.5px] leading-relaxed", light ? "text-ink" : "text-fg")}>“{q.quote}”</blockquote>
+      <blockquote className={cn("mt-5 flex-1 text-[16.5px] leading-relaxed", light ? "text-ink" : "text-fg")}>
+        “<Text path={`${p}.quote`} />”
+      </blockquote>
       <Attribution
         q={q}
+        p={p}
         onColor={light ? "light" : "dark"}
         className={cn("mt-7 border-t pt-5", light ? "border-black/[0.07]" : "border-white/[0.07]")}
       />
@@ -74,21 +80,23 @@ function SmallQuote({ q, tone }: { q: Quote; tone: Tone }) {
  * One large featured quote beside two smaller ones (falls back to a plain grid for other counts).
  * On light sections the featured quote sits on the brand gradient.
  */
-export function Quotes({ items, tone = "dark" }: { items: Quote[]; tone?: Tone }) {
+export function Quotes({ path, tone = "dark" }: { /** cms.json list of quotes */ path: string; tone?: Tone }) {
+  const items = listAt<Quote>(path);
   if (items.length !== 3) {
     return (
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        {items.map((q) => (
-          <SmallQuote key={q.quote} q={q} tone={tone} />
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2" {...edList(path)}>
+        {items.map(([q, i, p]) => (
+          <SmallQuote key={i} q={q} p={p} i={i} tone={tone} />
         ))}
       </div>
     );
   }
-  const [lead, ...rest] = items;
+  const [[lead, , leadPath], ...rest] = items;
   const light = tone === "light";
   return (
-    <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]" {...edList(path)}>
       <figure
+        {...edItem(0)}
         className={cn(
           "reveal group relative flex flex-col overflow-hidden rounded-[28px] p-8 sm:p-11",
           light ? "bg-backdrop shadow-[0_40px_80px_-45px_rgb(19_58_44/0.9)]" : "border border-white/[0.08] bg-[#0f1011] transition-[border-color] duration-500 hover:border-white/[0.16]",
@@ -110,13 +118,13 @@ export function Quotes({ items, tone = "dark" }: { items: Quote[]; tone?: Tone }
         )}
         <QuoteMark className={cn("relative size-10 transition-[rotate] duration-500 group-hover:-rotate-6", light ? "text-sun-200" : "text-sun-300")} />
         <blockquote className="relative mt-8 flex-1 font-display text-[clamp(1.55rem,2.6vw,2.2rem)] font-semibold leading-[1.18] tracking-[-0.025em] text-white">
-          “{lead.quote}”
+          “<Text path={`${leadPath}.quote`} />”
         </blockquote>
-        <Attribution q={lead} onColor={light ? "gradient" : "dark"} className="relative mt-10" />
+        <Attribution q={lead} p={leadPath} onColor={light ? "gradient" : "dark"} className="relative mt-10" />
       </figure>
       <div className="grid grid-cols-1 gap-4">
-        {rest.map((q) => (
-          <SmallQuote key={q.quote} q={q} tone={tone} />
+        {rest.map(([q, i, p]) => (
+          <SmallQuote key={i} q={q} p={p} i={i} tone={tone} />
         ))}
       </div>
     </div>

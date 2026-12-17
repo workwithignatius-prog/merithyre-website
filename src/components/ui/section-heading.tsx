@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
+import { Text, has } from "@/components/cms/editable";
 
 /** Small section label: plain text, no pill, no glow. */
 export function Label({ children, className }: { children: ReactNode; className?: string }) {
@@ -7,8 +8,10 @@ export function Label({ children, className }: { children: ReactNode; className?
 }
 
 type Props = {
+  /** cms.json path of { eyebrow?, title, body? }: makes the heading editable. */
+  path?: string;
   eyebrow?: string;
-  title: ReactNode;
+  title?: ReactNode;
   body?: ReactNode;
   align?: "left" | "center";
   /** Optional <FloatChip>s placed in the empty space either side of a centred heading (desktop). */
@@ -18,22 +21,25 @@ type Props = {
   className?: string;
 };
 
-export function SectionHeading({ eyebrow, title, body, align = "center", decor, tone = "dark", className }: Props) {
+export function SectionHeading({ path, eyebrow, title, body, align = "center", decor, tone = "dark", className }: Props) {
   const light = tone === "light";
+  const eyebrowNode = path && has(`${path}.eyebrow`) ? <Text path={`${path}.eyebrow`} /> : eyebrow;
+  const titleNode = path ? <Text path={`${path}.title`} rich /> : title;
+  const bodyNode = path ? (has(`${path}.body`) ? <Text path={`${path}.body`} /> : null) : body;
   return (
     <div className={cn("relative", className)}>
       {decor}
       <div className={cn("reveal max-w-3xl", align === "center" && "mx-auto text-center")}>
-        {eyebrow && <Label className={light ? "text-mh-700" : undefined}>{eyebrow}</Label>}
+        {eyebrowNode && <Label className={light ? "text-mh-700" : undefined}>{eyebrowNode}</Label>}
         <h2
           className={cn(
             "mt-3 font-display text-[clamp(2.1rem,4.4vw,3.4rem)] font-bold leading-[1.02] tracking-[-0.035em]",
             light ? "text-ink" : "text-fg",
           )}
         >
-          {title}
+          {titleNode}
         </h2>
-        {body && (
+        {bodyNode && (
           <p
             className={cn(
               "mt-5 text-[17px] leading-relaxed sm:text-lg",
@@ -41,7 +47,7 @@ export function SectionHeading({ eyebrow, title, body, align = "center", decor, 
               align === "center" && "mx-auto max-w-2xl",
             )}
           >
-            {body}
+            {bodyNode}
           </p>
         )}
       </div>

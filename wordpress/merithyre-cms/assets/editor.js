@@ -18,7 +18,7 @@
   var frame, statusEl, publishBtn, undoBtn, redoBtn, pageSelect, pageSettingsBtn, panel, panelBody, panelTitle;
   var current = { page: null, url: '' };
   var undoStack = [], redoStack = [], lastPushKey = '', lastPushAt = 0;
-  var pending = {}, saveTimer = null, saving = false, failed = false;
+  var pending = {}, saveTimer = null, saving = false;
 
   /* ---------- helpers ---------- */
 
@@ -167,12 +167,12 @@
     saving = true;
     var patches = paths.map(function (p) { return { path: p, value: clone(getAt(state.draft, p)) }; });
     return api('POST', '/save', { patches: patches }).then(function (r) {
-      saving = false; failed = false;
+      saving = false;
       state.meta = r.meta; state.unpublished = r.unpublished;
       if (Object.keys(pending).length) return saveNow();
       setStatus();
     }, function (err) {
-      saving = false; failed = true;
+      saving = false;
       paths.forEach(function (p) { if (!Object.keys(pending).some(function (q) { return p.indexOf(q + '.') === 0; })) pending[p] = true; });
       setStatus('Not saved: ' + err.message + ' Trying again…', 'error');
       clearTimeout(saveTimer);
@@ -459,7 +459,7 @@
   /* ---------- first-time tips ---------- */
 
   function tips(force) {
-    try { if (!force && localStorage.getItem('mh-editor-tips')) return; localStorage.setItem('mh-editor-tips', '1'); } catch (e) { /* private mode */ }
+    try { if (!force && localStorage.getItem('mh-editor-tips')) return; localStorage.setItem('mh-editor-tips', '1'); } catch { /* private mode */ }
     var box = h('div', { className: 'mh-modal' },
       h('div', { className: 'mh-modal-box mh-tips' },
         h('h2', { text: 'How to edit the website' }),

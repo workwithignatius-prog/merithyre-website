@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Packaged copies (npm run cms:plugin, build:static).
+    "dist/**",
   ]),
 ]);
 

@@ -1,19 +1,17 @@
-import type { ReactNode } from "react";
 import { Quotes } from "@/components/sections/quotes";
 import { ResultsChips } from "@/components/sections/heading-chips";
 import { SectionHeading } from "@/components/ui/section-heading";
-import type { Quote } from "@/content/testimonials";
 
 /** Customer quotes on a light paper sheet: a bright break in the dark page. */
 export function Testimonials({
-  eyebrow,
-  title,
+  heading,
   items,
   compactChips = false,
 }: {
-  eyebrow: string;
-  title: ReactNode;
-  items: Quote[];
+  /** cms.json path of the heading { eyebrow, title }. */
+  heading: string;
+  /** cms.json path of the list of quotes. */
+  items: string;
   /** Four heading chips instead of six, for short one-line titles. */
   compactChips?: boolean;
 }) {
@@ -29,9 +27,9 @@ export function Testimonials({
           className="pointer-events-none absolute -bottom-56 -left-48 size-[600px] rounded-full bg-[radial-gradient(closest-side,rgb(52_227_156/0.24),transparent)]"
         />
         <div className="relative">
-          <SectionHeading tone="light" decor={<ResultsChips compact={compactChips} />} eyebrow={eyebrow} title={title} />
+          <SectionHeading tone="light" decor={<ResultsChips compact={compactChips} />} path={heading} />
           <div className="mt-14">
-            <Quotes items={items} tone="light" />
+            <Quotes path={items} tone="light" />
           </div>
         </div>
       </div>

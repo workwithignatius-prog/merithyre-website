@@ -53,6 +53,20 @@
       "thanks": "We'll be in touch within one business day to set up your demo."
     }
   },
+  "shared": {
+    "cta": {
+      "title": "Make the decision.\nNot the process.",
+      "body": "See MeritHyre run one of your real roles in a 30-minute live demo. No setup. No commitment.",
+      "primary": {
+        "text": "Book a demo",
+        "href": "/contact-us/?topic=demo"
+      },
+      "secondary": {
+        "text": "See pricing",
+        "href": "/pricing/"
+      }
+    }
+  },
   "pricing": {
     "trialCredit": 10,
     "trialFeatures": [
@@ -308,6 +322,27 @@
             "proof": "From $149/month"
           }
         ]
+      },
+      "cta": {
+        "title": "Make the decision.\nNot the process.",
+        "body": "See MeritHyre run one of your real roles in a 30-minute live demo, or try it yourself with $10 in free credit.",
+        "primary": {
+          "text": "Book a demo",
+          "href": "/contact-us/?topic=demo"
+        },
+        "secondary": {
+          "text": "Start a Free Trial",
+          "href": "https://app.merithyre.ai/"
+        }
+      },
+      "results": {
+        "eyebrow": "Results",
+        "title": "Recruiting teams that made the switch."
+      },
+      "solutions": {
+        "eyebrow": "Solutions",
+        "title": "Built for teams that hire seriously.",
+        "body": "Same pipeline, tuned to how your team hires."
       }
     }
   }

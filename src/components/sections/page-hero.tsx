@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Label } from "@/components/ui/section-heading";
+import { Text, has } from "@/components/cms/editable";
 
 /**
  * Centred hero for inner pages, lit by the hero gradient. Optional floating chips
@@ -7,6 +8,7 @@ import { Label } from "@/components/ui/section-heading";
  * still sits on the gradient, e.g. stats or the pricing cards.
  */
 export function PageHero({
+  path,
   eyebrow,
   title,
   body,
@@ -14,8 +16,10 @@ export function PageHero({
   children,
   after,
 }: {
-  eyebrow: string;
-  title: ReactNode;
+  /** cms.json path of { eyebrow, title, body? }: makes the hero editable. */
+  path?: string;
+  eyebrow?: string;
+  title?: ReactNode;
   body?: ReactNode;
   decor?: ReactNode;
   children?: ReactNode;
@@ -27,9 +31,15 @@ export function PageHero({
       <div className="relative mx-auto max-w-[1180px]">
         {decor}
         <div className="mx-auto max-w-4xl text-center">
-          <Label className="text-mh-200">{eyebrow}</Label>
-          <h1 className="mt-4 font-display text-[clamp(2.7rem,6.4vw,5rem)] font-bold leading-[0.98] tracking-[-0.04em] text-white">{title}</h1>
-          {body && <p className="mx-auto mt-7 max-w-2xl text-[17px] leading-relaxed text-white/80 sm:text-xl sm:leading-relaxed">{body}</p>}
+          <Label className="text-mh-200">{path ? <Text path={`${path}.eyebrow`} /> : eyebrow}</Label>
+          <h1 className="mt-4 font-display text-[clamp(2.7rem,6.4vw,5rem)] font-bold leading-[0.98] tracking-[-0.04em] text-white">
+            {path ? <Text path={`${path}.title`} rich /> : title}
+          </h1>
+          {(path ? has(`${path}.body`) : body) && (
+            <p className="mx-auto mt-7 max-w-2xl text-[17px] leading-relaxed text-white/80 sm:text-xl sm:leading-relaxed">
+              {path ? <Text path={`${path}.body`} /> : body}
+            </p>
+          )}
           {children}
         </div>
       </div>
