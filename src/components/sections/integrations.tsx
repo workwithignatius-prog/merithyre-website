@@ -12,11 +12,13 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { LogoMark } from "@/components/layout/logo";
-import { SectionHeading } from "@/components/ui/section-heading";
+import { Label } from "@/components/ui/section-heading";
 import { Glow } from "@/components/ui/decor";
 import { ButtonLink } from "@/components/ui/button";
-import { site } from "@/content/site";
+import { Text, edItem, edList, edText, items, link } from "@/components/cms/editable";
 import { cn } from "@/lib/cn";
+
+const P = "shared.integrations";
 
 /** Tool categories around the hub, in grid order (the centre cell is the logo). */
 const tools: { label: string; icon: LucideIcon }[] = [
@@ -36,8 +38,6 @@ const ends = [
   [50, 150], [250, 150],
   [50, 250], [150, 250], [250, 250],
 ];
-
-const points = ["Two-way sync, no double entry", "No migration project", "Live in under a day"];
 
 function Hub() {
   const cells = [...tools.slice(0, 4), null, ...tools.slice(4)];
@@ -110,29 +110,33 @@ export function Integrations({ className }: { className?: string }) {
       <div className="relative mx-auto grid max-w-[1180px] grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
         <Glow color="teal" className="-left-40 top-0 h-[420px] w-[560px]" />
         <div>
-          <SectionHeading
-            align="left"
-            eyebrow="Integrations"
-            title={<span id="integrations-title">Works with any tool on the market.</span>}
-            body="Your ATS, CRM, HRIS, job boards, calendars, email and chat. MeritHyre connects to the stack you already run, so nothing gets replaced. Or run it on its own."
-          />
-          <ul className="reveal mt-8 space-y-3">
-            {points.map((p) => (
-              <li key={p} className="flex items-center gap-3 text-[15px] text-fg/90">
+          {/* SectionHeading's markup, written out so the title keeps the id the section is labelled by */}
+          <div className="relative">
+            <div className="reveal max-w-3xl">
+              <Label>
+                <Text path={`${P}.eyebrow`} />
+              </Label>
+              <h2 className="mt-3 font-display text-[clamp(2.1rem,4.4vw,3.4rem)] font-bold leading-[1.02] tracking-[-0.035em] text-fg">
+                <Text path={`${P}.title`} id="integrations-title" />
+              </h2>
+              <p className="mt-5 text-[17px] leading-relaxed sm:text-lg text-muted">
+                <Text path={`${P}.body`} />
+              </p>
+            </div>
+          </div>
+          <ul className="reveal mt-8 space-y-3" {...edList(`${P}.points`)}>
+            {items<string>(`${P}.points`).map(([pt, i, p]) => (
+              <li key={i} {...edItem(i)} className="flex items-center gap-3 text-[15px] text-fg/90">
                 <span className="grid size-6 shrink-0 place-items-center rounded-full bg-mh-400/15 text-mh-300">
                   <Check aria-hidden className="size-3.5" strokeWidth={3} />
                 </span>
-                {p}
+                <span {...edText(p)}>{pt}</span>
               </li>
             ))}
           </ul>
           <div className="reveal mt-9 flex flex-wrap gap-3">
-            <ButtonLink href={site.trialHref} variant="sun" arrow>
-              Start a Free Trial
-            </ButtonLink>
-            <ButtonLink href={`${site.demoHref}&about=integrations`} variant="secondary">
-              Ask about your stack
-            </ButtonLink>
+            <ButtonLink {...link(`${P}.primary`)} variant="sun" arrow />
+            <ButtonLink {...link(`${P}.secondary`)} variant="secondary" />
           </div>
         </div>
         <div className="reveal">

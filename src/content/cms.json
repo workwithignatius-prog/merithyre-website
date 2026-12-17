@@ -180,6 +180,88 @@
       ],
       "builtFor": "Built for",
       "copyright": "MeritHyre. All rights reserved."
+    },
+    "pipeline": {
+      "eyebrow": "How it works",
+      "title": "Seven stages. AI runs six.\n You make the call.",
+      "legend": {
+        "ai": "Run by AI",
+        "human": "Your decision"
+      },
+      "stages": [
+        {
+          "title": "Source",
+          "short": "AI scans LinkedIn, Indeed and more",
+          "icon": "scan",
+          "human": false
+        },
+        {
+          "title": "Screen",
+          "short": "Every applicant scored on your criteria",
+          "icon": "sliders",
+          "human": false
+        },
+        {
+          "title": "Rank",
+          "short": "Best fit first, with the reasoning",
+          "icon": "list",
+          "human": false
+        },
+        {
+          "title": "Shortlist",
+          "short": "You approve who advances",
+          "icon": "userCheck",
+          "human": true
+        },
+        {
+          "title": "Schedule",
+          "short": "Self-booking. Zero emails",
+          "icon": "calendar",
+          "human": false
+        },
+        {
+          "title": "Interview",
+          "short": "Voice, video or text, 24/7",
+          "icon": "mic",
+          "human": false
+        },
+        {
+          "title": "Report",
+          "short": "Transcript, scores, strengths, gaps",
+          "icon": "report",
+          "human": false
+        }
+      ]
+    },
+    "integrations": {
+      "eyebrow": "Integrations",
+      "title": "Works with any tool on the market.",
+      "body": "Your ATS, CRM, HRIS, job boards, calendars, email and chat. MeritHyre connects to the stack you already run, so nothing gets replaced. Or run it on its own.",
+      "points": [
+        "Two-way sync, no double entry",
+        "No migration project",
+        "Live in under a day"
+      ],
+      "primary": {
+        "text": "Start a Free Trial",
+        "href": "https://app.merithyre.ai/"
+      },
+      "secondary": {
+        "text": "Ask about your stack",
+        "href": "/contact-us/?topic=demo&about=integrations"
+      }
+    },
+    "compliance": {
+      "eyebrow": "Trust & compliance",
+      "title": "Compliance isn't a feature.\n It's the architecture.",
+      "body": "Every score is auditable, every threshold is set by your team, and every advancement is approved by a person.",
+      "regulations": [
+        {
+          "name": "NYC Local Law 144",
+          "detail": "Automated employment decision tools"
+        }
+      ],
+      "note": "We don't claim to eliminate bias. We make every evaluation consistent, documented and reviewable."
     }
   },
   "pricing": {
@@ -458,6 +540,92 @@
         "eyebrow": "Solutions",
         "title": "Built for teams that hire seriously.",
         "body": "Same pipeline, tuned to how your team hires."
+      },
+      "pipeline": {
+        "eyebrow": "How it works",
+        "title": "Seven stages. AI runs six.\n You make the call.",
+        "body": "From job post to decision-ready report, without a single CV read by hand."
+      },
+      "features": {
+        "eyebrow": "The platform",
+        "title": "Everything between the job post and the hire.",
+        "body": "One system instead of a stack of bolt-ons. Your team stays in charge of every decision.",
+        "cards": {
+          "interviews": {
+            "kicker": "AI interviews",
+            "title": "Interviews that run while you sleep",
+            "body": "Structured voice, video or text interviews built from your job description. Gate questions pass or fail; competencies are scored on five-level anchors."
+          },
+          "screening": {
+            "kicker": "Screening",
+            "title": "A ranked list, not a pile",
+            "body": "Every applicant scored the moment they apply, weighted the way you decide."
+          },
+          "report": {
+            "kicker": "Insights report",
+            "title": "Read the evidence",
+            "body": "Full transcript, competency scores, strengths and gaps in one brief."
+          },
+          "gate": {
+            "kicker": "Human gate",
+            "title": "You approve every move",
+            "body": "No candidate advances without your approval. It's hardcoded."
+          },
+          "integrations": {
+            "kicker": "Integrations",
+            "title": "Works with any tool",
+            "body": "Connects to the ATS, CRM and HRIS you already use, or runs standalone."
+          }
+        }
+      },
+      "freeTrial": {
+        "eyebrow": "Free trial",
+        "title": "Try it on your real roles.\n$10 on us.",
+        "body": "Get $10 in free credit and spend it on any feature, on your own job orders. No contract, and nothing to install.",
+        "steps": [
+          {
+            "icon": "rocket",
+            "title": "Request it",
+            "body": "Name, company and work email."
+          },
+          {
+            "icon": "mail",
+            "title": "Verify your email",
+            "body": "Click the link we send you."
+          },
+          {
+            "icon": "badge",
+            "title": "Approved automatically",
+            "body": "Start on your first role."
+          }
+        ],
+        "primary": {
+          "text": "Start a Free Trial",
+          "href": "https://app.merithyre.ai/"
+        },
+        "secondary": {
+          "text": "Compare plans",
+          "href": "/pricing/"
+        }
+      },
+      "founder": {
+        "eyebrow": "From the founders",
+        "name": "The MeritHyre founding team",
+        "role": "Former staffing agency directors",
+        "button": {
+          "text": "Read our story",
+          "href": "/about-us/"
+        },
+        "quote": "“Most recruitment tools are built by engineers who have never placed a candidate. We built MeritHyre after *20 years* of doing exactly that.”",
+        "body": "We know what hiring means at 2am on a Tuesday, when a client is waiting on a submission and the application pile hasn't been touched. That's the morning MeritHyre was built to fix."
+      },
+      "blog": {
+        "eyebrow": "From the blog",
+        "title": "Guides from the hiring desk.",
+        "button": {
+          "text": "All articles",
+          "href": "/blog/"
+        }
       }
     },
     "blog": {

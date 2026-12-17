@@ -1,16 +1,10 @@
 import { BadgeCheck, Briefcase, Check, Gift, MailCheck, Plus, Rocket } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
-import { site } from "@/content/site";
+import { Text, edItem, edList, edText, items, link } from "@/components/cms/editable";
 import { trialPlan } from "@/content/pricing";
 
-const steps = [
-  { icon: Rocket, title: "Request it", body: "Name, company and work email." },
-  { icon: MailCheck, title: "Verify your email", body: "Click the link we send you." },
-  { icon: BadgeCheck, title: "Approved automatically", body: "Start on your first role." },
-];
-
-/** The first four trial features read as the "what you get" list; the rest are about sign-up. */
-const included = trialPlan.features.slice(0, 4);
+const P = "pages.home.freeTrial";
+const stepIcons = { rocket: Rocket, mail: MailCheck, badge: BadgeCheck } as const;
 
 const roles = [
   { title: "Forklift Operator", meta: "186 screened · 12 AI interviews" },
@@ -87,53 +81,51 @@ export function FreeTrial() {
 
         <div className="relative grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-14">
           <div>
-            <p className="text-[15px] font-medium text-sun-300">Free trial</p>
-            <h2
+            <Text as="p" path={`${P}.eyebrow`} className="text-[15px] font-medium text-sun-300" />
+            <Text
+              as="h2"
+              rich
               id="free-trial-title"
+              path={`${P}.title`}
               className="mt-3 font-display text-[clamp(2.1rem,4.4vw,3.4rem)] font-bold leading-[1.02] tracking-[-0.035em] text-white"
-            >
-              Try it on your real roles.
-              <br />
-              $10 on us.
-            </h2>
-            <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-white/80">
-              Get ${trialPlan.credit} in free credit and spend it on any feature, on your own job orders. No contract, and
-              nothing to install.
-            </p>
+            />
+            <Text as="p" path={`${P}.body`} className="mt-5 max-w-xl text-[17px] leading-relaxed text-white/80" />
 
+            {/* The first four trial features (shared with the pricing page) read as the "what you get" list; the rest are about sign-up. */}
             <ul className="mt-7 grid gap-2.5 sm:grid-cols-2">
-              {included.map((f) => (
-                <li key={f} className="flex items-start gap-2.5 text-[15px] text-white/90">
-                  <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-sun-400/20 text-sun-300">
-                    <Check aria-hidden className="size-3" strokeWidth={3} />
-                  </span>
-                  {f}
-                </li>
-              ))}
+              {items<string>("pricing.trialFeatures")
+                .slice(0, 4)
+                .map(([f, i, p]) => (
+                  <li key={i} className="flex items-start gap-2.5 text-[15px] text-white/90">
+                    <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-sun-400/20 text-sun-300">
+                      <Check aria-hidden className="size-3" strokeWidth={3} />
+                    </span>
+                    <span {...edText(p)}>{f}</span>
+                  </li>
+                ))}
             </ul>
 
-            <ol className="mt-9 grid gap-3 border-t border-white/10 pt-7 sm:grid-cols-3">
-              {steps.map((s, i) => (
-                <li key={s.title} className="flex gap-3">
-                  <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-white/[0.07] text-mh-300">
-                    <s.icon aria-hidden className="size-[18px]" />
-                  </span>
-                  <span className="leading-snug">
-                    <span className="block text-xs text-white/55">Step {i + 1}</span>
-                    <span className="block text-sm font-semibold text-white">{s.title}</span>
-                    <span className="block text-xs text-white/65">{s.body}</span>
-                  </span>
-                </li>
-              ))}
+            <ol className="mt-9 grid gap-3 border-t border-white/10 pt-7 sm:grid-cols-3" {...edList(`${P}.steps`)}>
+              {items<{ icon: keyof typeof stepIcons; title: string; body: string }>(`${P}.steps`).map(([s, i, p]) => {
+                const Icon = stepIcons[s.icon] ?? Rocket;
+                return (
+                  <li key={i} {...edItem(i)} className="flex gap-3">
+                    <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-white/[0.07] text-mh-300">
+                      <Icon aria-hidden className="size-[18px]" />
+                    </span>
+                    <span className="leading-snug">
+                      <span className="block text-xs text-white/55">Step {i + 1}</span>
+                      <Text path={`${p}.title`} className="block text-sm font-semibold text-white" />
+                      <Text path={`${p}.body`} className="block text-xs text-white/65" />
+                    </span>
+                  </li>
+                );
+              })}
             </ol>
 
             <div className="mt-9 flex flex-wrap gap-3">
-              <ButtonLink href={site.trialHref} size="lg" variant="sun" arrow>
-                Start a Free Trial
-              </ButtonLink>
-              <ButtonLink href="/pricing/" size="lg" variant="secondary" className="border-white/30 bg-black/20 backdrop-blur-sm">
-                Compare plans
-              </ButtonLink>
+              <ButtonLink {...link(`${P}.primary`)} size="lg" variant="sun" arrow />
+              <ButtonLink {...link(`${P}.secondary`)} size="lg" variant="secondary" className="border-white/30 bg-black/20 backdrop-blur-sm" />
             </div>
           </div>
 

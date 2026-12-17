@@ -8,6 +8,20 @@ import {
   UserCheck,
   type LucideIcon,
 } from "lucide-react";
+import { cms } from "./cms";
+
+/** The 7-stage pipeline, edited in cms.json (shared.pipeline.stages). */
+export const stagesPath = "shared.pipeline.stages";
+
+const icons: Record<string, LucideIcon> = {
+  scan: ScanSearch,
+  sliders: SlidersHorizontal,
+  list: ListOrdered,
+  userCheck: UserCheck,
+  calendar: CalendarCheck,
+  mic: Mic,
+  report: FileCheck2,
+};
 
 export type Stage = {
   n: string;
@@ -17,12 +31,11 @@ export type Stage = {
   human?: boolean;
 };
 
-export const stages: Stage[] = [
-  { n: "01", title: "Source", short: "AI scans LinkedIn, Indeed and more", icon: ScanSearch },
-  { n: "02", title: "Screen", short: "Every applicant scored on your criteria", icon: SlidersHorizontal },
-  { n: "03", title: "Rank", short: "Best fit first, with the reasoning", icon: ListOrdered },
-  { n: "04", title: "Shortlist", short: "You approve who advances", icon: UserCheck, human: true },
-  { n: "05", title: "Schedule", short: "Self-booking. Zero emails", icon: CalendarCheck },
-  { n: "06", title: "Interview", short: "Voice, video or text, 24/7", icon: Mic },
-  { n: "07", title: "Report", short: "Transcript, scores, strengths, gaps", icon: FileCheck2 },
-];
+/** Stage numbers ("01" to "07") follow the order in cms.json. */
+export const stages: Stage[] = cms.shared.pipeline.stages.map((s, i) => ({
+  n: String(i + 1).padStart(2, "0"),
+  title: s.title,
+  short: s.short,
+  icon: icons[s.icon] ?? ScanSearch,
+  human: s.human,
+}));

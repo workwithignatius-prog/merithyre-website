@@ -1,8 +1,11 @@
+import { Fragment } from "react";
 import { Download, History, ShieldCheck } from "lucide-react";
 import { Label } from "@/components/ui/section-heading";
 import { Glow } from "@/components/ui/decor";
-import { regulations } from "@/content/site";
+import { Rich, Text, edItem, edList, edRich, items, text } from "@/components/cms/editable";
 import { cn } from "@/lib/cn";
+
+const P = "shared.compliance";
 
 const log = [
   { t: "02:14:07", ev: "AI interview completed", meta: "Voice · 18m 22s" },
@@ -59,36 +62,46 @@ export function AuditLog() {
 }
 
 export function Compliance() {
+  const regulations = items<{ name: string; detail: string }>(`${P}.regulations`);
   return (
     <section id="compliance" className="relative px-5 py-14 sm:px-6 sm:py-20">
       <div className="relative mx-auto grid max-w-[1180px] grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)] lg:items-center lg:gap-14">
         <Glow color="teal" className="-left-48 top-24 h-[520px] w-[640px]" />
         <div className="reveal">
-          <Label>Trust &amp; compliance</Label>
-          <h2 className="mt-3 font-display text-[clamp(2.1rem,4.4vw,3.4rem)] font-bold leading-[1.02] tracking-[-0.035em] text-fg">
-            Compliance isn&apos;t a feature.
-            <br className="hidden sm:inline" /> It&apos;s the architecture.
+          <Label>
+            <Text path={`${P}.eyebrow`} />
+          </Label>
+          {/* line breaks only apply from sm up */}
+          <h2
+            {...edRich(`${P}.title`)}
+            className="mt-3 font-display text-[clamp(2.1rem,4.4vw,3.4rem)] font-bold leading-[1.02] tracking-[-0.035em] text-fg"
+          >
+            {text(`${P}.title`)
+              .split("\n")
+              .map((line, i) => (
+                <Fragment key={i}>
+                  {i > 0 && <br className="hidden sm:inline" />}
+                  <Rich value={line} />
+                </Fragment>
+              ))}
           </h2>
-          <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-muted sm:text-lg">
-            Every score is auditable, every threshold is set by your team, and every advancement is approved by a person.
-          </p>
-          <ul className={cn("mt-10 grid gap-2.5", regulations.length > 1 ? "sm:grid-cols-2" : "max-w-md")}>
-            {regulations.map((r) => (
+          <Text as="p" path={`${P}.body`} className="mt-5 max-w-xl text-[17px] leading-relaxed text-muted sm:text-lg" />
+          <ul className={cn("mt-10 grid gap-2.5", regulations.length > 1 ? "sm:grid-cols-2" : "max-w-md")} {...edList(`${P}.regulations`)}>
+            {regulations.map(([, i, p]) => (
               <li
-                key={r.name}
+                key={i}
+                {...edItem(i)}
                 className="group flex items-start gap-3 rounded-xl border border-white/[0.08] bg-white/[0.02] p-4 transition-[border-color,background-color,translate] duration-300 hover:-translate-y-0.5 hover:border-white/20 hover:bg-white/[0.05]"
               >
                 <ShieldCheck aria-hidden className="mt-0.5 size-4 shrink-0 text-mh-400 transition-transform duration-300 group-hover:scale-125" />
                 <span>
-                  <span className="block text-sm font-medium text-fg">{r.name}</span>
-                  <span className="mt-0.5 block text-xs leading-snug text-subtle">{r.detail}</span>
+                  <Text path={`${p}.name`} className="block text-sm font-medium text-fg" />
+                  <Text path={`${p}.detail`} className="mt-0.5 block text-xs leading-snug text-subtle" />
                 </span>
               </li>
             ))}
           </ul>
-          <p className="mt-6 max-w-md text-sm leading-relaxed text-subtle">
-            We don&apos;t claim to eliminate bias. We make every evaluation consistent, documented and reviewable.
-          </p>
+          <Text as="p" path={`${P}.note`} className="mt-6 max-w-md text-sm leading-relaxed text-subtle" />
         </div>
         <div className="reveal">
           <AuditLog />

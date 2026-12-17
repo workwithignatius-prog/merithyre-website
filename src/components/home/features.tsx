@@ -4,14 +4,19 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { Glow } from "@/components/ui/decor";
 import { PlatformChips } from "@/components/sections/heading-chips";
 import { LogoMark } from "@/components/layout/logo";
+import { Text } from "@/components/cms/editable";
 import { cn } from "@/lib/cn";
 
-function CardText({ kicker, title, body }: { kicker: string; title: string; body: string }) {
+const P = "pages.home.features";
+
+/** Card copy at pages.home.features.cards.<card>: { kicker, title, body }. */
+function CardText({ card }: { card: "interviews" | "screening" | "report" | "gate" | "integrations" }) {
+  const p = `${P}.cards.${card}`;
   return (
     <div>
-      <p className="text-[13px] font-medium text-mh-300">{kicker}</p>
-      <h3 className="mt-2 text-[22px] font-semibold leading-tight tracking-[-0.025em] text-fg">{title}</h3>
-      <p className="mt-2.5 text-[15px] leading-relaxed text-muted">{body}</p>
+      <Text as="p" path={`${p}.kicker`} className="text-[13px] font-medium text-mh-300" />
+      <Text as="h3" path={`${p}.title`} className="mt-2 text-[22px] font-semibold leading-tight tracking-[-0.025em] text-fg" />
+      <Text as="p" path={`${p}.body`} className="mt-2.5 text-[15px] leading-relaxed text-muted" />
     </div>
   );
 }
@@ -148,37 +153,28 @@ export function Features() {
     <section id="features" className="relative px-5 py-14 sm:px-6 sm:py-20">
       <div className="relative mx-auto max-w-[1180px]">
         <Glow color="teal" className="-right-48 top-40 h-[520px] w-[680px]" />
-        <SectionHeading
-          decor={<PlatformChips />}
-          eyebrow="The platform"
-          title="Everything between the job post and the hire."
-          body="One system instead of a stack of bolt-ons. Your team stays in charge of every decision."
-        />
+        <SectionHeading decor={<PlatformChips />} path={P} />
         <div className="mt-16 grid grid-cols-1 gap-4 lg:grid-cols-3">
           <Card className="reveal p-6 sm:p-8 lg:col-span-2">
             <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)]">
-              <CardText
-                kicker="AI interviews"
-                title="Interviews that run while you sleep"
-                body="Structured voice, video or text interviews built from your job description. Gate questions pass or fail; competencies are scored on five-level anchors."
-              />
+              <CardText card="interviews" />
               <InterviewVisual />
             </div>
           </Card>
           <Card className="reveal flex flex-col justify-between gap-8 p-6 sm:p-8">
-            <CardText kicker="Screening" title="A ranked list, not a pile" body="Every applicant scored the moment they apply, weighted the way you decide." />
+            <CardText card="screening" />
             <RankVisual />
           </Card>
           <Card className="reveal flex flex-col justify-between gap-8 p-6 sm:p-8">
-            <CardText kicker="Insights report" title="Read the evidence" body="Full transcript, competency scores, strengths and gaps in one brief." />
+            <CardText card="report" />
             <ReportVisual />
           </Card>
           <Card className="reveal flex flex-col justify-between gap-8 p-6 sm:p-8">
-            <CardText kicker="Human gate" title="You approve every move" body="No candidate advances without your approval. It's hardcoded." />
+            <CardText card="gate" />
             <GateVisual />
           </Card>
           <Card className="reveal flex flex-col justify-between gap-8 p-6 sm:p-8">
-            <CardText kicker="Integrations" title="Works with any tool" body="Connects to the ATS, CRM and HRIS you already use, or runs standalone." />
+            <CardText card="integrations" />
             <SyncVisual />
           </Card>
         </div>

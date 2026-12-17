@@ -78,7 +78,7 @@ export default function HomePage() {
       <EditPage path="pages.home" />
       <Hero />
       <Usp />
-      <PipelineSection id="how-it-works" body="From job post to decision-ready report, without a single CV read by hand." />
+      <PipelineSection id="how-it-works" path="pages.home.pipeline" />
 
       <Features />
 
