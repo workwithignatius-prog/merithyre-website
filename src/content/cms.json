@@ -65,6 +65,121 @@
         "text": "See pricing",
         "href": "/pricing/"
       }
+    },
+    "nav": {
+      "solutions": "Solutions",
+      "pricingNote": "Every plan includes the full pipeline",
+      "pricingLink": {
+        "text": "See pricing",
+        "href": "/pricing/"
+      },
+      "links": [
+        {
+          "text": "How it works",
+          "href": "/#how-it-works",
+          "sticker": "",
+          "wideOnly": true
+        },
+        {
+          "text": "Pricing",
+          "href": "/pricing/",
+          "sticker": "$149",
+          "wideOnly": false
+        },
+        {
+          "text": "About",
+          "href": "/about-us/",
+          "sticker": "",
+          "wideOnly": false
+        },
+        {
+          "text": "Blog",
+          "href": "/blog/",
+          "sticker": "",
+          "wideOnly": false
+        },
+        {
+          "text": "Contact us",
+          "href": "/contact-us/",
+          "sticker": "",
+          "wideOnly": false
+        }
+      ],
+      "stickerPrefix": "from",
+      "signIn": {
+        "text": "Sign in",
+        "href": "https://app.merithyre.ai/"
+      },
+      "trial": {
+        "text": "Start a Free Trial",
+        "href": "https://app.merithyre.ai/"
+      }
+    },
+    "footer": {
+      "tagline": "AI-native recruitment automation, built by a team that spent 20 years running a staffing agency.",
+      "columns": [
+        {
+          "title": "Product",
+          "solutions": false,
+          "links": [
+            {
+              "text": "How it works",
+              "href": "/#how-it-works"
+            },
+            {
+              "text": "Features",
+              "href": "/#features"
+            },
+            {
+              "text": "Compliance",
+              "href": "/#compliance"
+            },
+            {
+              "text": "Pricing",
+              "href": "/pricing/"
+            }
+          ]
+        },
+        {
+          "title": "Solutions",
+          "solutions": true,
+          "links": []
+        },
+        {
+          "title": "Company",
+          "solutions": false,
+          "links": [
+            {
+              "text": "About",
+              "href": "/about-us/"
+            },
+            {
+              "text": "Contact",
+              "href": "/contact-us/"
+            },
+            {
+              "text": "Blog",
+              "href": "/blog/"
+            }
+          ]
+        },
+        {
+          "title": "Legal",
+          "solutions": false,
+          "links": [
+            {
+              "text": "Privacy Policy",
+              "href": "/privacy-policy/"
+            },
+            {
+              "text": "Terms of Service",
+              "href": "/terms-of-service/"
+            }
+          ]
+        }
+      ],
+      "builtFor": "Built for",
+      "copyright": "MeritHyre. All rights reserved."
     }
   },
   "pricing": {
@@ -343,6 +458,32 @@
         "eyebrow": "Solutions",
         "title": "Built for teams that hire seriously.",
         "body": "Same pipeline, tuned to how your team hires."
+      }
+    },
+    "blog": {
+      "seo": {
+        "title": "",
+        "description": ""
+      },
+      "hero": {
+        "eyebrow": "Blog",
+        "title": "Notes from the\n*hiring desk.*",
+        "body": "Practical guides on AI recruiting, structured interviews, compliance and staffing workflows, from a team that ran a staffing agency for 20 years."
+      },
+      "allArticles": "All articles",
+      "allTopics": "All topics",
+      "showMore": "Show more articles"
+    },
+    "notFound": {
+      "title": "This page isn't in the pipeline.",
+      "body": "It may have moved when we rebuilt the site. Blog posts now live under /blog/.",
+      "primary": {
+        "text": "Back to home",
+        "href": "/"
+      },
+      "secondary": {
+        "text": "Read the blog",
+        "href": "/blog/"
       }
     }
   }

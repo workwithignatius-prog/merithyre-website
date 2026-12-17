@@ -1,26 +1,28 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { cms } from "@/content/cms";
+import { edItem, edLink, edList, edText, items as cmsItems, type ContentLink } from "@/components/cms/editable";
 
-// Edited in WordPress (Website screen, Announcement bar).
-const items = cms.settings.announcement.filter((it) => it.text.trim());
+// Edited in WordPress (Website screen, Announcement bar). Each entry keeps its cms.json index for the editor.
+const LIST = "settings.announcement";
+const items = cmsItems<ContentLink>(LIST).filter(([it]) => it.text.trim());
 
 function Row({ hidden }: { hidden?: boolean }) {
   return (
-    <ul aria-hidden={hidden || undefined} className="flex shrink-0 items-center">
-      {items.map((it) => (
-        <li key={it.text} className="flex items-center">
+    <ul aria-hidden={hidden || undefined} className="flex shrink-0 items-center" {...edList(LIST)}>
+      {items.map(([it, i, p]) => (
+        <li key={i} className="flex items-center" {...edItem(i)}>
           {it.href ? (
             <Link
               href={it.href}
               tabIndex={hidden ? -1 : undefined}
               className="inline-flex items-center gap-1 font-medium text-fg underline decoration-white/25 underline-offset-4 hover:decoration-mh-300"
+              {...edLink(p)}
             >
-              {it.text}
+              <span data-mh-link-text="">{it.text}</span>
               <ArrowRight aria-hidden className="size-3.5 text-mh-300" />
             </Link>
           ) : (
-            <span>{it.text}</span>
+            <span {...edText(`${p}.text`)}>{it.text}</span>
           )}
           <span aria-hidden className="mx-7 inline-block size-1 rotate-45 bg-mh-400" />
         </li>

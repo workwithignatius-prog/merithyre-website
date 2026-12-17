@@ -6,6 +6,10 @@ import { ArrowRight, Check, CheckCircle2, LoaderCircle, X } from "lucide-react";
 import { site } from "@/content/site";
 import type { LeadPopupCopy } from "@/content/cms";
 import { sendLead } from "@/lib/leads";
+import { edItem, edList, edText } from "@/components/cms/editable";
+
+// Where the copy lives in cms.json (the editor markers point here).
+const P = "settings.leadPopup";
 
 /*
  * Lead capture pop-up (copy and timing edited in WordPress, Website screen). Opens 7 seconds into a visit (counted from the first page,
@@ -202,13 +206,13 @@ export function LeadPopup({ copy }: { copy: LeadPopupCopy }) {
                 ))}
               </ul>
             </div>
-            <ul className="space-y-2 text-sm text-white/85">
-              {perks.map((p) => (
-                <li key={p} className="flex items-center gap-2">
+            <ul className="space-y-2 text-sm text-white/85" {...edList(`${P}.perks`)}>
+              {perks.map((p, i) => (
+                <li key={i} className="flex items-center gap-2" {...edItem(i)}>
                   <span className="grid size-5 place-items-center rounded-full bg-mh-400/20 text-mh-300">
                     <Check className="size-3" strokeWidth={3} />
                   </span>
-                  {p}
+                  <span {...edText(`${P}.perks.${i}`)}>{p}</span>
                 </li>
               ))}
             </ul>
@@ -223,18 +227,24 @@ export function LeadPopup({ copy }: { copy: LeadPopupCopy }) {
                 <CheckCircle2 aria-hidden className="size-7" />
               </span>
               <p className="mt-5 text-2xl font-semibold tracking-[-0.03em]">Thanks, {firstName}.</p>
-              <p className="mt-2 max-w-xs text-muted">{copy.thanks}</p>
+              <p className="mt-2 max-w-xs text-muted" {...edText(`${P}.thanks`)}>
+                {copy.thanks}
+              </p>
               <button type="button" onClick={close} className="mt-7 text-sm font-medium text-mh-300 hover:text-mh-200">
                 Back to the site
               </button>
             </div>
           ) : (
             <form noValidate onSubmit={onSubmit}>
-              <p className="text-[13px] font-medium text-mh-300">{copy.eyebrow}</p>
-              <h2 id="lead-popup-title" tabIndex={-1} className="mt-2 pr-8 outline-none font-display text-[28px] font-bold leading-[1.05] tracking-[-0.035em] text-white sm:text-[32px]">
+              <p className="text-[13px] font-medium text-mh-300" {...edText(`${P}.eyebrow`)}>
+                {copy.eyebrow}
+              </p>
+              <h2 id="lead-popup-title" tabIndex={-1} className="mt-2 pr-8 outline-none font-display text-[28px] font-bold leading-[1.05] tracking-[-0.035em] text-white sm:text-[32px]"
+                {...edText(`${P}.title`)}
+              >
                 {copy.title}
               </h2>
-              <p className="mt-3 text-[15px] leading-relaxed text-muted">
+              <p className="mt-3 text-[15px] leading-relaxed text-muted" {...edText(`${P}.body`)}>
                 {copy.body}
               </p>
 
@@ -281,7 +291,7 @@ export function LeadPopup({ copy }: { copy: LeadPopupCopy }) {
                   <LoaderCircle aria-hidden className="size-4 animate-spin" />
                 ) : (
                   <>
-                    {copy.button}
+                    <span {...edText(`${P}.button`)}>{copy.button}</span>
                     <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
                   </>
                 )}

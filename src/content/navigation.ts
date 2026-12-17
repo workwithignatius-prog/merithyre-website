@@ -1,41 +1,24 @@
-import { site } from "./site";
+import { cms } from "./cms";
 import { segments } from "./segments";
 
-export const mainNav = [
-  { label: "How it works", href: "/#how-it-works" },
-  { label: "Solutions", href: "/staffing/", children: segments },
-  { label: "Pricing", href: "/pricing/" },
-  { label: "About", href: "/about-us/" },
-  { label: "Blog", href: site.blogUrl },
-] as const;
+/*
+ * Menu bar and footer, edited in WordPress (Edit website: click the menu or footer).
+ * cms.json shared.nav / shared.footer; the Solutions entries always come from the solution pages.
+ */
 
-export const footerNav = [
-  {
-    title: "Product",
-    links: [
-      { label: "How it works", href: "/#how-it-works" },
-      { label: "Features", href: "/#features" },
-      { label: "Compliance", href: "/#compliance" },
-      { label: "Pricing", href: "/pricing/" },
-    ],
-  },
-  {
-    title: "Solutions",
-    links: segments.map((s) => ({ label: s.name, href: s.href })),
-  },
-  {
-    title: "Company",
-    links: [
-      { label: "About", href: "/about-us/" },
-      { label: "Contact", href: "/contact-us/" },
-      { label: "Blog", href: site.blogUrl },
-    ],
-  },
-  {
-    title: "Legal",
-    links: [
-      { label: "Privacy Policy", href: site.privacyUrl },
-      { label: "Terms of Service", href: site.termsUrl },
-    ],
-  },
-] as const;
+export const nav = cms.shared.nav;
+export const footer = cms.shared.footer;
+
+export type NavLinkItem = (typeof nav.links)[number];
+export type FooterColumn = (typeof footer.columns)[number];
+
+export const mainNav = [
+  ...nav.links.slice(0, 1).map((l) => ({ label: l.text, href: l.href })),
+  { label: nav.solutions, href: "/staffing/", children: segments },
+  ...nav.links.slice(1).map((l) => ({ label: l.text, href: l.href })),
+];
+
+export const footerNav = footer.columns.map((col) => ({
+  title: col.title,
+  links: col.solutions ? segments.map((s) => ({ label: s.name, href: s.href })) : col.links.map((l) => ({ label: l.text, href: l.href })),
+}));

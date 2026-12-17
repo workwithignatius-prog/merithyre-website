@@ -5,7 +5,12 @@ import { ChevronDown } from "lucide-react";
 import type { PostSummary } from "@/content/blog";
 import { buttonClasses } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
+import { edText, text } from "@/components/cms/editable";
 import { PostCard } from "./post-card";
+
+/** Button labels in cms.json (pages.blog). */
+const ALL = "pages.blog.allTopics";
+const MORE = "pages.blog.showMore";
 
 /** Cards revealed per "Show more" click: four rows of three on desktop. */
 const BATCH = 12;
@@ -42,12 +47,13 @@ export function BlogGrid({ posts, categories }: { posts: PostSummary[]; categori
               type="button"
               aria-pressed={on}
               onClick={() => setActive(c)}
+              {...(c === null ? edText(ALL) : {})}
               className={cn(
                 "h-10 rounded-full border px-4 text-sm font-medium transition-colors duration-200",
                 on ? "border-white bg-white text-[#0b0b0c]" : "border-white/15 text-fg hover:border-white/35 hover:bg-white/[0.05]",
               )}
             >
-              {c ?? "All topics"}
+              {c ?? text(ALL)}
             </button>
           );
         })}
@@ -72,7 +78,7 @@ export function BlogGrid({ posts, categories }: { posts: PostSummary[]; categori
             }}
             className={buttonClasses("secondary", "md")}
           >
-            Show more articles
+            <span {...edText(MORE)}>{text(MORE)}</span>
             <ChevronDown aria-hidden className="size-4 transition-transform duration-200 group-hover:translate-y-0.5" />
           </button>
           <p aria-hidden className="text-[13px] text-subtle">

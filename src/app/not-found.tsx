@@ -1,4 +1,5 @@
 import { ButtonLink } from "@/components/ui/button";
+import { Text, link } from "@/components/cms/editable";
 
 export default function NotFound() {
   return (
@@ -6,15 +7,11 @@ export default function NotFound() {
       <div aria-hidden className="bg-hero-center pointer-events-none absolute inset-x-0 -top-40 bottom-0" />
       <div className="relative mx-auto max-w-xl">
         <p className="font-display text-8xl font-bold tracking-[-0.05em] text-white">404</p>
-        <h1 className="mt-4 text-3xl font-bold tracking-[-0.03em] text-white">This page isn&apos;t in the pipeline.</h1>
-        <p className="mt-4 text-white/75">It may have moved when we rebuilt the site. Blog posts now live under /blog/.</p>
+        <Text as="h1" path="pages.notFound.title" className="mt-4 text-3xl font-bold tracking-[-0.03em] text-white" />
+        <Text as="p" path="pages.notFound.body" className="mt-4 text-white/75" />
         <div className="mt-9 flex flex-wrap justify-center gap-3">
-          <ButtonLink href="/" arrow>
-            Back to home
-          </ButtonLink>
-          <ButtonLink href="/blog/" variant="glass">
-            Read the blog
-          </ButtonLink>
+          <ButtonLink {...link("pages.notFound.primary")} arrow />
+          <ButtonLink {...link("pages.notFound.secondary")} variant="glass" />
         </div>
       </div>
     </section>

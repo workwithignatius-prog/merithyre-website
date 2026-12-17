@@ -7,28 +7,37 @@ import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { Logo } from "./logo";
 import { ButtonLink } from "@/components/ui/button";
 import { segments } from "@/content/segments";
-import { site } from "@/content/site";
+import { nav, type NavLinkItem } from "@/content/navigation";
+import { edItem, edLink, edList, edText, items, link } from "@/components/cms/editable";
 import { cn } from "@/lib/cn";
 
-const links = [
-  // Hidden in the desktop bar between 1024 and 1279px, where there isn't room for every link.
-  { label: "How it works", href: "/#how-it-works", wideOnly: true },
-  { label: "Pricing", href: "/pricing/", sticker: "$149" },
-  { label: "About", href: "/about-us/" },
-  { label: "Blog", href: site.blogUrl },
-  { label: "Contact us", href: "/contact-us/" },
-];
+// Menu links (cms.json shared.nav.links). "wideOnly" links are hidden in the desktop bar
+// between 1024 and 1279px, where there isn't room for every link.
+const LINKS = "shared.nav.links";
+const links = items<NavLinkItem>(LINKS);
 
-function NavLink({ href, className, onClick, children }: { href: string; className?: string; onClick?: () => void; children: React.ReactNode }) {
+function NavLink({
+  href,
+  edit,
+  className,
+  onClick,
+  children,
+}: {
+  href: string;
+  edit: string;
+  className?: string;
+  onClick?: () => void;
+  children: React.ReactNode;
+}) {
   if (href.startsWith("http")) {
     return (
-      <a href={href} className={className} onClick={onClick}>
+      <a href={href} className={className} onClick={onClick} {...edLink(edit)}>
         {children}
       </a>
     );
   }
   return (
-    <Link href={href} className={className} onClick={onClick}>
+    <Link href={href} className={className} onClick={onClick} {...edLink(edit)}>
       {children}
     </Link>
   );
@@ -86,7 +95,7 @@ export function Navbar() {
       >
         <Logo />
 
-        <ul className="hidden items-center gap-0.5 lg:ml-4 lg:flex xl:absolute xl:left-1/2 xl:ml-0 xl:-translate-x-1/2">
+        <ul className="hidden items-center gap-0.5 lg:ml-4 lg:flex xl:absolute xl:left-1/2 xl:ml-0 xl:-translate-x-1/2" {...edList(LINKS)}>
           <li ref={menuRef} className="relative" onMouseEnter={openMenu} onMouseLeave={closeMenuSoon}>
             <button
               type="button"
@@ -95,7 +104,7 @@ export function Navbar() {
               onClick={() => setMenuOpen((o) => !o)}
               className={cn(linkCls, "gap-1", menuOpen ? "text-white" : "text-white/75 hover:text-white")}
             >
-              Solutions
+              <span {...edText("shared.nav.solutions")}>{nav.solutions}</span>
               <ChevronDown aria-hidden className={cn("size-4 transition-transform duration-200", menuOpen && "rotate-180")} />
             </button>
             <div
@@ -125,27 +134,33 @@ export function Navbar() {
                   ))}
                 </div>
                 <Link
-                  href="/pricing/"
+                  href={nav.pricingLink.href}
                   onClick={() => setMenuOpen(false)}
                   className="group mt-1 flex items-center justify-between rounded-2xl bg-white/[0.04] px-4 py-3 text-[13px] text-muted transition-colors hover:bg-white/[0.07]"
+                  {...edLink("shared.nav.pricingLink")}
                 >
-                  <span>Every plan includes the full pipeline</span>
+                  <span {...edText("shared.nav.pricingNote")}>{nav.pricingNote}</span>
                   <span className="inline-flex items-center gap-1 font-medium text-fg">
-                    See pricing
+                    <span data-mh-link-text="">{nav.pricingLink.text}</span>
                     <ArrowRight aria-hidden className="size-3.5 transition-transform group-hover:translate-x-0.5" />
                   </span>
                 </Link>
               </div>
             </div>
           </li>
-          {links.map((l) => (
-            <li key={l.label} className={"wideOnly" in l && l.wideOnly ? "hidden xl:block" : undefined}>
-              <NavLink href={l.href} className={cn(linkCls, pathname === l.href || (l.href === "/blog/" && pathname?.startsWith("/blog/")) ? "text-white after:scale-x-100" : "text-white/75 hover:text-white")}>
-                {l.label}
+          {links.map(([l, i, p]) => (
+            <li key={i} className={l.wideOnly ? "hidden xl:block" : undefined} {...edItem(i)}>
+              <NavLink
+                href={l.href}
+                edit={p}
+                className={cn(linkCls, pathname === l.href || (l.href === "/blog/" && pathname?.startsWith("/blog/")) ? "text-white after:scale-x-100" : "text-white/75 hover:text-white")}
+              >
+                <span data-mh-link-text="">{l.text}</span>
                 {l.sticker && (
                   <span
                     aria-hidden
                     className="absolute -right-2.5 -top-2.5 rotate-[14deg] rounded-md bg-mh-400 px-1.5 py-px text-[10px] font-bold leading-4 text-[#062012] shadow-sm"
+                    {...edText(`${p}.sticker`)}
                   >
                     {l.sticker}
                   </span>
@@ -156,12 +171,8 @@ export function Navbar() {
         </ul>
 
         <div className="ml-auto flex items-center gap-2">
-          <ButtonLink href={site.loginHref} size="sm" variant="mint" className="h-12 px-4 text-base max-sm:hidden xl:px-5">
-            Sign in
-          </ButtonLink>
-          <ButtonLink href={site.trialHref} size="sm" variant="sun" className="h-12 px-5 text-base max-sm:hidden xl:px-6">
-            Start a Free Trial
-          </ButtonLink>
+          <ButtonLink {...link("shared.nav.signIn")} size="sm" variant="mint" className="h-12 px-4 text-base max-sm:hidden xl:px-5" />
+          <ButtonLink {...link("shared.nav.trial")} size="sm" variant="sun" className="h-12 px-5 text-base max-sm:hidden xl:px-6" />
           <button
             type="button"
             onClick={() => setMobileOpen((o) => !o)}
@@ -180,7 +191,9 @@ export function Navbar() {
         hidden={!mobileOpen}
         className="mx-auto mt-2 max-h-[calc(100dvh-7rem)] max-w-[1180px] overflow-y-auto rounded-[28px] border border-white/10 bg-[#121315] p-3 shadow-[0_30px_80px_-24px_rgb(0_0_0/0.9)] lg:hidden"
       >
-        <p className="px-3 pb-1 pt-2 text-[13px] font-medium text-subtle">Solutions</p>
+        <p className="px-3 pb-1 pt-2 text-[13px] font-medium text-subtle" {...edText("shared.nav.solutions")}>
+          {nav.solutions}
+        </p>
         <ul className="grid gap-0.5 sm:grid-cols-2">
           {segments.map((s) => (
             <li key={s.slug}>
@@ -192,23 +205,23 @@ export function Navbar() {
           ))}
         </ul>
         <div className="my-2 h-px bg-white/[0.07]" />
-        <ul className="grid gap-0.5">
-          {links.map((l) => (
-            <li key={l.label}>
-              <NavLink href={l.href} onClick={() => setMobileOpen(false)} className="flex items-center gap-2 rounded-2xl px-3 py-3 text-lg text-fg hover:bg-white/[0.05]">
-                {l.label}
-                {l.sticker && <span className="rounded-md bg-mh-400 px-1.5 text-[11px] font-bold text-[#062012]">from {l.sticker}</span>}
+        <ul className="grid gap-0.5" {...edList(LINKS)}>
+          {links.map(([l, i, p]) => (
+            <li key={i} {...edItem(i)}>
+              <NavLink href={l.href} edit={p} onClick={() => setMobileOpen(false)} className="flex items-center gap-2 rounded-2xl px-3 py-3 text-lg text-fg hover:bg-white/[0.05]">
+                <span data-mh-link-text="">{l.text}</span>
+                {l.sticker && (
+                  <span className="rounded-md bg-mh-400 px-1.5 text-[11px] font-bold text-[#062012]">
+                    <span {...edText("shared.nav.stickerPrefix")}>{nav.stickerPrefix}</span> <span {...edText(`${p}.sticker`)}>{l.sticker}</span>
+                  </span>
+                )}
               </NavLink>
             </li>
           ))}
         </ul>
         <div className="mt-2 grid gap-2 sm:grid-cols-2">
-          <ButtonLink href={site.loginHref} size="lg" variant="mint" className="w-full" onClick={() => setMobileOpen(false)}>
-            Sign in
-          </ButtonLink>
-          <ButtonLink href={site.trialHref} size="lg" variant="sun" arrow className="w-full" onClick={() => setMobileOpen(false)}>
-            Start a Free Trial
-          </ButtonLink>
+          <ButtonLink {...link("shared.nav.signIn")} size="lg" variant="mint" className="w-full" onClick={() => setMobileOpen(false)} />
+          <ButtonLink {...link("shared.nav.trial")} size="lg" variant="sun" arrow className="w-full" onClick={() => setMobileOpen(false)} />
         </div>
       </div>
     </header>
