@@ -358,6 +358,15 @@
   .article tbody tr:last-child td { border-bottom: 0; }
   .article code { border-radius: 6px; background: var(--color-paper-2); padding: 0.1em 0.35em; font-family: var(--font-mono); font-size: 0.9em; }
   .article hr { margin: 2.4em 0; border: 0; border-top: 1px solid rgb(0 0 0 / 0.1); }
+  /* Legal pages: short reference tables fit the sheet instead of scrolling. */
+  .article .table-scroll.fit table { min-width: 0; }
+  @media (max-width: 599px) {
+    .article .table-scroll.fit::before { content: none; }
+    .article .table-scroll.fit :is(th, td) { padding: 0.65em 0.75em; }
+  }
+  .article .contact-list { list-style: none; padding-left: 0; }
+  .article .contact-list a { overflow-wrap: anywhere; }
+  .article.legal { font-size: 16.5px; }
 }
 
 @layer components {

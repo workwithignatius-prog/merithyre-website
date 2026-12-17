@@ -24,6 +24,8 @@ const pages = [
   { path: "/about-us/", priority: "0.6", changefreq: "yearly" },
   { path: "/contact-us/", priority: "0.6", changefreq: "yearly" },
   { path: "/blog/", priority: "0.7", changefreq: "weekly", lastmod: latestPost },
+  { path: "/privacy-policy/", priority: "0.3", changefreq: "yearly", lastmod: "2026-08-04" },
+  { path: "/terms-of-service/", priority: "0.3", changefreq: "yearly", lastmod: "2026-08-04" },
 ];
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

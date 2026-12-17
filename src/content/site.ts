@@ -21,9 +21,8 @@ export const site = {
     youtube: "https://www.youtube.com/@MeritHyreAI",
   },
   blogUrl: "/blog/",
-  // The legal pages still live on the current WordPress site.
-  privacyUrl: "https://merithyre.ai/privacy-policy/",
-  termsUrl: "https://merithyre.ai/terms-of-service/",
+  privacyUrl: "/privacy-policy/",
+  termsUrl: "/terms-of-service/",
   demoHref: "/contact-us/?topic=demo",
   /**
    * Zoho CRM Web-to-Lead: where the contact form and lead pop-up send leads (see src/lib/leads.ts).

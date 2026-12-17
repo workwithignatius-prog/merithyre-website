@@ -55,6 +55,18 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://merithyre.ai/privacy-policy/</loc>
+    <lastmod>2026-08-04</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://merithyre.ai/terms-of-service/</loc>
+    <lastmod>2026-08-04</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
     <loc>https://merithyre.ai/blog/alex-ai-vs-merithyre-for-healthcare-and-nursing-hiring/</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
