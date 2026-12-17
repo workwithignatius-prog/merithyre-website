@@ -22,6 +22,7 @@ import {
   Zap,
 } from "lucide-react";
 import { ChipText, FloatChip } from "@/components/ui/decor";
+import { fromPrice, trialCredit, usd } from "@/content/pricing";
 
 /*
  * Floating product fragments that sit in the empty space beside centred headings
@@ -277,13 +278,13 @@ export function PricingHeroChips() {
   return (
     <>
       <FloatChip className="left-0 -top-6" angle={-5}>
-        <ChipText top="$119" bottom="/ month, billed annually" topClass="font-display text-xl" />
+        <ChipText top={usd(fromPrice.annual)} bottom="/ month, billed annually" topClass="font-display text-xl" />
       </FloatChip>
       <FloatChip className="left-14 top-[44%]" tone="amber" shape="pill" angle={3} delay={1.6}>
         <span className={`${pillIcon} bg-[#2b1c04]/10`}>
           <Gift className="size-3.5" />
         </span>
-        <span className="font-semibold">$10 free credit</span>
+        <span className="font-semibold">{usd(trialCredit)} free credit</span>
         <span className="text-[#2b1c04]/75">to start</span>
       </FloatChip>
       <FloatChip className="left-4 -bottom-8" shape="pill" angle={-3} delay={3.2}>
@@ -301,7 +302,7 @@ export function PricingHeroChips() {
       </FloatChip>
       <FloatChip className="right-0 top-[38%]" angle={-3} delay={3.8}>
         <span className="size-2.5 shrink-0 rounded-full bg-mh-400" />
-        <ChipText top="Save 20%" bottom="with annual billing" />
+        <ChipText top={`Save ${Math.round((1 - fromPrice.annual / fromPrice.monthly) * 100)}%`} bottom="with annual billing" />
       </FloatChip>
       <FloatChip className="right-10 -bottom-9" angle={4} delay={1}>
         <span className={`${iconBox} bg-white/[0.06] text-mh-300`}>
@@ -396,7 +397,7 @@ export function ContactHeroChips() {
         <span className={`${pillIcon} bg-[#2b1c04]/10`}>
           <Gift className="size-3.5" />
         </span>
-        <span className="font-semibold">$10 free credit</span>
+        <span className="font-semibold">{usd(trialCredit)} free credit</span>
         <span className="text-[#2b1c04]/75">to start</span>
       </FloatChip>
     </>
