@@ -1,25 +1,24 @@
+import { cms } from "./cms";
+
+const { contact, socials } = cms.settings;
+
 export const site = {
   name: "MeritHyre",
   url: "https://merithyre.ai",
   tagline: "AI-native recruitment automation",
-  description:
-    "MeritHyre sources, screens, ranks and interviews every applicant, then hands your team a decision-ready shortlist. From $149/month. Cancel any time.",
+  // Description, contact details and social links are edited in WordPress (Website screen).
+  description: cms.settings.description,
   contact: {
-    phone: "650-374-4160",
-    phoneHref: "tel:+16503744160",
-    email: "support@merithyre.ai",
+    phone: contact.phone,
+    phoneHref: `tel:+1${contact.phone.replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "")}`,
+    email: contact.email,
     /**
-     * Office address, one line per entry. Only the city for now; add the street line (and ZIP)
-     * first when known, and the "Get directions" / Google Maps links come back on the contact page.
+     * Office address, one line per entry. With only a city, the "Get directions" /
+     * Google Maps links stay off the contact page; add the street line (and ZIP) to bring them back.
      */
-    address: ["San Jose, CA"] as string[],
+    address: contact.address,
   },
-  socials: {
-    linkedin: "https://www.linkedin.com/company/merithyre",
-    x: "https://x.com/merithyre",
-    facebook: "https://www.facebook.com/merithyre/",
-    youtube: "https://www.youtube.com/@MeritHyreAI",
-  },
+  socials,
   blogUrl: "/blog/",
   privacyUrl: "/privacy-policy/",
   termsUrl: "/terms-of-service/",

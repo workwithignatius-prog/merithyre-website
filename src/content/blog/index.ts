@@ -1,8 +1,8 @@
 import postsData from "./posts.json";
 
 /**
- * Blog posts migrated from the WordPress site (see scripts/import-wordpress-posts.py).
- * `html` is sanitised at import time to a small tag allow-list.
+ * Blog posts. Written in WordPress and copied into posts.json on every publish
+ * (scripts/fetch-cms.mjs); `html` is cleaned to a small tag allow-list on the way.
  */
 export type BlogPost = {
   slug: string;
@@ -16,13 +16,15 @@ export type BlogPost = {
   category: string;
   categorySlug: string;
   image: { src: string; width: number; height: number; alt: string };
+  /** 1200x630 JPG for link previews (posts from WordPress); otherwise derived from the cover. */
+  shareImage?: string;
   readingMinutes: number;
   toc: { id: string; text: string }[];
   html: string;
 };
 
 /** Card-sized view of a post (no body), safe to pass to client components. */
-export type PostSummary = Omit<BlogPost, "html" | "toc" | "seoTitle">;
+export type PostSummary = Omit<BlogPost, "html" | "toc" | "seoTitle" | "shareImage">;
 
 export const posts: BlogPost[] = (postsData as BlogPost[]).slice().sort((a, b) => b.date.localeCompare(a.date));
 

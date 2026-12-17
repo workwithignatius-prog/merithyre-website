@@ -1,7 +1,10 @@
 import legal from "./legal.json";
 
-/* Privacy Policy and Terms of Service, carried over word for word from the WordPress site
-   (src/content/legal.json: section HTML plus contents). Edit the text there; dates and blurbs here. */
+/*
+ * Privacy Policy and Terms of Service. The text, title, summary, description and "last updated"
+ * date are edited in WordPress (Pages) and land in legal.json on every publish
+ * (scripts/fetch-cms.mjs); the copy in git is the latest snapshot.
+ */
 
 export type LegalSlug = "privacy-policy" | "terms-of-service";
 
@@ -20,27 +23,17 @@ export type LegalPage = {
   toc: { id: string; text: string }[];
 };
 
+type LegalEntry = Omit<LegalPage, "slug" | "path" | "contactEmail">;
+const entries = legal as Record<LegalSlug, LegalEntry>;
+
+const page = (slug: LegalSlug, contactEmail: string): LegalPage => ({
+  slug,
+  path: `/${slug}/`,
+  contactEmail,
+  ...entries[slug],
+});
+
 export const legalPages: Record<LegalSlug, LegalPage> = {
-  "privacy-policy": {
-    slug: "privacy-policy",
-    path: "/privacy-policy/",
-    title: "Privacy Policy",
-    description:
-      "How MeritHyre collects, uses, shares and protects personal information across its AI sourcing, screening and interview platform.",
-    summary: "What we collect, why we collect it, who we share it with and the choices you have.",
-    updated: "2026-08-04",
-    contactEmail: "privacy@merithyre.ai",
-    ...legal["privacy-policy"],
-  },
-  "terms-of-service": {
-    slug: "terms-of-service",
-    path: "/terms-of-service/",
-    title: "Terms of Service",
-    description:
-      "The terms that govern your use of MeritHyre, including accounts, subscriptions, billing, acceptable use, data and liability.",
-    summary: "The agreement between you and MeritHyre when you use our website and platform.",
-    updated: "2026-08-04",
-    contactEmail: "support@merithyre.ai",
-    ...legal["terms-of-service"],
-  },
+  "privacy-policy": page("privacy-policy", "privacy@merithyre.ai"),
+  "terms-of-service": page("terms-of-service", "support@merithyre.ai"),
 };

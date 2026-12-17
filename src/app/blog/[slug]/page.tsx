@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
   // Search results get the short seoTitle (<= 60 chars); share cards keep the full headline.
   const base = pageMetadata({ title: post.seoTitle, description: post.description, path, absoluteTitle: true });
   // Share cards use the JPG copy of the cover (public/blog/og/, made by scripts/blog-graphics): LinkedIn skips WebP.
-  const shareSrc = post.image.src.replace("/blog/graphics/", "/blog/og/").replace(/\.webp$/, ".jpg");
+  const shareSrc = post.shareImage ?? post.image.src.replace("/blog/graphics/", "/blog/og/").replace(/\.webp$/, ".jpg");
   const image = { url: shareSrc, width: 1200, height: 630, alt: post.image.alt };
   return {
     ...base,

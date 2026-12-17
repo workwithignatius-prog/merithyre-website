@@ -35,6 +35,17 @@ Redirects (in `next.config.ts`, normal builds only):
 - WordPress served posts at the root (`/<slug>/`); each one now 301s to `/blog/<slug>/`
 - `/category/…`, `/tag/…`, `/author/…` → `/blog/`, and `/feed/` → `/rss.xml`
 
+## CMS (WordPress)
+
+The team edits blog posts, legal pages, contact details, the announcement bar, the lead pop-up, pricing and
+testimonials in WordPress at cms.merithyre.ai, with Administrator, Marketing and Sales logins. Publishing there
+rebuilds this site and uploads it to Bluehost through GitHub Actions. Setup, roles and how it works:
+[docs/CMS.md](docs/CMS.md).
+
+Those values are read from `src/content/cms.json`, `src/content/blog/posts.json` and `src/content/legal.json`,
+which each deploy refreshes from WordPress and commits back. Edit them in WordPress once it is live, or a deploy
+will overwrite the file.
+
 ## Editing copy
 
 All copy lives in `src/content/`, separate from layout:
@@ -59,7 +70,7 @@ table of contents, reading time) with their images converted to WebP in `public/
 - **Search titles:** each post has a `seoTitle` (60 characters or less) for the `<title>` tag, set in the importer's
   `SEO_TITLES` table; the on-page headline keeps the full title. The importer also strips `utm_` tags from links
   to our own pages.
-- **Add or edit a post:** edit `posts.json` (keep the same fields, including `seoTitle`). The page, sitemap entry, RSS item and
+- **Add or edit a post:** in WordPress once the CMS is live (see [docs/CMS.md](docs/CMS.md)); until then, edit `posts.json` (keep the same fields, including `seoTitle`). The page, sitemap entry, RSS item and
   structured data are generated from it.
 - Body HTML is restricted to headings, paragraphs, lists, links, quotes, tables and images, and is styled by `.article`
   in `globals.css` (the light reading sheet).
@@ -171,7 +182,7 @@ This builds every page as plain HTML for the real domain into `out/` and zips it
 ## Before launch
 
 1. **Testimonials:** all quotes are carried over word-for-word from the current site. Confirm each named customer, then add logos and names where allowed.
-2. **Legal pages:** Privacy and Terms still link to the WordPress URLs (`privacyUrl`, `termsUrl`). Move them over (or keep WordPress on a subdomain) before this site replaces merithyre.ai. The blog has been migrated.
+2. **CMS:** follow the one-time setup in [docs/CMS.md](docs/CMS.md) (WordPress on cms.merithyre.ai, team logins, GitHub and Bluehost details), then run the Deploy workflow.
 3. **Search Console:** after launch, submit `https://merithyre.ai/sitemap.xml` and check that the old post URLs report as redirects.
 4. **Compliance wording:** only NYC Local Law 144 is claimed (`regulations` in `src/content/site.ts`). Have counsel approve it.
 5. **Product visuals** are illustrative HTML mockups (sample names, labelled as sample data). Add the real demo video via `demoVideo` (above) when it's ready.

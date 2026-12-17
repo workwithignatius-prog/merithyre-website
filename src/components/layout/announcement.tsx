@@ -1,16 +1,9 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { cms } from "@/content/cms";
 
-const items: { text: string; href?: string }[] = [
-  {
-    text: "New guide: how to spot fake profiles and proxy interviewees",
-    href: "/blog/candidate-fraud-in-hiring-spot-fake-profiles-and-proxies/",
-  },
-  { text: "Plans from $149/month, or $119/month billed annually." },
-  { text: "Live in under a day." },
-  { text: "Works with any ATS, CRM or HRIS you already use." },
-  { text: "Built by recruiters with 20 years in staffing." },
-];
+// Edited in WordPress (Website screen, Announcement bar).
+const items = cms.settings.announcement.filter((it) => it.text.trim());
 
 function Row({ hidden }: { hidden?: boolean }) {
   return (
@@ -38,6 +31,7 @@ function Row({ hidden }: { hidden?: boolean }) {
 
 /** Scrolling announcement bar. Pauses on hover; static for reduced motion. */
 export function Announcement() {
+  if (!items.length) return null;
   return (
     <div className="relative z-10 overflow-hidden border-b border-white/[0.06] bg-[#050505] text-[13px] text-white/70">
       <div className="animate-marquee flex w-max py-2.5 hover:[animation-play-state:paused] motion-reduce:animate-none">

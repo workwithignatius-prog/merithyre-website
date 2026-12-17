@@ -4,10 +4,11 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { usePathname } from "next/navigation";
 import { ArrowRight, Check, CheckCircle2, LoaderCircle, X } from "lucide-react";
 import { site } from "@/content/site";
+import type { LeadPopupCopy } from "@/content/cms";
 import { sendLead } from "@/lib/leads";
 
 /*
- * Lead capture pop-up. Opens 7 seconds into a visit (counted from the first page,
+ * Lead capture pop-up (copy and timing edited in WordPress, Website screen). Opens 7 seconds into a visit (counted from the first page,
  * so moving between pages doesn't restart the clock). Closing it without sending
  * brings it back 15 seconds later (also across pages and later visits); sending the
  * form keeps it away for good. Not shown on the
@@ -16,8 +17,6 @@ import { sendLead } from "@/lib/leads";
  * Add ?lead-popup to any URL to see it after 1 second (for checking the design).
  */
 
-const DELAY_MS = 7_000;
-const REOPEN_MS = 15_000;
 const STORE = "mh-lead-popup";
 const VISIT = "mh-visit-start";
 const SKIP_PATHS = ["/contact-us/", "/start-free-trial/"];
@@ -70,9 +69,10 @@ const fields = [
   { name: "company", label: "Company", type: "text", auto: "organization", placeholder: "Acme Staffing" },
 ] as const;
 
-const perks = ["On one of your real roles", "30 minutes, no setup", "We reply within one business day"];
-
-export function LeadPopup() {
+export function LeadPopup({ copy }: { copy: LeadPopupCopy }) {
+  const DELAY_MS = copy.delaySeconds * 1000;
+  const REOPEN_MS = copy.reopenSeconds * 1000;
+  const perks = copy.perks;
   const pathname = usePathname();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const shownRef = useRef(false);
@@ -112,7 +112,7 @@ export function LeadPopup() {
     const openAt = Math.max(start + DELAY_MS, dismissedAt() + REOPEN_MS);
     timer = setTimeout(tryOpen, preview && round === 0 ? 1000 : Math.max(0, openAt - Date.now()));
     return () => clearTimeout(timer);
-  }, [pathname, round]);
+  }, [pathname, round, DELAY_MS, REOPEN_MS]);
 
   const close = () => dialogRef.current?.close();
   const onClose = () => {
@@ -220,19 +220,19 @@ export function LeadPopup() {
                 <CheckCircle2 aria-hidden className="size-7" />
               </span>
               <p className="mt-5 text-2xl font-semibold tracking-[-0.03em]">Thanks, {firstName}.</p>
-              <p className="mt-2 max-w-xs text-muted">We&apos;ll be in touch within one business day to set up your demo.</p>
+              <p className="mt-2 max-w-xs text-muted">{copy.thanks}</p>
               <button type="button" onClick={close} className="mt-7 text-sm font-medium text-mh-300 hover:text-mh-200">
                 Back to the site
               </button>
             </div>
           ) : (
             <form noValidate onSubmit={onSubmit}>
-              <p className="text-[13px] font-medium text-mh-300">Hiring for a role right now?</p>
+              <p className="text-[13px] font-medium text-mh-300">{copy.eyebrow}</p>
               <h2 id="lead-popup-title" tabIndex={-1} className="mt-2 pr-8 outline-none font-display text-[28px] font-bold leading-[1.05] tracking-[-0.035em] text-white sm:text-[32px]">
-                See MeritHyre run one of your real roles.
+                {copy.title}
               </h2>
               <p className="mt-3 text-[15px] leading-relaxed text-muted">
-                Leave your details and we&apos;ll set up a 30-minute live demo on a role you&apos;re hiring for.
+                {copy.body}
               </p>
 
               <div className="mt-6 grid gap-3.5 sm:grid-cols-2">
@@ -278,7 +278,7 @@ export function LeadPopup() {
                   <LoaderCircle aria-hidden className="size-4 animate-spin" />
                 ) : (
                   <>
-                    Book my demo
+                    {copy.button}
                     <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
                   </>
                 )}

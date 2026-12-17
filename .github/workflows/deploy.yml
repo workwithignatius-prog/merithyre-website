@@ -1,0 +1,112 @@
+# Publishes merithyre.ai.
+#
+# Runs when:
+#   - someone publishes or updates content in WordPress (the MeritHyre CMS plugin starts it),
+#   - code is pushed to main,
+#   - someone clicks "Run workflow" here.
+#
+# Steps: download the published content from WordPress, build the static site, upload it to
+# Bluehost over FTPS, then save the content snapshot in git (a versioned backup of every
+# post, setting and image, and what the next code change builds from).
+#
+# Settings (repository Settings > Secrets and variables > Actions), see docs/CMS.md:
+#   Variables: WORDPRESS_URL (https://cms.merithyre.ai), FTP_REMOTE_DIR (default public_html)
+#   Secrets:   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD
+# Until they are set, the workflow builds from the content in git and skips the upload.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "docs/**"
+      - "**.md"
+  workflow_dispatch:
+    inputs:
+      reason:
+        description: Why (filled in by WordPress)
+        required: false
+        default: Manual run
+
+permissions:
+  contents: write
+
+# One deploy at a time. A newer request waits and replaces any older one still waiting,
+# so ten quick saves in WordPress cause at most two builds.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      WORDPRESS_URL: ${{ vars.WORDPRESS_URL }}
+    steps:
+      - name: Why
+        env:
+          REASON: ${{ github.event.inputs.reason || github.event.head_commit.message || 'Deploy' }}
+        run: echo "::notice::$(printf '%s' "$REASON" | head -n1 | tr -d ':')"
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Download content from WordPress
+        run: npm run cms:fetch
+
+      - name: Build the static site
+        run: npm run build:static
+
+      - name: Upload to Bluehost
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_REMOTE_DIR: ${{ vars.FTP_REMOTE_DIR || 'public_html' }}
+          # "sftp" if SSH access is on for the Bluehost account; otherwise FTP over TLS.
+          FTP_PROTOCOL: ${{ vars.FTP_PROTOCOL || 'ftp' }}
+          # Set to "false" only if the FTP server's certificate does not match FTP_SERVER.
+          FTP_VERIFY_TLS: ${{ vars.FTP_VERIFY_TLS || 'true' }}
+        run: |
+          if [ -z "$FTP_SERVER" ] || [ -z "$FTP_USERNAME" ] || [ -z "$FTP_PASSWORD" ]; then
+            echo "::warning::FTP secrets are not set, so nothing was uploaded. See docs/CMS.md."
+            exit 0
+          fi
+          sudo apt-get install -y -qq lftp > /dev/null
+          # Split the build: files whose names change when their content does (scripts, styles,
+          # pictures) go first and are skipped when already there; then the pages and data
+          # files, always replaced. Visitors never get a page whose files are still on the way.
+          # Nothing on the server is deleted.
+          pages='--include=*/ --include=*.html --include=*.txt --include=*.xml --include=*.json --include=.htaccess'
+          mkdir -p deploy
+          rsync -a $pages --exclude='*' --prune-empty-dirs out/ deploy/pages/
+          rsync -a --exclude='*.html' --exclude='*.txt' --exclude='*.xml' --exclude='*.json' --exclude='.htaccess' out/ deploy/assets/
+          export LFTP_PASSWORD="$FTP_PASSWORD"
+          lftp --env-password -u "$FTP_USERNAME" "$FTP_PROTOCOL://$FTP_SERVER" -e "
+            set net:max-retries 3; set net:timeout 30; set net:reconnect-interval-base 5;
+            set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate $FTP_VERIFY_TLS;
+            set sftp:auto-confirm yes;
+            mirror --reverse --parallel=4 --ignore-time --no-perms --verbose=1 deploy/assets/ $FTP_REMOTE_DIR/;
+            mirror --reverse --parallel=4 --no-perms --verbose=1 deploy/pages/ $FTP_REMOTE_DIR/;
+            bye"
+          echo "::notice::merithyre.ai updated."
+
+      - name: Save the content snapshot in git
+        if: env.WORDPRESS_URL != ''
+        env:
+          REASON: ${{ github.event.inputs.reason || 'Deploy' }}
+        run: |
+          git add src/content/cms.json src/content/blog/posts.json src/content/legal.json public/cms-media public/sitemap.xml public/rss.xml
+          if git diff --cached --quiet; then echo "No content changes."; exit 0; fi
+          git config user.name "MeritHyre CMS"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Content update from WordPress" -m "$REASON"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep $((i * 5)); done
+          echo "::warning::Could not save the content snapshot (the site itself was updated)."

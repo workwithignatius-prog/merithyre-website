@@ -1,0 +1,19 @@
+# Scheduled blog posts: WordPress publishes a scheduled post the next time someone visits it,
+# and a CMS subdomain gets few visits. This nudges WordPress every hour, so a post scheduled
+# for 9:00 goes live by about 10:00 at the latest (publishing it then starts the Deploy workflow).
+name: Scheduled posts
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  wake-wordpress:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    if: vars.WORDPRESS_URL != ''
+    steps:
+      - run: curl -fsS -m 60 -o /dev/null "${{ vars.WORDPRESS_URL }}/wp-cron.php?doing_wp_cron" && echo "WordPress checked for scheduled posts."

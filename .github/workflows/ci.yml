@@ -1,0 +1,52 @@
+# Checks every change before it can reach the live site:
+# lint, type check, the static build Bluehost gets, and the WordPress plugin.
+# The plugin zip (with today's posts for the one-click import) is attached to each run.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches-ignore: [main, gh-pages]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Type check
+        run: npx tsc --noEmit
+
+      - name: Static build (what Bluehost serves)
+        run: npm run build:static
+
+      - name: WordPress plugin syntax
+        run: for f in wordpress/merithyre-cms/*.php wordpress/merithyre-cms/includes/*.php; do php -l "$f"; done
+
+      - name: Pack the WordPress plugin
+        run: npm run cms:plugin
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: merithyre-cms-plugin
+          path: dist/merithyre-cms.zip
+          retention-days: 30

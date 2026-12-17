@@ -10,6 +10,7 @@ import { VoiceWidget } from "@/components/layout/voice-widget";
 import { LeadPopup } from "@/components/layout/lead-popup";
 import { Preloader } from "@/components/layout/preloader";
 import { site } from "@/content/site";
+import { cms } from "@/content/cms";
 import { ogImage } from "@/lib/metadata";
 import "./globals.css";
 
@@ -63,7 +64,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
-        <LeadPopup />
+        {cms.settings.leadPopup.enabled && <LeadPopup copy={cms.settings.leadPopup} />}
         <VoiceWidget />
       </body>
     </html>

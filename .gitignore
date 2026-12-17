@@ -49,3 +49,4 @@ __pycache__/
 
 # static build zip (npm run build:static)
 /dist/
+/public/cms-media.new/
