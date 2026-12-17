@@ -6,43 +6,67 @@ and there is nothing extra to pay for.
 
 ```
  WordPress (cms.merithyre.ai)  ──publish──▶  GitHub Actions "Deploy"  ──FTPS──▶  Bluehost public_html
-   posts, pages, Website,                      1. download content              (merithyre.ai)
-   Pricing, Testimonials                       2. build the site
+   "Edit website" (click and type),            1. download content              (merithyre.ai)
+   blog posts, legal pages                     2. build the site
                                                3. upload
                                                4. save a content snapshot in git
 ```
 
-## What the team can edit
+## Editing the website: click and type
 
-| In WordPress | On the website |
-|---|---|
-| **Posts** | The blog: title, text, pictures, tables, category, cover image (Featured image), excerpt, and "Search and sharing" (title and description in Google). Scheduled posts go live on their own. |
-| **Pages** > Privacy Policy, Terms of Service | The legal pages, with the summary under the title and the "Last updated" date. |
-| **Website** | Site description, phone, email, office address, social links, the scrolling announcement bar, and the lead pop-up (on or off, timing, title, text, button, ticks, thank-you message). |
-| **Pricing** | Free trial credit and what it includes, Starter, Growth and Scale (prices, users, features, badge), Enterprise, add-ons and pricing FAQs. The recruiter slider and "from $…" copy follow. |
-| **Testimonials** | The customer quotes. |
+Log in and click **Edit website** (top of the left menu). The real website opens inside
+WordPress, looking exactly as visitors see it.
 
-Page layouts and the remaining page copy (home page sections, solution pages, About, Contact)
-are still in the code; they are the next step.
+1. **Pick a page** from the menu at the top (Home, Pricing, Free trial, the four solution
+   pages, About, Contact, Blog). You can also click a link on the page to go there.
+2. **Change text:** click any heading, sentence or number and type. Press **Enter** to finish
+   (or just click somewhere else), **Esc** to cancel. In headings, put stars around words to give
+   them the hand-drawn highlight (`*a human.*`); **Shift + Enter** starts a new line.
+3. **Change a button or link:** click it, change the words and where it goes, **Done**.
+4. **Change a picture:** click it and choose a new one from the Media Library.
+5. **Lists** (stats, cards, plans, FAQs, quotes, steps, menu links): point at an item and use the
+   small toolbar to **move it**, **copy** it (adds one more just like it), see its **Details**, or
+   **delete** it.
+6. Everything saves by itself as a draft ("Saved. Not on the website yet."). **Undo** / **Redo**
+   are in the top bar (or Ctrl+Z / Ctrl+Shift+Z).
+7. Use **Computer / Tablet / Phone** to check how the page looks on each screen.
+8. When you are happy, click **Publish**. The website updates about 3 to 5 minutes later, for
+   every page you changed.
+
+Other buttons in the top bar:
+
+- **Site settings:** phone, email, office address, social links, the announcement bar and the
+  lead pop-up.
+- **Page settings:** how the page shows up in Google and when shared (title and description).
+- **More > History and restore:** every publish is kept (the last 50). Pick one to go back to it,
+  or throw away the draft and start again from what is live.
+- **More > Blog posts / Legal pages / How to edit / View the website.**
+
+Colours, fonts and page layouts stay as designed, so nothing can be broken by accident: the
+editor only changes words, links, pictures and list items.
+
+**Blog posts** are written in **Posts > Add New** as usual: title, text, pictures, a category, a
+**Featured image** (the cover) and the **Search and sharing** box (title and description for
+Google, with a character counter). Scheduled posts go live on their own.
+**Legal pages:** Pages > Privacy Policy or Terms of Service.
 
 ## Roles
 
 | Role | Can |
 |---|---|
 | **Administrator** (super admin) | Everything, including adding team members (Users > Add New) and choosing their role. |
-| **Marketing** | Write, edit and publish any post or page; Website, Pricing and Testimonials; "Publish website now". |
-| **Sales** | Write blog drafts and **Submit for Review** (Marketing or an Administrator publishes them); edit Pricing and Testimonials. |
+| **Marketing** | Edit every page in **Edit website** and publish; write, edit and publish any post or legal page. |
+| **Sales** | In **Edit website**, change prices, plans, pricing FAQs and customer quotes (Marketing publishes them). Write blog drafts and **Submit for Review**. |
 
-## Everyday use
+## Good to know
 
-- **Write a post:** Posts > Add New. Set a Featured image (the cover), pick a category, fill in
-  "Search and sharing", then Publish. merithyre.ai shows it about 3 to 5 minutes later.
-- **Change a price or the announcement bar:** Pricing or Website, change it, **Save and publish**.
 - **Nothing changed on the site?** Dashboard > "Your website" shows the last update. If it says
-  something is missing (for example a plan without a price), fix it and save again: the site
+  something is missing (for example a plan without a price), fix it and publish again: the site
   keeps the previous version until the content is complete.
-- **Preview a draft:** the editor's Preview shows the text and pictures in WordPress's own theme,
-  not the site design.
+- Two people editing the same page at once: the last change to each piece of text wins. Agree who
+  publishes.
+- New pages or a new section layout need a developer; everything inside the existing sections can
+  be changed in the editor.
 
 ## One-time setup
 
@@ -65,23 +89,21 @@ Bluehost > **Websites** > **Add site** > WordPress (or cPanel > Softaculous > Wo
 `https://cms.merithyre.ai`. This is a new, empty WordPress, separate from the current site.
 Pick a strong administrator password.
 
-### 3. Add the two plugins
+### 3. Add the plugin
 
-In the new WordPress, **Plugins > Add New Plugin**:
-
-1. Search **Secure Custom Fields** (by WordPress.org), **Install**, **Activate**.
-2. **Upload Plugin** > choose `merithyre-cms.zip` > **Install** > **Activate**.
-   Get the zip from GitHub: **Actions** > the latest **CI** run > *Artifacts* > `merithyre-cms-plugin`
-   (it is zipped once more by GitHub: unzip that and upload `merithyre-cms.zip`),
-   or run `npm run cms:plugin` and use `dist/merithyre-cms.zip`.
+In the new WordPress, **Plugins > Add New Plugin** > **Upload Plugin** > choose
+`merithyre-cms.zip` > **Install** > **Activate**. It is the only plugin needed.
+Get the zip from GitHub: **Actions** > the latest **CI** run > *Artifacts* > `merithyre-cms-plugin`
+(it is zipped once more by GitHub: unzip that and upload `merithyre-cms.zip`),
+or run `npm run cms:plugin` and use `dist/merithyre-cms.zip`.
 
 Then **Settings > Permalinks** > **Post name** > Save.
 
 ### 4. Import the current content
 
 **Tools > Import website content** > **Import content**. In about a minute it copies all blog
-posts (with categories, covers, pictures and SEO fields) and both legal pages. The Website,
-Pricing and Testimonials screens are already filled in with today's content.
+posts (with categories, covers, pictures and SEO fields) and both legal pages. **Edit website**
+already shows today's website.
 
 ### 5. Add the team
 
@@ -111,8 +133,8 @@ GitHub > the website repository > **Settings** > **Secrets and variables** > **A
 
 Then test:
 
-1. In WordPress, change something small (for example the announcement bar under **Website**)
-   and **Save and publish**.
+1. In WordPress, **Edit website**, change something small (for example a heading on the home
+   page) and **Publish**.
 2. GitHub > **Actions** shows a **Deploy** run. When it is green, wait about one more minute and
    open https://workwithignatius-prog.github.io/merithyre-website/ to see the change.
 3. Try a new blog post, a draft from a Sales login sent for review, and a price change.
@@ -140,7 +162,7 @@ uploads to merithyre.ai.
 
    Only if the site's folder is not `public_html`: **Variables** tab > `FTP_REMOTE_DIR` = that folder.
 3. **Point WordPress at the real site:** **Settings > Website publishing** > Website address
-   `https://merithyre.ai` > **Save settings** (not "Save and publish").
+   `https://merithyre.ai` > **Save settings** (not "Save and publish the website now").
 4. **Move the old WordPress out of the way:** in cPanel **File Manager**, select everything in
    `public_html` and move it into a new folder `old-site-backup` **outside** `public_html`.
 5. GitHub > **Actions** > **Deploy** > **Run workflow**. About 5 minutes later the new site is live.
@@ -155,12 +177,25 @@ remove it, GitHub > **Settings** > **Pages** > **Unpublish site**.
 
 ## How it works (for developers)
 
-- `wordpress/merithyre-cms/` is the plugin: roles (`includes/roles.php`), the edit screens
-  (`includes/fields.php`, Secure Custom Fields), the export at `/wp-json/merithyre/v1/export`
+- All website copy lives in `src/content/cms.json`. Components read it with the helpers in
+  `src/components/cms/editable.tsx` (`<Text path="pages.home.hero.title" rich />`, `link()`,
+  `items()`), which also add the `data-mh*` markers. A missing path fails the build.
+- In the "Edit website" screen the site loads in a frame with `?mh-edit`; only then
+  `src/components/cms/edit-runtime.ts` loads and turns the markers into click-to-edit
+  fields. It only talks to the WordPress origins in `NEXT_PUBLIC_CMS_ORIGINS` (built from
+  `WORDPRESS_URL` and `CMS_ORIGINS` in `next.config.ts`).
+- `wordpress/merithyre-cms/` is the plugin: roles (`includes/roles.php`), the content store with
+  draft, live and history plus its REST routes (`includes/content.php`), the "Edit website"
+  screen (`includes/editor.php`, `assets/editor.js`, `assets/editor.css`), the "Search and
+  sharing" box (`includes/seo.php`), the export at `/wp-json/merithyre/v1/export`
   (`includes/export.php`), the GitHub trigger (`includes/publish.php`), headless mode
   (`includes/headless.php`) and the one-click import (`includes/starter.php`).
+- New copy: add it to `cms.json` and render it with the helpers. The plugin's defaults come from
+  `cms.json` when the zip is built, and WordPress fills new keys into the saved content, so the
+  team sees new sections after the plugin is updated.
 - `npm run cms:plugin` packs it into `dist/merithyre-cms.zip` with today's content for the import.
-- `npm run cms:fetch` (with `WORDPRESS_URL` set) writes `src/content/cms.json`,
+- `npm run cms:fetch` (with `WORDPRESS_URL` set) merges the published content over
+  `src/content/cms.json` and writes it,
   `src/content/blog/posts.json`, `src/content/legal.json` and `public/cms-media/`. Without
   `WORDPRESS_URL` it does nothing and the site builds from the snapshot in git.
 - `.github/workflows/ci.yml` checks every branch and pull request and attaches the plugin zip.

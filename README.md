@@ -37,26 +37,19 @@ Redirects (in `next.config.ts`, normal builds only):
 
 ## CMS (WordPress)
 
-The team edits blog posts, legal pages, contact details, the announcement bar, the lead pop-up, pricing and
-testimonials in WordPress at cms.merithyre.ai, with Administrator, Marketing and Sales logins. Publishing there
-rebuilds this site and uploads it to Bluehost through GitHub Actions (to the GitHub Pages preview until Bluehost is
-connected, for testing). Setup, roles and how it works:
-[docs/CMS.md](docs/CMS.md).
-
-Those values are read from `src/content/cms.json`, `src/content/blog/posts.json` and `src/content/legal.json`,
-which each deploy refreshes from WordPress and commits back. Edit them in WordPress once it is live, or a deploy
-will overwrite the file.
+The team edits the website in WordPress at cms.merithyre.ai with a click-and-type visual editor ("Edit website":
+the real pages, where every text, button, picture and list item can be changed), plus blog posts and legal pages,
+with Administrator, Marketing and Sales logins. Publishing there rebuilds this site and uploads it to Bluehost
+through GitHub Actions (to the GitHub Pages preview until Bluehost is connected, for testing). Setup, roles and how
+it works: [docs/CMS.md](docs/CMS.md).
 
 ## Editing copy
 
-All copy lives in `src/content/`, separate from layout:
-
-- `site.ts`: contact details, socials, blog/legal URLs, regulations, integrations
-- `segments.ts`: everything on the four use-case pages (hero, stats, before/after, quotes)
-- `pricing.ts`: plans, features, pricing FAQ
-- `pipeline.ts`: the 7 stages
-- `usps.ts`: the six "Why MeritHyre" differentiators on the homepage
-- `testimonials.ts`, `about.ts`, `navigation.ts`
+All page copy lives in `src/content/cms.json` (`settings`, `shared`, `pricing`, `testimonials`, `pages.<page>`),
+separate from layout, and is read through `src/components/cms/editable.tsx`. Each deploy refreshes the file from
+WordPress and commits it back, along with `src/content/blog/posts.json` and `src/content/legal.json`: once the CMS
+is live, change copy in WordPress, or the next deploy will overwrite the file. The `.ts` files in `src/content/`
+are typed views over it plus fixed values (`site.ts`: URLs, regulations, integrations).
 
 ## Blog
 

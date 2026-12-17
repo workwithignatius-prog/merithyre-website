@@ -240,7 +240,7 @@
     trialCredit: 'Free credit for new accounts ($)', trialFeatures: 'What the free trial includes', plans: 'Plans', enterprise: 'Enterprise',
     addOns: 'Add-ons', faqs: 'Questions and answers', stats: 'Numbers', badges: 'Badges', src: 'Picture', alt: 'Description of the picture (for screen readers and Google)'
   };
-  var HIDDEN = { icon: 1, id: 1, kind: 1 };
+  var HIDDEN = { icon: 1, id: 1, kind: 1, slug: 1 };
   var LONG = { body: 1, description: 1, a: 1, quote: 1, blurb: 1, detail: 1, thanks: 1 };
   var HELP = {
     title: 'Put *stars* around words to highlight them. Press Enter for a new line.',
