@@ -158,8 +158,9 @@ function mergeContent(base, over, path) {
     return base;
   }
   if (kind(base) === "list") {
+    // Fields WordPress doesn't have yet come from the same item in the snapshot (or the first one).
     const shape = base.find((x) => kind(x) === "object");
-    return shape ? over.map((item, i) => mergeContent(shape, item, `${path}.${i}`)) : over;
+    return shape ? over.map((item, i) => mergeContent(kind(base[i]) === "object" ? base[i] : shape, item, `${path}.${i}`)) : over;
   }
   if (kind(base) === "object") {
     const out = {};

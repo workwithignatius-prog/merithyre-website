@@ -37,13 +37,13 @@ function mh_content_defaults() {
 function mh_content_merge( $base, $over ) {
 	if ( ! is_array( $base ) || mh_is_list( $base ) ) {
 		if ( mh_is_list( $base ) && mh_is_list( $over ) && $base && is_array( $base[0] ) && ! mh_is_list( $base[0] ) ) {
-			// A list of items: give every item the fields a default item has.
-			return array_map(
-				function ( $item ) use ( $base ) {
-					return is_array( $item ) ? mh_content_merge( $base[0], $item ) : $item;
-				},
-				$over
-			);
+			// A list of items: give every item the fields its default item (same place, else the first) has.
+			$out = array();
+			foreach ( $over as $i => $item ) {
+				$shape = isset( $base[ $i ] ) && is_array( $base[ $i ] ) ? $base[ $i ] : $base[0];
+				$out[] = is_array( $item ) ? mh_content_merge( $shape, $item ) : $item;
+			}
+			return $out;
 		}
 		return null === $over ? $base : $over;
 	}
