@@ -39,7 +39,8 @@ Redirects (in `next.config.ts`, normal builds only):
 
 The team edits blog posts, legal pages, contact details, the announcement bar, the lead pop-up, pricing and
 testimonials in WordPress at cms.merithyre.ai, with Administrator, Marketing and Sales logins. Publishing there
-rebuilds this site and uploads it to Bluehost through GitHub Actions. Setup, roles and how it works:
+rebuilds this site and uploads it to Bluehost through GitHub Actions (to the GitHub Pages preview until Bluehost is
+connected, for testing). Setup, roles and how it works:
 [docs/CMS.md](docs/CMS.md).
 
 Those values are read from `src/content/cms.json`, `src/content/blog/posts.json` and `src/content/legal.json`,

@@ -26,9 +26,16 @@ define( 'MH_CMS_VERSION', '1.0.0' );
 define( 'MH_CMS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'MH_CMS_URL', plugin_dir_url( __FILE__ ) );
 
-if ( ! defined( 'MH_SITE_URL' ) ) {
-	/** The public website. Override in wp-config.php for a staging site. */
-	define( 'MH_SITE_URL', 'https://merithyre.ai' );
+/**
+ * The public website, without a trailing slash: Settings > Website publishing > Website address,
+ * or MH_SITE_URL in wp-config.php (which wins). Defaults to https://merithyre.ai.
+ */
+function mh_site_url() {
+	if ( defined( 'MH_SITE_URL' ) ) {
+		return untrailingslashit( MH_SITE_URL );
+	}
+	$opt = (array) get_option( 'mh_publish', array() );
+	return untrailingslashit( ( $opt['site_url'] ?? '' ) ?: 'https://merithyre.ai' );
 }
 
 require_once MH_CMS_DIR . 'includes/roles.php';

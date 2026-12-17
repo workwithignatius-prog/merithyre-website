@@ -173,15 +173,15 @@ add_action(
 				'id'    => 'mh-publish',
 				'title' => '<span class="ab-icon dashicons dashicons-update" style="top:2px"></span>Publish website now',
 				'href'  => wp_nonce_url( admin_url( 'admin-post.php?action=mh_publish_now' ), 'mh_publish_now' ),
-				'meta'  => array( 'title' => 'Rebuild merithyre.ai with the latest published content' ),
+				'meta'  => array( 'title' => 'Rebuild the website with the latest published content' ),
 			)
 		);
 		$bar->add_node(
 			array(
 				'id'     => 'mh-view-site',
 				'parent' => 'site-name',
-				'title'  => 'Visit merithyre.ai',
-				'href'   => MH_SITE_URL . '/',
+				'title'  => 'Visit the website',
+				'href'   => mh_site_url() . '/',
 			)
 		);
 	},
@@ -210,7 +210,7 @@ add_action(
 		if ( isset( $_GET['mh_published'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
 			$last = (array) get_option( 'mh_publish_last', array() );
 			if ( '1' === $_GET['mh_published'] ) { // phpcs:ignore WordPress.Security.NonceVerification
-				echo '<div class="notice notice-success is-dismissible"><p><strong>Publishing started.</strong> merithyre.ai updates in about 3 to 5 minutes.</p></div>';
+				echo '<div class="notice notice-success is-dismissible"><p><strong>Publishing started.</strong> The website updates in about 3 to 5 minutes.</p></div>';
 			} else {
 				echo '<div class="notice notice-error is-dismissible"><p><strong>The website was not updated.</strong> ' . esc_html( $last['message'] ?? '' ) . '</p></div>';
 			}
@@ -219,7 +219,7 @@ add_action(
 			$screen = get_current_screen();
 			if ( $screen && 'settings_page_mh-publishing' !== $screen->id ) {
 				printf(
-					'<div class="notice notice-warning"><p><strong>MeritHyre:</strong> changes are saved here but not sent to merithyre.ai yet. <a href="%s">Set up website publishing</a>.</p></div>',
+					'<div class="notice notice-warning"><p><strong>MeritHyre:</strong> changes are saved here but not sent to the website yet. <a href="%s">Set up website publishing</a>.</p></div>',
 					esc_url( admin_url( 'options-general.php?page=mh-publishing' ) )
 				);
 			}
@@ -252,6 +252,7 @@ add_action(
 			'token'    => '' !== $token ? $token : ( $old['token'] ?? '' ),
 			'workflow' => sanitize_file_name( wp_unslash( $_POST['workflow'] ?? '' ) ) ?: 'deploy.yml',
 			'branch'   => sanitize_text_field( wp_unslash( $_POST['branch'] ?? '' ) ) ?: 'main',
+			'site_url' => untrailingslashit( esc_url_raw( trim( wp_unslash( $_POST['site_url'] ?? '' ) ), array( 'https', 'http' ) ) ),
 		);
 		if ( ! empty( $_POST['clear_token'] ) ) {
 			$new['token'] = '';
@@ -273,7 +274,7 @@ function mh_publish_settings_page() {
 	?>
 	<div class="wrap">
 		<h1>Website publishing</h1>
-		<p style="max-width:720px">When someone publishes or updates a post, a page, or the Website, Pricing or Testimonials screens, WordPress asks GitHub to rebuild merithyre.ai. The live site updates about 3 to 5 minutes later.</p>
+		<p style="max-width:720px">When someone publishes or updates a post, a page, or the Website, Pricing or Testimonials screens, WordPress asks GitHub to rebuild the website. It updates about 3 to 5 minutes later.</p>
 		<?php if ( isset( $_GET['saved'] ) && ! isset( $_GET['mh_published'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification ?>
 			<div class="notice notice-success is-dismissible"><p>Settings saved.</p></div>
 		<?php endif; ?>
@@ -296,6 +297,11 @@ function mh_publish_settings_page() {
 						<label style="margin-left:8px"><input type="checkbox" name="clear_token" value="1"> Remove saved token</label>
 					<?php endif; ?>
 					<p class="description">A fine-grained personal access token with access to only this repository and the permission <strong>Actions: Read and write</strong>. See docs/CMS.md in the repository.</p></td>
+				</tr>
+				<tr>
+					<th scope="row"><label for="mh-site-url">Website address</label></th>
+					<td><input id="mh-site-url" name="site_url" type="url" class="regular-text" placeholder="https://merithyre.ai" value="<?php echo esc_attr( mh_site_url() ); ?>"<?php disabled( defined( 'MH_SITE_URL' ) ); ?>>
+					<p class="description">Where the website is published. "View" links and visitors to this WordPress go there. While testing on the GitHub Pages preview, enter that address.</p></td>
 				</tr>
 				<tr>
 					<th scope="row"><label for="mh-workflow">Workflow file</label></th>

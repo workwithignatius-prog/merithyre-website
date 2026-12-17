@@ -1,4 +1,6 @@
-# Publishes merithyre.ai.
+# Publishes the website: to Bluehost (merithyre.ai) once the FTP secrets below are set, and
+# until then to the GitHub Pages preview (https://workwithignatius-prog.github.io/merithyre-website/),
+# so WordPress can be tested before the domain is switched over.
 #
 # Runs when:
 #   - someone publishes or updates content in WordPress (the MeritHyre CMS plugin starts it),
@@ -6,13 +8,14 @@
 #   - someone clicks "Run workflow" here.
 #
 # Steps: download the published content from WordPress, build the static site, upload it to
-# Bluehost over FTPS, then save the content snapshot in git (a versioned backup of every
+# Bluehost over FTPS (or push it to the gh-pages branch), then save the content snapshot in git (a versioned backup of every
 # post, setting and image, and what the next code change builds from).
 #
 # Settings (repository Settings > Secrets and variables > Actions), see docs/CMS.md:
 #   Variables: WORDPRESS_URL (https://cms.merithyre.ai), FTP_REMOTE_DIR (default public_html)
 #   Secrets:   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD
-# Until they are set, the workflow builds from the content in git and skips the upload.
+# Without WORDPRESS_URL it builds from the content in git. Without the FTP secrets it publishes
+# to GitHub Pages instead of Bluehost.
 name: Deploy
 
 on:
@@ -61,10 +64,38 @@ jobs:
       - name: Download content from WordPress
         run: npm run cms:fetch
 
+      - name: Choose where to publish
+        id: target
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          if [ -n "$FTP_SERVER" ] && [ -n "$FTP_USERNAME" ] && [ -n "$FTP_PASSWORD" ]; then
+            echo "to=bluehost" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Bluehost is not connected yet (no FTP secrets), so this publishes to the GitHub Pages preview."
+            echo "to=pages" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish to the GitHub Pages preview
+        if: steps.target.outputs.to == 'pages'
+        env:
+          PAGES_REMOTE: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+          GIT_AUTHOR_NAME: MeritHyre CMS
+          GIT_AUTHOR_EMAIL: github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: MeritHyre CMS
+          GIT_COMMITTER_EMAIL: github-actions[bot]@users.noreply.github.com
+        run: |
+          npm run deploy:pages
+          echo "::notice::Preview updated: https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/ (GitHub takes about a minute more to show it)."
+
       - name: Build the static site
+        if: steps.target.outputs.to == 'bluehost'
         run: npm run build:static
 
       - name: Upload to Bluehost
+        if: steps.target.outputs.to == 'bluehost'
         env:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
@@ -75,10 +106,6 @@ jobs:
           # Set to "false" only if the FTP server's certificate does not match FTP_SERVER.
           FTP_VERIFY_TLS: ${{ vars.FTP_VERIFY_TLS || 'true' }}
         run: |
-          if [ -z "$FTP_SERVER" ] || [ -z "$FTP_USERNAME" ] || [ -z "$FTP_PASSWORD" ]; then
-            echo "::warning::FTP secrets are not set, so nothing was uploaded. See docs/CMS.md."
-            exit 0
-          fi
           sudo apt-get install -y -qq lftp > /dev/null
           # Split the build: files whose names change when their content does (scripts, styles,
           # pictures) go first and are skipped when already there; then the pages and data

@@ -46,7 +46,10 @@ are still in the code; they are the next step.
 
 ## One-time setup
 
-Do these in order. Steps 1 to 6 do not touch the live site.
+Do these in order. Steps 1 to 7 do not touch the live merithyre.ai: until Bluehost is connected
+in step 8, every publish goes to the test address
+**https://workwithignatius-prog.github.io/merithyre-website/** (GitHub Pages, hidden from Google),
+so the team can try everything first.
 
 ### 1. Make the CMS address (Bluehost)
 
@@ -94,44 +97,61 @@ an email* > **Add New User**. They set their own password from the email.
    - Repository access: **Only select repositories** > the website repository.
    - Permissions > Repository permissions > **Actions: Read and write**. Nothing else.
    - **Generate token** and copy it.
-2. WordPress > **Settings > Website publishing**: repository (`owner/name`), paste the token,
-   **Save settings**.
+2. WordPress > **Settings > Website publishing**:
+   - Repository: `owner/name` of the website repository.
+   - Token: paste it.
+   - Website address: `https://workwithignatius-prog.github.io/merithyre-website` while testing
+     (you change it to `https://merithyre.ai` in step 8). "View" links in WordPress go here.
+   - **Save settings**.
 
-### 7. Give GitHub the WordPress and Bluehost details
+### 7. Tell GitHub where WordPress is, and test
 
-GitHub > the website repository > **Settings** > **Secrets and variables** > **Actions**.
+GitHub > the website repository > **Settings** > **Secrets and variables** > **Actions** >
+**Variables** tab > **New repository variable**: name `WORDPRESS_URL`, value `https://cms.merithyre.ai`.
 
-**Variables** tab > **New repository variable**:
+Then test:
 
-| Name | Value |
-|---|---|
-| `WORDPRESS_URL` | `https://cms.merithyre.ai` |
-| `FTP_REMOTE_DIR` | `public_html` (only if the site's folder is different) |
+1. In WordPress, change something small (for example the announcement bar under **Website**)
+   and **Save and publish**.
+2. GitHub > **Actions** shows a **Deploy** run. When it is green, wait about one more minute and
+   open https://workwithignatius-prog.github.io/merithyre-website/ to see the change.
+3. Try a new blog post, a draft from a Sales login sent for review, and a price change.
 
-**Secrets** tab > **New repository secret** (from Bluehost cPanel > **FTP Accounts**; create an
-FTP account limited to `public_html` if you can):
+Notes while testing: the test address has `/merithyre-website/` in every link, which is expected.
+The contact form and pop-up send real leads to Zoho CRM. Running the preview from a code branch
+(`npm run deploy:pages`) replaces the test site until the next publish.
 
-| Name | Value |
-|---|---|
-| `FTP_SERVER` | The FTP server name Bluehost shows (for example your server's hostname) |
-| `FTP_USERNAME` | The FTP user, for example `deploy@merithyre.ai` |
-| `FTP_PASSWORD` | Its password |
+### 8. Go live on merithyre.ai
+
+The current merithyre.ai is the old WordPress in `public_html`. Do these in one sitting, and ask
+the team not to publish until you are done: once GitHub has the Bluehost login, every publish
+uploads to merithyre.ai.
+
+1. **Back up the old site**: Bluehost > Backups (or download `public_html` and export its database).
+2. **Give GitHub the Bluehost login.** Same page as step 7, **Secrets** tab > **New repository
+   secret** (from Bluehost cPanel > **FTP Accounts**; create an FTP account limited to
+   `public_html` if you can):
+
+   | Name | Value |
+   |---|---|
+   | `FTP_SERVER` | The FTP server name Bluehost shows (for example your server's hostname) |
+   | `FTP_USERNAME` | The FTP user, for example `deploy@merithyre.ai` |
+   | `FTP_PASSWORD` | Its password |
+
+   Only if the site's folder is not `public_html`: **Variables** tab > `FTP_REMOTE_DIR` = that folder.
+3. **Point WordPress at the real site:** **Settings > Website publishing** > Website address
+   `https://merithyre.ai` > **Save settings** (not "Save and publish").
+4. **Move the old WordPress out of the way:** in cPanel **File Manager**, select everything in
+   `public_html` and move it into a new folder `old-site-backup` **outside** `public_html`.
+5. GitHub > **Actions** > **Deploy** > **Run workflow**. About 5 minutes later the new site is live.
+6. Check merithyre.ai, then publish a small test change in WordPress and watch it appear.
 
 Uploads use FTP over TLS. If the run fails with a certificate error, use the server hostname
 Bluehost shows instead of `ftp.merithyre.ai`, or add the variable `FTP_VERIFY_TLS` = `false`.
 If SSH is on for the account you can add `FTP_PROTOCOL` = `sftp` instead.
 
-### 8. Go live
-
-The current merithyre.ai is the old WordPress in `public_html`.
-
-1. **Back it up**: Bluehost > Backups (or download `public_html` and export its database).
-2. Move the old WordPress out of the way: in cPanel **File Manager**, select everything in
-   `public_html` and move it into a new folder `old-site-backup` **outside** `public_html`.
-3. GitHub > **Actions** > **Deploy** > **Run workflow**. About 5 minutes later the new site is live.
-4. Check merithyre.ai, then publish a small test change in WordPress and watch it appear.
-
-Every later publish runs on its own.
+Every later publish runs on its own. The test address stays up with the last test version; to
+remove it, GitHub > **Settings** > **Pages** > **Unpublish site**.
 
 ## How it works (for developers)
 

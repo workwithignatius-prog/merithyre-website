@@ -240,6 +240,7 @@ function mh_cms_export() {
 			array(
 				'version'     => 1,
 				'generatedAt' => gmdate( 'c' ),
+				'siteUrl'     => mh_site_url(),
 				'posts'       => $posts,
 				'pages'       => $pages,
 			),

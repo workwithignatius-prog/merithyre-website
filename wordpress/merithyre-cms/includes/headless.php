@@ -31,7 +31,7 @@ add_action(
 		} elseif ( is_home() || is_archive() || is_search() ) {
 			$path = '/blog/';
 		}
-		wp_redirect( MH_SITE_URL . $path, 301 ); // phpcs:ignore WordPress.Security.SafeRedirect.wp_redirect_wp_redirect
+		wp_redirect( mh_site_url() . $path, 301 ); // phpcs:ignore WordPress.Security.SafeRedirect.wp_redirect_wp_redirect
 		exit;
 	}
 );
@@ -43,7 +43,7 @@ add_filter( 'pre_option_blog_public', '__return_zero' );
 add_filter(
 	'post_link',
 	function ( $link, $post ) {
-		return 'publish' === $post->post_status ? MH_SITE_URL . mh_site_path( $post ) : $link;
+		return 'publish' === $post->post_status ? mh_site_url() . mh_site_path( $post ) : $link;
 	},
 	10,
 	2
@@ -52,7 +52,7 @@ add_filter(
 	'page_link',
 	function ( $link, $post_id ) {
 		$post = get_post( $post_id );
-		return $post && 'publish' === $post->post_status ? MH_SITE_URL . mh_site_path( $post ) : $link;
+		return $post && 'publish' === $post->post_status ? mh_site_url() . mh_site_path( $post ) : $link;
 	},
 	10,
 	2

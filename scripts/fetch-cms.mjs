@@ -50,6 +50,8 @@ async function getJson(url) {
 
 console.log(`cms:fetch: downloading content from ${base}`);
 const data = await getJson(`${base}/?rest_route=/merithyre/v1/export`);
+// The website address set in WordPress (merithyre.ai, or the GitHub Pages link while testing).
+const siteUrl = typeof data.siteUrl === "string" ? data.siteUrl.replace(/\/+$/, "") : "";
 if (data?.version !== 1) throw new Error("Unexpected export format: update the MeritHyre CMS plugin.");
 
 /* ---- Pictures ------------------------------------------------------------------------------ */
@@ -122,9 +124,12 @@ async function shareImage(img) {
   return `/cms-media/og/${img.name}.jpg`;
 }
 
-/** Links to the live site or to WordPress itself become site paths. */
+/** Links to the live site, the website address set in WordPress, or WordPress itself become site paths. */
 function link(href) {
   if (!href) return "";
+  if (siteUrl && (href === siteUrl || href.startsWith(`${siteUrl}/`) || href.startsWith(`${siteUrl}#`) || href.startsWith(`${siteUrl}?`))) {
+    return href.slice(siteUrl.length) || "/";
+  }
   try {
     const u = new URL(href, base);
     if (/^(mailto|tel):/.test(href)) return href;

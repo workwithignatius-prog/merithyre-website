@@ -72,14 +72,14 @@ function mh_dashboard_widget() {
 			echo ' ' . esc_html( $last['message'] ?? '' );
 		}
 	} else {
-		echo 'Publishing a post or saving the Website, Pricing or Testimonials screens updates merithyre.ai in about 3 to 5 minutes.';
+		echo 'Publishing a post or saving the Website, Pricing or Testimonials screens updates the website in about 3 to 5 minutes.';
 	}
 	echo '</p>';
 	if ( current_user_can( 'mh_publish_site' ) ) {
 		printf(
-			'<p><a class="button button-primary" href="%s">Publish website now</a> <a class="button" href="%s" target="_blank" rel="noopener">View merithyre.ai</a></p>',
+			'<p><a class="button button-primary" href="%s">Publish website now</a> <a class="button" href="%s" target="_blank" rel="noopener">View website</a></p>',
 			esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=mh_publish_now' ), 'mh_publish_now' ) ),
-			esc_url( MH_SITE_URL . '/' )
+			esc_url( mh_site_url() . '/' )
 		);
 	}
 	?>
