@@ -2,7 +2,8 @@
 //
 // Downloads the published content from WordPress (the MeritHyre CMS plugin's export) and writes
 // the files the site is built from:
-//   src/content/cms.json          Website, Pricing and Testimonials screens
+//   src/content/cms.json          everything changed on the "Edit website" screen (text, buttons,
+//                                 pictures, lists, prices, settings)
 //   src/content/blog/posts.json   blog posts (article HTML, contents, cover, SEO fields)
 //   src/content/legal.json        Privacy Policy and Terms of Service
 //   public/cms-media/             every picture, as WebP, plus JPG share images for the covers
@@ -52,7 +53,7 @@ console.log(`cms:fetch: downloading content from ${base}`);
 const data = await getJson(`${base}/?rest_route=/merithyre/v1/export`);
 // The website address set in WordPress (merithyre.ai, or the GitHub Pages link while testing).
 const siteUrl = typeof data.siteUrl === "string" ? data.siteUrl.replace(/\/+$/, "") : "";
-if (data?.version !== 1) throw new Error("Unexpected export format: update the MeritHyre CMS plugin.");
+if (data?.version !== 2) throw new Error("Unexpected export format: update the MeritHyre CMS plugin to the version in this repository (npm run cms:plugin).");
 
 /* ---- Pictures ------------------------------------------------------------------------------ */
 
@@ -143,31 +144,77 @@ function link(href) {
 const words = (html) => html.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
 const clip = (text, max) => (text.length <= max ? text : text.slice(0, max - 1).replace(/\s+\S*$/, "") + "…");
 
-/* ---- Website, Pricing, Testimonials --------------------------------------------------------- */
+/* ---- "Edit website" content ------------------------------------------------------------------ */
 
-const { settings, pricing, testimonials } = data;
-need(settings.contact.phone, "Website > Contact details: phone");
-need(settings.contact.email, "Website > Contact details: email");
-need(settings.leadPopup.title, "Website > Lead pop-up: title");
-need(settings.leadPopup.button, "Website > Lead pop-up: button");
-need(pricing.trialCredit >= 0, "Pricing > Free trial: credit");
-for (const p of pricing.plans) {
-  const where = `Pricing > ${p.id[0].toUpperCase()}${p.id.slice(1)}`;
-  need(p.name, `${where}: plan name`);
-  need(p.monthly > 0, `${where}: monthly price`);
-  need(p.annual > 0, `${where}: annual price`);
-  need(p.users > 0, `${where}: users included`);
-  need(p.features.length, `${where}: features`);
+// WordPress's values on top of the snapshot in git: objects merge key by key, lists and values
+// from WordPress win, and anything the site has that WordPress doesn't know yet (a field added in
+// the code since the plugin was last updated) keeps the snapshot's value. A value of the wrong
+// kind (text where a list belongs) is reported instead of breaking the build.
+const kind = (v) => (Array.isArray(v) ? "list" : v === null ? "empty" : typeof v);
+function mergeContent(base, over, path) {
+  if (over === undefined) return base;
+  if (kind(base) !== kind(over) && !(kind(base) === "number" && over === "")) {
+    problems.push(`Edit website: "${path}" should be a ${kind(base)}, not a ${kind(over)}`);
+    return base;
+  }
+  if (kind(base) === "list") {
+    const shape = base.find((x) => kind(x) === "object");
+    return shape ? over.map((item, i) => mergeContent(shape, item, `${path}.${i}`)) : over;
+  }
+  if (kind(base) === "object") {
+    const out = {};
+    for (const k of Object.keys(base)) out[k] = mergeContent(base[k], over[k], path ? `${path}.${k}` : k);
+    return out;
+  }
+  return over;
 }
-need(pricing.enterprise.name && pricing.enterprise.from > 0, "Pricing > Enterprise: name and starting price");
-need(testimonials.length, "Testimonials: at least one quote");
 
-const cms = {
-  _note: "Editable website content. In production this file is regenerated from WordPress on every publish (scripts/fetch-cms.mjs); edit content in WordPress, not here.",
-  settings,
-  pricing,
-  testimonials,
+const snapshot = JSON.parse(readFileSync(join(root, "src/content/cms.json"), "utf8"));
+need(data.content && typeof data.content === "object", "Edit website: WordPress sent no website content (update the MeritHyre CMS plugin)");
+const cms = mergeContent(snapshot, data.content ?? {}, "");
+
+const { settings, pricing, testimonials } = cms;
+need(settings.contact.phone, "Site settings > Contact details: phone");
+need(settings.contact.email, "Site settings > Contact details: email");
+need(settings.leadPopup.title, "Site settings > Pop-up: heading");
+need(settings.leadPopup.button, "Site settings > Pop-up: button");
+need(pricing.trialCredit >= 0, "Pricing page > Free trial: credit");
+for (const p of pricing.plans) {
+  const where = `Pricing page > ${p.name || p.id} plan`;
+  need(p.name, `${where}: name`);
+  need(p.monthly > 0, `${where}: monthly price`);
+  need(p.annual > 0, `${where}: yearly price`);
+  need(p.users > 0, `${where}: recruiters included`);
+  need(p.features.length, `${where}: what it includes`);
+}
+need(pricing.enterprise.name && pricing.enterprise.from > 0, "Pricing page > Enterprise: name and starting price");
+need(testimonials.length, "Customer quotes: at least one");
+
+// Pictures chosen in the editor come from WordPress: copy each one into the site as WebP.
+const isCmsUpload = (v) => {
+  if (typeof v !== "string" || !v) return false;
+  try {
+    const u = new URL(v, base);
+    return u.host === cmsHost && u.pathname.includes("/wp-content/uploads/");
+  } catch {
+    return false;
+  }
 };
+async function localizeImages(v) {
+  if (Array.isArray(v)) return Promise.all(v.map(localizeImages));
+  if (v && typeof v === "object") {
+    const out = {};
+    for (const [k, x] of Object.entries(v)) out[k] = await localizeImages(x);
+    if (isCmsUpload(v.src)) {
+      const img = await localImage(v.src, 1600);
+      Object.assign(out, { src: img.src, ...("width" in v ? { width: img.width } : {}), ...("height" in v ? { height: img.height } : {}) });
+    }
+    return out;
+  }
+  if (isCmsUpload(v)) return (await localImage(v, 1600)).src;
+  return v;
+}
+Object.assign(cms, await localizeImages(cms));
 
 /* ---- Blog posts ------------------------------------------------------------------------------ */
 

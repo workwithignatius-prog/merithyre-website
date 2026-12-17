@@ -9,6 +9,7 @@ import { SwashDefs } from "@/components/ui/swash";
 import { VoiceWidget } from "@/components/layout/voice-widget";
 import { LeadPopup } from "@/components/layout/lead-popup";
 import { Preloader } from "@/components/layout/preloader";
+import { EditBridge } from "@/components/cms/edit-bridge";
 import { site } from "@/content/site";
 import { cms } from "@/content/cms";
 import { ogImage } from "@/lib/metadata";
@@ -66,6 +67,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
         {cms.settings.leadPopup.enabled && <LeadPopup copy={cms.settings.leadPopup} />}
         <VoiceWidget />
+        <EditBridge />
       </body>
     </html>
   );

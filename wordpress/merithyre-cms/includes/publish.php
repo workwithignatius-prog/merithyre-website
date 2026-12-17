@@ -129,21 +129,6 @@ add_action(
 	3
 );
 
-add_action(
-	'acf/save_post',
-	function ( $post_id ) {
-		$screens = array(
-			MH_WEBSITE      => 'Website settings',
-			MH_PRICING      => 'Pricing',
-			MH_TESTIMONIALS => 'Testimonials',
-		);
-		if ( is_string( $post_id ) && isset( $screens[ $post_id ] ) ) {
-			mh_publish_mark( 'updated ' . $screens[ $post_id ] );
-		}
-	},
-	20
-);
-
 // Category names and image alt text appear on the site too.
 add_action(
 	'edited_category',

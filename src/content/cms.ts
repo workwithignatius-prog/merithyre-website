@@ -1,7 +1,7 @@
 import data from "./cms.json";
 
 /*
- * Website content the team edits in WordPress (the Website, Pricing and Testimonials screens).
+ * Website content the team edits in WordPress (Edit website: click on the page to change it).
  * cms.json is regenerated from WordPress by scripts/fetch-cms.mjs on every publish, so edit
  * content in WordPress; the copy in git is the latest snapshot and the fallback.
  */
@@ -49,5 +49,6 @@ export type CmsContent = {
   testimonials: { quote: string; author: string; company: string }[];
 };
 
-export const cms = data as CmsContent;
+/** Typed parts above; the page copy (cms.pages) is typed from the JSON itself. */
+export const cms = data as Omit<typeof data, keyof CmsContent> & CmsContent;
 export type LeadPopupCopy = CmsContent["settings"]["leadPopup"];

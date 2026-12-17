@@ -247,8 +247,8 @@ function mh_starter_import_post( $i ) {
 	if ( ! empty( $p['cover'] ) ) {
 		set_post_thumbnail( $id, mh_starter_image( $p['cover'], $id ) );
 	}
-	update_field( 'field_mh_seo_title', $p['seoTitle'], $id );
-	update_field( 'field_mh_seo_description', $p['description'], $id );
+	update_post_meta( $id, 'seo_title', $p['seoTitle'] );
+	update_post_meta( $id, 'seo_description', $p['description'] );
 	mh_starter_dates( $id, $p['date'], $p['modified'] );
 	return 'Imported "' . $p['title'] . '".';
 }
@@ -275,8 +275,8 @@ function mh_starter_import_page( $i ) {
 	if ( is_wp_error( $id ) ) {
 		throw new Exception( 'Could not add "' . $p['title'] . '": ' . $id->get_error_message() );
 	}
-	update_field( 'field_mh_page_summary', $p['summary'], $id );
-	update_field( 'field_mh_page_seo_description', $p['description'], $id );
+	update_post_meta( $id, 'page_summary', $p['summary'] );
+	update_post_meta( $id, 'page_seo_description', $p['description'] );
 	mh_starter_dates( $id, $p['modified'], $p['modified'] );
 	return 'Imported the page "' . $p['title'] . '".';
 }

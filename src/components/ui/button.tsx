@@ -38,13 +38,16 @@ type ButtonLinkProps = Omit<ComponentProps<typeof Link>, "href"> & {
   variant?: Variant;
   size?: Size;
   arrow?: boolean;
+  /** cms.json path of this button's { text, href }: makes it editable in the visual editor. */
+  edit?: string;
   children: ReactNode;
 };
 
-export function ButtonLink({ href, variant = "primary", size = "md", arrow, className, children, ...rest }: ButtonLinkProps) {
+export function ButtonLink({ href, variant = "primary", size = "md", arrow, edit, className, children, ...rest }: ButtonLinkProps) {
+  const mark = edit ? { "data-mh-link": edit } : {};
   const content = (
     <>
-      {children}
+      {edit ? <span data-mh-link-text="">{children}</span> : children}
       {arrow && <ArrowRight aria-hidden className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />}
     </>
   );
@@ -56,6 +59,7 @@ export function ButtonLink({ href, variant = "primary", size = "md", arrow, clas
         href={href}
         className={buttonClasses(variant, size, className)}
         onClick={rest.onClick}
+        {...mark}
         {...(ours ? {} : { target: "_blank", rel: "noreferrer" })}
       >
         {content}
@@ -63,7 +67,7 @@ export function ButtonLink({ href, variant = "primary", size = "md", arrow, clas
     );
   }
   return (
-    <Link href={href} className={buttonClasses(variant, size, className)} {...rest}>
+    <Link href={href} className={buttonClasses(variant, size, className)} {...mark} {...rest}>
       {content}
     </Link>
   );

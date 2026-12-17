@@ -24,19 +24,17 @@ add_action(
 );
 
 function mh_dashboard_widget() {
+	if ( current_user_can( 'mh_edit_pricing' ) ) {
+		printf(
+			'<p class="mh-dash-edit"><a class="button button-primary button-hero" href="%s">Edit website</a><br><span class="description">%s</span></p>',
+			esc_url( admin_url( 'admin.php?page=mh-editor' ) ),
+			esc_html( current_user_can( 'mh_edit_website' ) ? 'Click on any text, button, picture or list on the website to change it.' : 'Change the prices and the customer quotes.' )
+		);
+	}
 	$links = array();
 	if ( current_user_can( 'edit_posts' ) ) {
 		$links[] = array( admin_url( 'post-new.php' ), 'Write a blog post', 'dashicons-edit' );
 		$links[] = array( admin_url( 'edit.php' ), 'All blog posts', 'dashicons-admin-post' );
-	}
-	if ( current_user_can( 'mh_edit_website' ) ) {
-		$links[] = array( admin_url( 'admin.php?page=mh-website' ), 'Website settings', 'dashicons-admin-site-alt3' );
-	}
-	if ( current_user_can( 'mh_edit_pricing' ) ) {
-		$links[] = array( admin_url( 'admin.php?page=mh-pricing' ), 'Pricing', 'dashicons-tag' );
-	}
-	if ( current_user_can( 'mh_edit_testimonials' ) ) {
-		$links[] = array( admin_url( 'admin.php?page=mh-testimonials' ), 'Testimonials', 'dashicons-format-quote' );
 	}
 	if ( current_user_can( 'edit_pages' ) ) {
 		$links[] = array( admin_url( 'edit.php?post_type=page' ), 'Legal pages', 'dashicons-media-text' );

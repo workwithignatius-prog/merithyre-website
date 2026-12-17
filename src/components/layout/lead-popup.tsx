@@ -91,7 +91,10 @@ export function LeadPopup({ copy }: { copy: LeadPopupCopy }) {
       write(VISIT, String(start), globalThis.sessionStorage);
     }
 
-    const preview = new URLSearchParams(window.location.search).has("lead-popup");
+    const params = new URLSearchParams(window.location.search);
+    // Never over the page while the team is editing it (its text is in Site settings).
+    if (params.has("mh-edit")) return;
+    const preview = params.has("lead-popup");
     if (shownRef.current || (!preview && (SKIP_PATHS.includes(pathname ?? "") || suppressed()))) return;
 
     let timer: ReturnType<typeof setTimeout>;

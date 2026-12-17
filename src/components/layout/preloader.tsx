@@ -26,7 +26,7 @@ export function Preloader() {
     // data-play is set by the script below before the first paint, so React must accept it.
     <div id="mh-preloader" aria-hidden suppressHydrationWarning>
       <InlineScript
-        html={`(function(){try{var el=document.currentScript&&document.currentScript.parentElement;if(!el||sessionStorage.getItem("${STORAGE_KEY}")||matchMedia("(prefers-reduced-motion: reduce)").matches)return;sessionStorage.setItem("${STORAGE_KEY}","1");el.setAttribute("data-play","");setTimeout(function(){el.removeAttribute("data-play")},${PLAY_MS})}catch(e){}})()`}
+        html={`(function(){try{var el=document.currentScript&&document.currentScript.parentElement;if(!el||/[?&]mh-edit/.test(location.search)||sessionStorage.getItem("${STORAGE_KEY}")||matchMedia("(prefers-reduced-motion: reduce)").matches)return;sessionStorage.setItem("${STORAGE_KEY}","1");el.setAttribute("data-play","");setTimeout(function(){el.removeAttribute("data-play")},${PLAY_MS})}catch(e){}})()`}
       />
       <div className="preload-glow" />
       <div className="preload-content">

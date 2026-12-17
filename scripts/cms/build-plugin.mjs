@@ -1,7 +1,7 @@
 // npm run cms:plugin
 //
 // Packs the WordPress plugin (wordpress/merithyre-cms) into dist/merithyre-cms.zip, with:
-// - defaults.json:          the Website, Pricing and Testimonials content (src/content/cms.json)
+// - defaults.json:          the website content the "Edit website" screen starts from (src/content/cms.json)
 // - starter/content.json:   every blog post and legal page as WordPress blocks
 // - starter/images/:        their cover and inline images
 // so a fresh WordPress gets today's site content with one click (Tools > Import website content).

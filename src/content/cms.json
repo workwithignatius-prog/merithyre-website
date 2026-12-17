@@ -211,5 +211,104 @@
       "author": "VP Talent Acquisition",
       "company": "FinTech company"
     }
-  ]
+  ],
+  "pages": {
+    "home": {
+      "seo": {
+        "title": "MeritHyre | AI Recruitment Automation Platform",
+        "description": ""
+      },
+      "hero": {
+        "badges": [
+          {
+            "text": "Works with any tool",
+            "icon": "blocks"
+          },
+          {
+            "text": "Built for NYC LL144",
+            "icon": "shield"
+          },
+          {
+            "text": "Founded by recruiters",
+            "icon": "users"
+          }
+        ],
+        "title": "Hire at machine speed.\nDecide like *a human.*",
+        "body": "MeritHyre sources, screens, ranks and interviews every applicant overnight, then hands your team a decision-ready shortlist. You make every call.",
+        "primary": {
+          "text": "Book a demo",
+          "href": "/contact-us/?topic=demo"
+        },
+        "secondary": {
+          "text": "See how it works",
+          "href": "/#how-it-works"
+        },
+        "trialLink": {
+          "text": "Try it with $10 in free credit",
+          "href": "https://app.merithyre.ai/"
+        },
+        "trialBadge": "Free",
+        "trialNote": "Then from $149/month · Cancel any time"
+      },
+      "stats": [
+        {
+          "value": "Hours",
+          "label": "from job post to ranked shortlist"
+        },
+        {
+          "value": "0",
+          "label": "CVs read by hand"
+        },
+        {
+          "value": "24/7",
+          "label": "AI interviews, nothing to schedule"
+        },
+        {
+          "value": "100%",
+          "label": "of advancements approved by a person"
+        }
+      ],
+      "why": {
+        "eyebrow": "Why MeritHyre",
+        "title": "Six reasons teams switch to MeritHyre.",
+        "body": "AI-native from day one, not AI added to an old ATS. Here's what that means for your desk.",
+        "button": {
+          "text": "See MeritHyre in real time",
+          "href": "https://app.merithyre.ai/"
+        },
+        "items": [
+          {
+            "title": "The whole pipeline, not one step",
+            "body": "Sourcing, screening, ranking, AI interviews and reports run as one system, so nothing waits on a hand-off.",
+            "proof": "6 of 7 stages automated"
+          },
+          {
+            "title": "AI that runs the first-round interview",
+            "body": "Structured voice, video or text interviews at any hour, scored against your rubric on five-level anchors.",
+            "proof": "24/7, nothing to schedule"
+          },
+          {
+            "title": "A person approves every advancement",
+            "body": "AI recommends and your team decides who moves forward. The approval gate is hardcoded.",
+            "proof": "Can't be switched off"
+          },
+          {
+            "title": "Compliance built into the architecture",
+            "body": "Every score is auditable and every threshold is yours. Built for NYC LL144.",
+            "proof": "Permanent audit trail"
+          },
+          {
+            "title": "Works with any tool you already use",
+            "body": "Connects to any ATS, CRM, HRIS, job board or calendar on the market, or runs standalone. No migration project.",
+            "proof": "Live in under a day"
+          },
+          {
+            "title": "Built by recruiters, priced to grow with you",
+            "body": "Designed by a team that ran a staffing agency for 20 years. Pay monthly or save 20% annually, with no per-role fees.",
+            "proof": "From $149/month"
+          }
+        ]
+      }
+    }
+  }
 }

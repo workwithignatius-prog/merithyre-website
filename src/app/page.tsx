@@ -21,6 +21,7 @@ import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 import { graph, organizationId, organizationSchema, webPageSchema, websiteSchema } from "@/lib/schema";
 import { usps } from "@/content/usps";
+import { EditPage } from "@/components/cms/editable";
 
 export const metadata: Metadata = pageMetadata({
   title: "MeritHyre | AI Recruitment Automation Platform",
@@ -28,13 +29,6 @@ export const metadata: Metadata = pageMetadata({
   description: site.description,
   path: "/",
 });
-
-const homeStats = [
-  { value: "Hours", label: "from job post to ranked shortlist" },
-  { value: "0", label: "CVs read by hand" },
-  { value: "24/7", label: "AI interviews, nothing to schedule" },
-  { value: "100%", label: "of advancements approved by a person" },
-];
 
 export default function HomePage() {
   return (
@@ -84,7 +78,8 @@ export default function HomePage() {
           },
         )}
       />
-      <Hero stats={homeStats} />
+      <EditPage path="pages.home" />
+      <Hero />
       <Usp />
       <PipelineSection id="how-it-works" body="From job post to decision-ready report, without a single CV read by hand." />
 
