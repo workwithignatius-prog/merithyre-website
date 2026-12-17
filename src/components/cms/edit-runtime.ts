@@ -25,6 +25,7 @@ let popover: HTMLDivElement;
 let hoverItem: HTMLElement | null = null;
 let applying = false;
 const emTemplates = new WeakMap<Element, Node>();
+const brTemplates = new WeakMap<Element, Node>();
 
 /* ---------- paths ---------- */
 
@@ -85,7 +86,9 @@ function serialize(el: Element): string {
     });
   };
   walk(el);
-  return out.replace(/\*\*/g, "");
+  out = out.replace(/\*\*/g, "");
+  // Soft line breaks are rendered as <br> + space; the space is not part of the text.
+  return el.querySelector("[data-mh-soft]") ? out.replace(/\n /g, "\n") : out;
 }
 
 function setFirstText(node: Node, text: string) {
@@ -105,9 +108,17 @@ function renderRich(el: Element, value: string) {
     if (t) emTemplates.set(el, t.cloneNode(true));
   }
   const template = emTemplates.get(el);
+  if (!brTemplates.has(el)) {
+    const b = el.querySelector("[data-mh-soft]");
+    if (b) brTemplates.set(el, b.cloneNode(true));
+  }
+  const br = brTemplates.get(el);
   const frag = document.createDocumentFragment();
   value.split("\n").forEach((line, li) => {
-    if (li > 0) frag.appendChild(document.createElement("br"));
+    if (li > 0) {
+      frag.appendChild(br ? br.cloneNode(true) : document.createElement("br"));
+      if (br) frag.appendChild(document.createTextNode(" "));
+    }
     line.split(/(\*[^*]+\*)/).forEach((part) => {
       if (part.length > 2 && part.startsWith("*") && part.endsWith("*")) {
         const em = template ? template.cloneNode(true) : document.createElement("em");

@@ -1,4 +1,3 @@
-import { Fragment } from "react";
 import { Check, X } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 import { Label, SectionHeading } from "@/components/ui/section-heading";
@@ -13,29 +12,9 @@ import { SegmentVisual } from "./segment-visual";
 import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbSchema, graph, organizationId, webPageSchema } from "@/lib/schema";
 import { cmsSeo } from "@/lib/metadata";
-import { EditPage, Text, edItem, edList, edRich, items, link, text } from "@/components/cms/editable";
+import { EditPage, Text, edItem, edList, items, link } from "@/components/cms/editable";
 
 type Problem = { before: string; beforeBody: string; after: string; afterBody: string };
-
-/** Rich title whose line breaks only apply from the sm breakpoint up (one flowing line on phones). */
-function SoftBreaks({ path }: { path: string }) {
-  return (
-    <span {...edRich(path)}>
-      {text(path)
-        .split("\n")
-        .map((line, i) => (
-          <Fragment key={i}>
-            {i > 0 && (
-              <>
-                <br className="hidden sm:inline" />{" "}
-              </>
-            )}
-            {line}
-          </Fragment>
-        ))}
-    </span>
-  );
-}
 
 export function SolutionPage({ segment }: { segment: Segment }) {
   const p = segment.path;
@@ -141,7 +120,7 @@ export function SolutionPage({ segment }: { segment: Segment }) {
                 <Text path={`${p}.others.eyebrow`} />
               </Label>
               <h2 className="mt-3 font-display text-[clamp(2.1rem,4.4vw,3.4rem)] font-bold leading-[1.02] tracking-[-0.035em] text-fg">
-                <SoftBreaks path={`${p}.others.title`} />
+                <Text rich soft path={`${p}.others.title`} />
               </h2>
             </div>
           </div>

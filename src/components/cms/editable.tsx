@@ -57,13 +57,21 @@ export function link(path: string) {
  * Light formatting the team can use: *words between stars* get the highlight (the hand-drawn
  * underline by default), and a new line becomes a line break.
  */
-export function Rich({ value, em }: { value: string; em?: (t: string) => ReactNode }) {
+export function Rich({ value, em, soft }: { value: string; em?: (t: string) => ReactNode; soft?: boolean }) {
   const lines = value.split("\n");
   return (
     <>
       {lines.map((line, li) => (
         <Fragment key={li}>
-          {li > 0 && <br />}
+          {li > 0 &&
+            (soft ? (
+              // Line break from the sm breakpoint up; one flowing line on phones.
+              <>
+                <br className="hidden sm:inline" data-mh-soft="" />{" "}
+              </>
+            ) : (
+              <br />
+            ))}
           {line.split(/(\*[^*]+\*)/).map((part, pi) =>
             part.length > 2 && part.startsWith("*") && part.endsWith("*") ? (
               <span key={pi} data-mh-em="">
@@ -85,16 +93,18 @@ type TextProps = {
   /** Allow *highlight* and line breaks. */
   rich?: boolean;
   em?: (t: string) => ReactNode;
+  /** With rich: new lines only break from the sm breakpoint up. */
+  soft?: boolean;
   className?: string;
   id?: string;
 };
 
 /** One editable piece of text. */
-export function Text({ path, as: Tag = "span", rich, em, ...rest }: TextProps) {
+export function Text({ path, as: Tag = "span", rich, em, soft, ...rest }: TextProps) {
   const value = text(path);
   return (
     <Tag {...rest} {...(rich ? edRich(path) : edText(path))}>
-      {rich ? <Rich value={value} em={em} /> : value}
+      {rich ? <Rich value={value} em={em} soft={soft} /> : value}
     </Tag>
   );
 }

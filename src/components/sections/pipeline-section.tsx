@@ -1,8 +1,7 @@
-import { Fragment } from "react";
 import { OvernightChips } from "@/components/sections/heading-chips";
 import { PipelineTrack } from "@/components/sections/pipeline-track";
 import { Label } from "@/components/ui/section-heading";
-import { Rich, Text, edRich, has, text } from "@/components/cms/editable";
+import { Text, has } from "@/components/cms/editable";
 
 /**
  * "How it works": the 7-stage pipeline presented on its own lit stage.
@@ -30,19 +29,7 @@ export function PipelineSection({ id, path = "shared.pipeline" }: { id?: string;
               <Label>
                 <Text path={`${path}.eyebrow`} />
               </Label>
-              <h2
-                {...edRich(title)}
-                className="mt-3 font-display text-[clamp(2.1rem,4.4vw,3.4rem)] font-bold leading-[1.02] tracking-[-0.035em] text-fg"
-              >
-                {text(title)
-                  .split("\n")
-                  .map((line, i) => (
-                    <Fragment key={i}>
-                      {i > 0 && <br className="hidden sm:inline" />}
-                      <Rich value={line} />
-                    </Fragment>
-                  ))}
-              </h2>
+              <Text as="h2" rich soft path={title} className="mt-3 font-display text-[clamp(2.1rem,4.4vw,3.4rem)] font-bold leading-[1.02] tracking-[-0.035em] text-fg" />
               {has(`${path}.body`) && (
                 <p className="mt-5 text-[17px] leading-relaxed sm:text-lg text-muted mx-auto max-w-2xl">
                   <Text path={`${path}.body`} />

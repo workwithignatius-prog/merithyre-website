@@ -183,7 +183,7 @@
     },
     "pipeline": {
       "eyebrow": "How it works",
-      "title": "Seven stages. AI runs six.\n You make the call.",
+      "title": "Seven stages. AI runs six.\nYou make the call.",
       "legend": {
         "ai": "Run by AI",
         "human": "Your decision"
@@ -253,7 +253,7 @@
     },
     "compliance": {
       "eyebrow": "Trust & compliance",
-      "title": "Compliance isn't a feature.\n It's the architecture.",
+      "title": "Compliance isn't a feature.\nIt's the architecture.",
       "body": "Every score is auditable, every threshold is set by your team, and every advancement is approved by a person.",
       "regulations": [
         {
@@ -608,7 +608,7 @@
       },
       "pipeline": {
         "eyebrow": "How it works",
-        "title": "Seven stages. AI runs six.\n You make the call.",
+        "title": "Seven stages. AI runs six.\nYou make the call.",
         "body": "From job post to decision-ready report, without a single CV read by hand."
       },
       "features": {

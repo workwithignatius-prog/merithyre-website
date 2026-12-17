@@ -1,8 +1,7 @@
-import { Fragment } from "react";
 import { Download, History, ShieldCheck } from "lucide-react";
 import { Label } from "@/components/ui/section-heading";
 import { Glow } from "@/components/ui/decor";
-import { Rich, Text, edItem, edList, edRich, items, text } from "@/components/cms/editable";
+import { Text, edItem, edList, items } from "@/components/cms/editable";
 import { cn } from "@/lib/cn";
 
 const P = "shared.compliance";
@@ -72,19 +71,7 @@ export function Compliance() {
             <Text path={`${P}.eyebrow`} />
           </Label>
           {/* line breaks only apply from sm up */}
-          <h2
-            {...edRich(`${P}.title`)}
-            className="mt-3 font-display text-[clamp(2.1rem,4.4vw,3.4rem)] font-bold leading-[1.02] tracking-[-0.035em] text-fg"
-          >
-            {text(`${P}.title`)
-              .split("\n")
-              .map((line, i) => (
-                <Fragment key={i}>
-                  {i > 0 && <br className="hidden sm:inline" />}
-                  <Rich value={line} />
-                </Fragment>
-              ))}
-          </h2>
+          <Text as="h2" rich soft path={`${P}.title`} className="mt-3 font-display text-[clamp(2.1rem,4.4vw,3.4rem)] font-bold leading-[1.02] tracking-[-0.035em] text-fg" />
           <Text as="p" path={`${P}.body`} className="mt-5 max-w-xl text-[17px] leading-relaxed text-muted sm:text-lg" />
           <ul className={cn("mt-10 grid gap-2.5", regulations.length > 1 ? "sm:grid-cols-2" : "max-w-md")} {...edList(`${P}.regulations`)}>
             {regulations.map(([, i, p]) => (
