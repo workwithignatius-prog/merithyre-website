@@ -1,6 +1,6 @@
 import { Bot, MessageSquareText, Phone, Video, type LucideIcon } from "lucide-react";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { Text, edItem, edList, edText, items, text } from "@/components/cms/editable";
+import { Text, edItem, edList, edText, items } from "@/components/cms/editable";
 
 const icons: LucideIcon[] = [Phone, MessageSquareText, Bot, Video];
 
@@ -10,9 +10,9 @@ const HEADING = "pages.pricing.addOns";
 /** Monthly add-ons, bought in the app on top of any plan. Heading at pages.pricing.addOns, add-ons at pricing.addOns. */
 export function AddOns() {
   return (
-    <section aria-label={text(`${HEADING}.title`).replace(/\*/g, "").replace(/\n/g, " ")} className="px-5 py-14 sm:px-6 sm:py-20">
+    <section aria-labelledby="add-ons-title" className="px-5 py-14 sm:px-6 sm:py-20">
       <div className="mx-auto max-w-[1180px]">
-        <SectionHeading path={HEADING} />
+        <SectionHeading path={HEADING} titleId="add-ons-title" />
         <ul className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4" {...edList(LIST)}>
           {items<{ name: string; detail: string; price: number }>(LIST).map(([a, i, p]) => {
             const Icon = icons[i % icons.length];

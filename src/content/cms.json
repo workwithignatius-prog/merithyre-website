@@ -774,18 +774,6 @@
         "eyebrow": "FAQ",
         "title": "Pricing questions, answered.",
         "body": "Anything else? We're a small team and we reply within one business day."
-      },
-      "cta": {
-        "title": "Make the decision.\nNot the process.",
-        "body": "See MeritHyre run one of your real roles in a 30-minute live demo. No setup. No commitment.",
-        "primary": {
-          "text": "Book a demo",
-          "href": "/contact-us/?topic=demo"
-        },
-        "secondary": {
-          "text": "See pricing",
-          "href": "/pricing/"
-        }
       }
     },
     "startFreeTrial": {

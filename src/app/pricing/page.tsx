@@ -122,7 +122,7 @@ export default function PricingPage() {
         </div>
       </section>
 
-      <CtaBand path={`${P}.cta`} />
+      <CtaBand />
     </>
   );
 }

@@ -19,9 +19,11 @@ type Props = {
   /** "light" for headings on paper sections. */
   tone?: "dark" | "light";
   className?: string;
+  /** id for the <h2>, for aria-labelledby. */
+  titleId?: string;
 };
 
-export function SectionHeading({ path, eyebrow, title, body, align = "center", decor, tone = "dark", className }: Props) {
+export function SectionHeading({ path, eyebrow, title, body, align = "center", decor, tone = "dark", className, titleId }: Props) {
   const light = tone === "light";
   const eyebrowNode = path && has(`${path}.eyebrow`) ? <Text path={`${path}.eyebrow`} /> : eyebrow;
   const titleNode = path ? <Text path={`${path}.title`} rich /> : title;
@@ -32,6 +34,7 @@ export function SectionHeading({ path, eyebrow, title, body, align = "center", d
       <div className={cn("reveal max-w-3xl", align === "center" && "mx-auto text-center")}>
         {eyebrowNode && <Label className={light ? "text-mh-700" : undefined}>{eyebrowNode}</Label>}
         <h2
+          id={titleId}
           className={cn(
             "mt-3 font-display text-[clamp(2.1rem,4.4vw,3.4rem)] font-bold leading-[1.02] tracking-[-0.035em]",
             light ? "text-ink" : "text-fg",
