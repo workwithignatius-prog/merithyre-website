@@ -359,11 +359,12 @@ const CHROME_CSS = `
          border-radius: 14px; background: #fff; color: #111; box-shadow: 0 20px 50px rgba(0,0,0,.45); }
   .pop h3 { margin: 0 0 12px; font-size: 15px; }
   .pop label { display: block; margin: 10px 0 4px; font-size: 12.5px; font-weight: 600; color: #333; }
-  .pop input { width: 100%; padding: 8px 10px; font-size: 14px; border: 1px solid #c9ccd1; border-radius: 8px; }
+  .pop input { width: 100%; box-sizing: border-box; padding: 8px 10px; font: inherit; font-size: 14px; border: 1px solid #c9ccd1; border-radius: 8px; background: #fff; color: #111; color-scheme: light; }
+  .pop input::selection { background: #bdf3da; color: #111; }
   .pop input:focus { outline: 2px solid #34e39c; border-color: #1fae74; }
   .pop .hint { margin: 4px 0 0; font-size: 12px; color: #666; }
   .pop .row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; }
-  .pop button { cursor: pointer; font-size: 13.5px; padding: 8px 14px; border-radius: 8px; border: 1px solid #c9ccd1; background: #fff; }
+  .pop button { cursor: pointer; font-size: 13.5px; padding: 8px 14px; border-radius: 8px; border: 1px solid #c9ccd1; background: #fff; color: #111; font-family: inherit; }
   .pop button.primary { background: #111; color: #fff; border-color: #111; }
   .toast { position: fixed; z-index: 2147483647; left: 50%; bottom: 24px; transform: translateX(-50%); padding: 10px 16px;
            border-radius: 10px; background: #111214; color: #fff; font-size: 13.5px; box-shadow: 0 8px 24px rgba(0,0,0,.45); display: none; }

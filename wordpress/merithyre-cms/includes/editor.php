@@ -15,7 +15,6 @@ function mh_editor_pages() {
 		array(
 			array( '/', 'Home' ),
 			array( '/pricing/', 'Pricing' ),
-			array( '/start-free-trial/', 'Free trial' ),
 			array( '/staffing/', 'Solutions: Staffing agencies' ),
 			array( '/enterprise/', 'Solutions: Enterprise' ),
 			array( '/smbs-midmarket/', 'Solutions: SMBs and mid-market' ),

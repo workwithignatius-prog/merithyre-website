@@ -17,7 +17,7 @@ and there is nothing extra to pay for.
 Log in and click **Edit website** (top of the left menu). The real website opens inside
 WordPress, looking exactly as visitors see it.
 
-1. **Pick a page** from the menu at the top (Home, Pricing, Free trial, the four solution
+1. **Pick a page** from the menu at the top (Home, Pricing, the four solution
    pages, About, Contact, Blog). You can also click a link on the page to go there.
 2. **Change text:** click any heading, sentence or number and type. Press **Enter** to finish
    (or just click somewhere else), **Esc** to cancel. In headings, put stars around words to give

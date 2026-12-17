@@ -387,7 +387,7 @@
       ['contact', 'socials', 'announcement', 'leadPopup', 'description'].forEach(function (k) { if (k in s) wrap.append(field('settings.' + k, k, s[k])); });
       Object.keys(s).forEach(function (k) { if (['contact', 'socials', 'announcement', 'leadPopup', 'description'].indexOf(k) < 0 && !HIDDEN[k]) wrap.append(field('settings.' + k, k, s[k])); });
       if (state.draft.pricing && canEdit('pricing')) {
-        wrap.append(h('p', { className: 'mh-intro', text: 'Prices are changed on the Pricing page: click a price, or hover a plan and press Details.' }));
+        wrap.append(h('p', { className: 'mh-intro', text: 'Prices are changed on the Pricing page: click a price, plan name or feature and type.' }));
       }
       return wrap;
     });
