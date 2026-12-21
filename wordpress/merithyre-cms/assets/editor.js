@@ -234,7 +234,7 @@
     author: 'Name and role', company: 'Company (leave empty for none)', description: 'Description in Google and when shared',
     phone: 'Phone', email: 'Email', address: 'Address', linkedin: 'LinkedIn', x: 'X (Twitter)', facebook: 'Facebook', youtube: 'YouTube',
     announcement: 'Announcement bar (scrolls at the very top)', leadPopup: 'Pop-up asking for contact details', enabled: 'Show the pop-up',
-    delaySeconds: 'Seconds before it appears', reopenSeconds: 'Seconds before it comes back after being closed', button: 'Button',
+    delaySeconds: 'Seconds before it first appears', reopenSeconds: 'Seconds before it comes back the 2nd time', lastReopenSeconds: 'Seconds before it comes back the 3rd (last) time', button: 'Button',
     perks: 'Ticks under the form', thanks: 'Message after sending', contact: 'Contact details', socials: 'Social media links',
     seo: 'Search and sharing', primary: 'Main button', secondary: 'Second button', items: 'Items', proof: 'Small tag',
     trialCredit: 'Free credit for new accounts ($)', trialFeatures: 'What the free trial includes', plans: 'Plans', enterprise: 'Enterprise',

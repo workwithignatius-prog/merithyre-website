@@ -12,10 +12,11 @@ import { edItem, edList, edText } from "@/components/cms/editable";
 const P = "settings.leadPopup";
 
 /*
- * Lead capture pop-up (copy and timing edited in WordPress, Website screen). Opens 7 seconds into a visit (counted from the first page,
- * so moving between pages doesn't restart the clock). Closing it without sending
- * brings it back 15 seconds later (also across pages and later visits); sending the
- * form keeps it away for good. Not shown on the
+ * Lead capture pop-up (copy and timing edited in WordPress, Edit website > Site settings).
+ * Shows at most 3 times per visitor: 5 seconds into the first visit (counted from the first
+ * page, so moving between pages doesn't restart the clock), then 10 seconds after it is closed,
+ * then 20 seconds after it is closed again (also across pages and later visits). After the
+ * third close, or once the form is sent, it stays away for good. Not shown on the
  * contact page, and it waits while another dialog (the product film) is open.
  * Leads go to Zoho CRM like the contact form (src/lib/leads.ts), tagged "Website pop-up".
  * Add ?lead-popup to any URL to see it after 1 second (for checking the design).
@@ -46,7 +47,10 @@ const write = (k: string, v: string, s: Storage | undefined) => {
   }
 };
 
-function stored(): { state?: string; at?: number } {
+/** Most times it is shown to one visitor. */
+const MAX_SHOWS = 3;
+
+function stored(): { state?: string; at?: number; shows?: number } {
   try {
     return JSON.parse(read(STORE, globalThis.localStorage) ?? "{}") ?? {};
   } catch {
@@ -54,13 +58,19 @@ function stored(): { state?: string; at?: number } {
   }
 }
 
-/** Sent: never show again. */
-const suppressed = () => stored().state === "sent";
+/** How many times this visitor has seen it (an older record without a count means once). */
+function shows() {
+  const { state, shows: n } = stored();
+  return typeof n === "number" ? n : state === "dismissed" ? 1 : 0;
+}
 
-/** When it was last closed without sending (0 if never), so it can come back 15 s later. */
+/** Sent, or already shown 3 times: never show again. */
+const suppressed = () => stored().state === "sent" || shows() >= MAX_SHOWS;
+
+/** When it was last shown or closed without sending (0 if never). The next showing counts from here. */
 function dismissedAt() {
   const { state, at } = stored();
-  return state === "dismissed" && typeof at === "number" ? at : 0;
+  return (state === "dismissed" || state === "shown") && typeof at === "number" ? at : 0;
 }
 
 const inputCls =
@@ -75,7 +85,9 @@ const fields = [
 
 export function LeadPopup({ copy }: { copy: LeadPopupCopy }) {
   const DELAY_MS = copy.delaySeconds * 1000;
+  // Wait before the 2nd and the 3rd showing.
   const REOPEN_MS = copy.reopenSeconds * 1000;
+  const LAST_REOPEN_MS = copy.lastReopenSeconds * 1000;
   const perks = copy.perks;
   const pathname = usePathname();
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -111,21 +123,23 @@ export function LeadPopup({ copy }: { copy: LeadPopupCopy }) {
         return;
       }
       shownRef.current = true;
+      if (!preview) write(STORE, JSON.stringify({ state: "shown", at: Date.now(), shows: shows() + 1 }), globalThis.localStorage);
       d.showModal();
       // Start on the heading, so screen readers read it and no button shows a focus ring.
       d.querySelector<HTMLElement>("#lead-popup-title")?.focus();
       (window as { dataLayer?: object[] }).dataLayer?.push({ event: "lead_popup_shown" });
     };
-    const openAt = Math.max(start + DELAY_MS, dismissedAt() + REOPEN_MS);
+    const seen = shows();
+    const openAt = seen === 0 ? start + DELAY_MS : dismissedAt() + (seen === 1 ? REOPEN_MS : LAST_REOPEN_MS);
     timer = setTimeout(tryOpen, preview && round === 0 ? 1000 : Math.max(0, openAt - Date.now()));
     return () => clearTimeout(timer);
-  }, [pathname, round, DELAY_MS, REOPEN_MS]);
+  }, [pathname, round, DELAY_MS, REOPEN_MS, LAST_REOPEN_MS]);
 
   const close = () => dialogRef.current?.close();
   const onClose = () => {
-    if (status === "sent" || suppressed()) return;
-    // Not sent: remember when, and come back in 15 seconds.
-    write(STORE, JSON.stringify({ state: "dismissed", at: Date.now() }), globalThis.localStorage);
+    if (status === "sent" || stored().state === "sent") return;
+    // Not sent: remember when, so it can come back (until it has been shown 3 times).
+    write(STORE, JSON.stringify({ state: "dismissed", at: Date.now(), shows: shows() }), globalThis.localStorage);
     setErrors({});
     shownRef.current = false;
     setRound((r) => r + 1);

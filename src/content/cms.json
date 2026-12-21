@@ -39,8 +39,9 @@
     ],
     "leadPopup": {
       "enabled": true,
-      "delaySeconds": 7,
-      "reopenSeconds": 15,
+      "delaySeconds": 5,
+      "reopenSeconds": 10,
+      "lastReopenSeconds": 20,
       "eyebrow": "Hiring for a role right now?",
       "title": "See MeritHyre run one of your real roles.",
       "body": "Leave your details and we'll set up a 30-minute live demo on a role you're hiring for.",

@@ -30,6 +30,7 @@ export type CmsContent = {
       enabled: boolean;
       delaySeconds: number;
       reopenSeconds: number;
+      lastReopenSeconds: number;
       eyebrow: string;
       title: string;
       body: string;
