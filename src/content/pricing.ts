@@ -24,15 +24,13 @@ type Pricing = Omit<CmsContent["pricing"], "plans" | "enterprise"> & {
     fromLabel: string;
     terms: string;
     cta: CmsLink;
+    quoteNote: string;
   };
+  /** The free trial every self-serve plan starts with (shown above the plans). */
   trial: {
     name: string;
     tag: string;
     blurb: string;
-    price: string;
-    unit: string;
-    meterLabel: string;
-    meterNote: string;
     cta: CmsLink;
   };
   notes: string[];
@@ -43,12 +41,11 @@ const pricing = cms.pricing as Pricing;
 /** Free credit every new account gets to try MeritHyre. */
 export const trialCredit = pricing.trialCredit;
 
-/** The free trial: credit to spend on any feature. */
+/** The free trial every self-serve plan starts with: credit to spend on any feature. */
 export const trialPlan = {
   name: pricing.trial.name,
   price: 0,
   credit: trialCredit,
-  unit: pricing.trial.unit,
   blurb: pricing.trial.blurb,
   cta: pricing.trial.cta.text,
   href: pricing.trial.cta.href,
@@ -98,6 +95,21 @@ export function planForUsers(users: number) {
 }
 
 export const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
+
+/**
+ * A plan's "Start free trial" address: the sign-up link with the chosen plan and billing, so the
+ * app can put the account on that plan when the trial ends (?plan=growth&billing=annual).
+ */
+export function trialHref(href: string, plan: PaidPlan["id"], billing: Billing) {
+  try {
+    const url = new URL(href);
+    url.searchParams.set("plan", plan);
+    url.searchParams.set("billing", billing);
+    return url.toString();
+  } catch {
+    return href; // not a full address (edited to a page on this site): leave it as it is
+  }
+}
 
 /** Icons for the "every plan" grid (cms.json pages.pricing.everyPlan.items[].icon). */
 export const includedIcons: Record<string, LucideIcon> = {

@@ -4,13 +4,16 @@ import { useState } from "react";
 import { Building2, Check, Gift, Sparkles } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 import { Text, edItem, edList, edText, items, link, text } from "@/components/cms/editable";
-import { enterprisePlan, paidPlans, planForUsers, trialPlan, usd, type Billing, type PaidPlan } from "@/content/pricing";
+import { enterprisePlan, paidPlans, planForUsers, trialHref, trialPlan, usd, type Billing, type PaidPlan } from "@/content/pricing";
 import { cn } from "@/lib/cn";
 
 /*
- * The pricing block on /pricing/: a Monthly / Annual switch, the free trial and the three
- * self-serve plans, then Enterprise beside the "How many recruiters on your desk?" slider.
- * The slider recommends the smallest plan that fits and highlights its card.
+ * The pricing block on /pricing/: a Monthly / Annual switch, the free trial note, the four tiers
+ * (Starter, Growth, Scale, Enterprise), then the "How many recruiters on your desk?" slider.
+ * Every self-serve plan starts with the free trial: its "Start free trial" button opens sign-up
+ * with that plan and billing (?plan=&billing=), so the account carries on with the plan the
+ * visitor picked. Enterprise asks for a quote. The slider recommends the smallest plan that fits
+ * and highlights its card.
  *
  * All copy comes from cms.json `pricing` (plans, prices and labels). Prices shown as entered are
  * editable; computed ones (yearly totals, savings, price per recruiter) follow the plan prices.
@@ -135,52 +138,35 @@ function PlanCard({ plan, billing, fits }: { plan: PaidPlan; billing: Billing; f
           </>
         )}
       </p>
-      <ButtonLink {...link(`${plan.path}.cta`)} variant={plan.featured ? "primary" : "secondary"} className="mt-6 w-full" arrow={plan.featured} />
+      <ButtonLink {...link(`${plan.path}.cta`)} href={trialHref(plan.cta.href, plan.id, billing)} variant="sun" className="mt-6 w-full" arrow />
+      <p className="mt-2.5 text-center text-[12.5px] text-muted">
+        <Usd path={`${P}.trialCredit`} value={trialPlan.credit} /> <Text path={`${P}.labels.trialThen`} /> {usd(price)}{" "}
+        <Text path={`${P}.labels.perMonth`} />
+      </p>
       <FeatureList path={`${plan.path}.features`} />
     </article>
   );
 }
 
-/** The free trial: a lit card with a credit meter, so "$10 to spend" reads at a glance. */
-function TrialCard() {
+/** "Free trial on every plan": one lit strip above the tiers instead of a separate trial plan. */
+function TrialStrip() {
   const T = `${P}.trial`;
   return (
-    <article className="group relative flex flex-col rounded-[22px] border border-sun-300/40 p-7 shadow-[0_40px_90px_-50px_rgb(0_0_0/0.9)] transition-[translate,border-color] duration-300 hover:-translate-y-1 hover:border-sun-300/70 sm:p-8">
-      <span {...edText(`${T}.tag`)} className="absolute -top-3 left-7 z-10 rotate-[-3deg] rounded-md bg-sun-400 px-2.5 py-1 text-[11px] font-bold text-[#2a1a02]">
-        {text(`${T}.tag`)}
+    <div className="relative mt-10 flex flex-col items-start gap-4 overflow-hidden rounded-[22px] border border-sun-300/40 px-6 py-5 sm:flex-row sm:items-center sm:px-7">
+      <div aria-hidden className="bg-backdrop absolute inset-0 opacity-90" />
+      <div aria-hidden className="absolute inset-0 bg-[linear-gradient(90deg,rgb(9_9_10/0.78),rgb(9_9_10/0.5))]" />
+      <span aria-hidden className="relative grid size-11 shrink-0 place-items-center rounded-xl bg-sun-400 text-[#2a1a02]">
+        <Gift className="size-5" />
       </span>
-      <div aria-hidden className="bg-backdrop absolute inset-0 rounded-[22px] opacity-90" />
-      <div aria-hidden className="absolute inset-0 rounded-[22px] bg-[linear-gradient(180deg,rgb(9_9_10/0.35),rgb(9_9_10/0.82)_55%)]" />
-      <div className="relative flex flex-1 flex-col">
-        <h2 className="flex items-center gap-2 text-lg font-semibold tracking-[-0.02em] text-white">
-          <Gift aria-hidden className="size-[18px] text-sun-300" />
-          <Text path={`${T}.name`} />
-        </h2>
-        <Text as="p" path={`${T}.blurb`} className="mt-2 min-h-[44px] text-[14.5px] leading-relaxed text-white/80" />
-        <p className="mt-5 flex items-baseline gap-1">
-          <Text path={`${T}.price`} className="text-[46px] font-semibold leading-none tracking-[-0.05em] text-white" />
-          <Text path={`${T}.unit`} className="text-sm text-white/75" />
-        </p>
-        <div aria-hidden className="mt-3 rounded-xl border border-white/15 bg-black/30 p-3 backdrop-blur-sm transition-colors duration-300 group-hover:border-mh-400/40">
-          <span className="flex items-baseline justify-between text-[12px] text-white/75">
-            <Text path={`${T}.meterLabel`} />
-            <span className="font-semibold tabular-nums text-sun-200">
-              <Usd path={`${P}.trialCredit`} value={trialPlan.credit} />
-              .00
-            </span>
-          </span>
-          <span className="mt-2 block h-1.5 overflow-hidden rounded-full bg-white/10">
-            <span className="block h-full w-full origin-left rounded-full bg-[linear-gradient(90deg,var(--color-mh-400),var(--color-sun-400))] transition-transform duration-700 ease-out group-hover:scale-x-[0.82]" />
-          </span>
-          <Text path={`${T}.meterNote`} className="mt-2 block text-[11px] leading-snug text-white/60" />
-        </div>
-        <ButtonLink {...link(`${T}.cta`)} variant="sun" className="mt-6 w-full" arrow />
-        <FeatureList path={`${P}.trialFeatures`} className="border-white/15" />
-      </div>
-    </article>
+      <p className="relative text-[15px] leading-relaxed text-white/85">
+        <Text path={`${T}.tag`} className="mr-2 font-semibold text-white" />
+        <Text path={`${T}.blurb`} />
+      </p>
+    </div>
   );
 }
 
+/** Enterprise, the last tier: same card as the plans, with a quote instead of a trial. */
 function EnterpriseCard({ fits }: { fits: boolean }) {
   const E = `${P}.enterprise`;
   return (
@@ -191,32 +177,18 @@ function EnterpriseCard({ fits }: { fits: boolean }) {
       )}
     >
       {fits && <FitsBadge className="absolute -top-3 left-7 rotate-[2deg] rounded-md bg-white px-2.5 py-1 text-[11px] font-bold text-[#0b0b0c]" />}
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <h2 className="flex items-center gap-2 text-lg font-semibold tracking-[-0.02em] text-fg">
-            <Building2 aria-hidden className="size-[18px] text-mh-300" />
-            <Text path={`${E}.name`} />
-          </h2>
-          <Text as="p" path={`${E}.blurb`} className="mt-2 text-[14.5px] leading-relaxed text-muted" />
-        </div>
-        <p className="text-right">
-          <Text path={`${E}.priceLabel`} className="block text-[40px] font-semibold leading-none tracking-[-0.05em] text-fg" />
-          <span className="mt-1.5 block text-[13px] text-muted">
-            <Text path={`${E}.fromLabel`} /> <Usd path={`${E}.from`} value={enterprisePlan.from} /> <Text path={`${E}.terms`} />
-          </span>
-        </p>
-      </div>
-      <ul className="mt-7 grid gap-x-6 gap-y-3 border-t border-white/[0.07] pt-6 sm:grid-cols-2" {...edList(`${E}.features`)}>
-        {items<string>(`${E}.features`).map(([, i, p]) => (
-          <li key={i} {...edItem(i)} className="flex gap-3 text-[14.5px] leading-snug text-fg/90">
-            <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-mh-400" />
-            <Text path={p} />
-          </li>
-        ))}
-      </ul>
-      <div className="mt-auto pt-7">
-        <ButtonLink {...link(`${E}.cta`)} variant="primary" className="w-full sm:w-fit" arrow />
-      </div>
+      <h2 className="flex items-center gap-2 text-lg font-semibold tracking-[-0.02em] text-fg">
+        <Building2 aria-hidden className="size-[18px] text-mh-300" />
+        <Text path={`${E}.name`} />
+      </h2>
+      <Text as="p" path={`${E}.blurb`} className="mt-2 min-h-[44px] text-[14.5px] leading-relaxed text-muted" />
+      <Text as="p" path={`${E}.priceLabel`} className="mt-5 text-[46px] font-semibold leading-none tracking-[-0.05em] text-fg" />
+      <p className="mt-2 min-h-[40px] text-[13px] leading-snug text-muted">
+        <Text path={`${E}.fromLabel`} /> <Usd path={`${E}.from`} value={enterprisePlan.from} /> <Text path={`${E}.terms`} />
+      </p>
+      <ButtonLink {...link(`${E}.cta`)} variant="primary" className="mt-6 w-full" arrow />
+      <Text as="p" path={`${E}.quoteNote`} className="mt-2.5 text-center text-[12.5px] text-muted" />
+      <FeatureList path={`${E}.features`} />
     </article>
   );
 }
@@ -235,26 +207,27 @@ function DeskSlider({ seats, onSeats, billing }: { seats: number; onSeats: (n: n
   const perSeat = plan ? Math.round(plan[billing] / seats) : null;
   const recommended = `${plan ? plan.path : `${P}.enterprise`}.name`;
   return (
-    <div className="flex flex-col rounded-[22px] border border-white/[0.14] bg-[#0e100f]/85 p-7 shadow-[0_40px_90px_-50px_rgb(0_0_0/0.9)] backdrop-blur-md sm:p-8">
-      <label htmlFor="seats" {...edText(`${S}.question`)} className="text-lg font-semibold tracking-[-0.02em] text-fg">
-        {text(`${S}.question`)}
-      </label>
-      <div className="mt-6 flex items-center gap-4">
-        <input
-          id="seats"
-          type="range"
-          min={1}
-          max={MAX}
-          value={seats}
-          onChange={(e) => onSeats(Number(e.target.value))}
-          aria-describedby="seat-total"
-          aria-valuetext={seats >= MAX ? `${MAX} or more recruiters` : `${seats} recruiter${seats === 1 ? "" : "s"}`}
-          className="h-2 flex-1 cursor-pointer appearance-none rounded-full accent-mh-400 [&::-moz-range-thumb]:size-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-mh-400 [&::-moz-range-thumb]:bg-canvas [&::-webkit-slider-thumb]:size-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-mh-400 [&::-webkit-slider-thumb]:bg-canvas"
-          style={{ background: `linear-gradient(90deg, #34e39c ${pct}%, rgb(255 255 255 / 0.1) ${pct}%)` }}
-        />
-        <output htmlFor="seats" className="grid h-10 min-w-12 place-items-center rounded-xl border border-white/10 bg-white/[0.04] px-3 text-base font-semibold tabular-nums text-fg">
-          {seats >= MAX ? `${MAX}+` : seats}
-        </output>
+    <div className="grid grid-cols-1 gap-x-12 rounded-[22px] border border-white/[0.14] bg-[#0e100f]/85 p-7 shadow-[0_40px_90px_-50px_rgb(0_0_0/0.9)] backdrop-blur-md sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:items-center">
+      <div>
+        <label htmlFor="seats" {...edText(`${S}.question`)} className="text-lg font-semibold tracking-[-0.02em] text-fg">
+          {text(`${S}.question`)}
+        </label>
+        <div className="mt-6 flex items-center gap-4">
+          <input
+            id="seats"
+            type="range"
+            min={1}
+            max={MAX}
+            value={seats}
+            onChange={(e) => onSeats(Number(e.target.value))}
+            aria-describedby="seat-total"
+            aria-valuetext={seats >= MAX ? `${MAX} or more recruiters` : `${seats} recruiter${seats === 1 ? "" : "s"}`}
+            className="h-2 flex-1 cursor-pointer appearance-none rounded-full accent-mh-400 [&::-moz-range-thumb]:size-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-mh-400 [&::-moz-range-thumb]:bg-canvas [&::-webkit-slider-thumb]:size-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-mh-400 [&::-webkit-slider-thumb]:bg-canvas"
+            style={{ background: `linear-gradient(90deg, #34e39c ${pct}%, rgb(255 255 255 / 0.1) ${pct}%)` }}
+          />
+          <output htmlFor="seats" className="grid h-10 min-w-12 place-items-center rounded-xl border border-white/10 bg-white/[0.04] px-3 text-base font-semibold tabular-nums text-fg">
+            {seats >= MAX ? `${MAX}+` : seats}
+          </output>
       </div>
       <ol aria-hidden className="mt-4 grid grid-cols-4 gap-1.5 text-center text-[11px]">
         {tiers.map((t) => (
@@ -272,43 +245,46 @@ function DeskSlider({ seats, onSeats, billing }: { seats: number; onSeats: (n: n
           </li>
         ))}
       </ol>
-      <div id="seat-total" aria-live="polite" className="bg-backdrop relative mt-6 overflow-hidden rounded-2xl p-6">
-        <div aria-hidden className="absolute inset-0 bg-black/45" />
-        <p className="relative flex items-center gap-2 text-sm font-medium text-white/85">
-          <Sparkles aria-hidden className="size-4 text-sun-300" />
-          <span>
-            <Text path={`${S}.recommended`} /> <Text key={recommended} path={recommended} />
-          </span>
-        </p>
-        {plan ? (
-          <>
-            <p className="relative mt-2 font-display text-[44px] font-bold leading-none tracking-[-0.04em] tabular-nums text-white">
-              <Usd key={`${plan.path}.${billing}`} path={`${plan.path}.${billing}`} value={plan[billing]} />
-              <Text path={`${P}.labels.perMonth`} className="ml-1 text-base font-medium tracking-normal text-white/75" />
-            </p>
-            <p className="relative mt-2 text-sm text-white/80">
-              <Text key={billing} path={`${S}.${billing === "annual" ? "billedAnnually" : "billedMonthly"}`} /> · <Text path={`${S}.upTo`} />{" "}
-              <span key={plan.path} {...edText(`${plan.path}.users`)}>
-                {plan.users}
-              </span>{" "}
-              <Text path={`${S}.users`} /> · <Text path={`${S}.about`} /> {usd(perSeat ?? 0)} <Text path={`${S}.perRecruiter`} />
-            </p>
-          </>
-        ) : (
-          <>
-            <Text as="p" path={`${P}.enterprise.priceLabel`} className="relative mt-2 font-display text-[44px] font-bold leading-none tracking-[-0.04em] text-white" />
-            <p className="relative mt-2 text-sm text-white/80">
-              <Text path={`${P}.enterprise.fromLabel`} /> <Usd path={`${P}.enterprise.from`} value={enterprisePlan.from} />{" "}
-              <Text path={`${S}.enterpriseNote`} />
-            </p>
-          </>
-        )}
+      </div>
+      <div>
+        <div id="seat-total" aria-live="polite" className="bg-backdrop relative mt-6 overflow-hidden rounded-2xl p-6 lg:mt-0">
+          <div aria-hidden className="absolute inset-0 bg-black/45" />
+          <p className="relative flex items-center gap-2 text-sm font-medium text-white/85">
+            <Sparkles aria-hidden className="size-4 text-sun-300" />
+            <span>
+              <Text path={`${S}.recommended`} /> <Text key={recommended} path={recommended} />
+            </span>
+          </p>
+          {plan ? (
+            <>
+              <p className="relative mt-2 font-display text-[44px] font-bold leading-none tracking-[-0.04em] tabular-nums text-white">
+                <Usd key={`${plan.path}.${billing}`} path={`${plan.path}.${billing}`} value={plan[billing]} />
+                <Text path={`${P}.labels.perMonth`} className="ml-1 text-base font-medium tracking-normal text-white/75" />
+              </p>
+              <p className="relative mt-2 text-sm text-white/80">
+                <Text key={billing} path={`${S}.${billing === "annual" ? "billedAnnually" : "billedMonthly"}`} /> · <Text path={`${S}.upTo`} />{" "}
+                <span key={plan.path} {...edText(`${plan.path}.users`)}>
+                  {plan.users}
+                </span>{" "}
+                <Text path={`${S}.users`} /> · <Text path={`${S}.about`} /> {usd(perSeat ?? 0)} <Text path={`${S}.perRecruiter`} />
+              </p>
+            </>
+          ) : (
+            <>
+              <Text as="p" path={`${P}.enterprise.priceLabel`} className="relative mt-2 font-display text-[44px] font-bold leading-none tracking-[-0.04em] text-white" />
+              <p className="relative mt-2 text-sm text-white/80">
+                <Text path={`${P}.enterprise.fromLabel`} /> <Usd path={`${P}.enterprise.from`} value={enterprisePlan.from} />{" "}
+                <Text path={`${S}.enterpriseNote`} />
+              </p>
+            </>
+          )}
       </div>
       {plan ? (
-        <ButtonLink key="trial" {...link(`${P}.trial.cta`)} variant="sun" className="mt-6 w-full" arrow />
+        <ButtonLink key={plan.path} {...link(`${plan.path}.cta`)} href={trialHref(plan.cta.href, plan.id, billing)} variant="sun" className="mt-6 w-full" arrow />
       ) : (
         <ButtonLink key="enterprise" {...link(`${P}.enterprise.cta`)} variant="primary" className="mt-6 w-full" arrow />
       )}
+      </div>
     </div>
   );
 }
@@ -324,15 +300,16 @@ export function PricingTabs() {
         <BillingSwitch billing={billing} onChange={setBilling} />
       </div>
 
-      <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
-        <TrialCard />
+      <TrialStrip />
+
+      <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
         {paidPlans.map((p) => (
           <PlanCard key={p.id} plan={p} billing={billing} fits={fit === p.id} />
         ))}
+        <EnterpriseCard fits={fit === "enterprise"} />
       </div>
 
-      <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
-        <EnterpriseCard fits={fit === "enterprise"} />
+      <div className="mt-4">
         <DeskSlider seats={seats} onSeats={setSeats} billing={billing} />
       </div>
 

@@ -34,6 +34,8 @@ const copy = get<FormCopy>(F);
  */
 const topics = [
   { value: "demo", crm: "Book a live demo" },
+  { value: "quote", crm: "Enterprise quote" },
+  { value: "quote", crm: "Enterprise quote" },
   { value: "product", crm: "Product question" },
   { value: "pricing", crm: "Pricing" },
   { value: "partnership", crm: "Partnerships" },
@@ -71,7 +73,9 @@ export function ContactForm() {
     const plan = params.get("plan");
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time sync from the URL after hydration
     if (t && topics.some((x) => x.value === t)) setTopic(t);
-    if (plan && planNames[plan]) setMessage(`I'm interested in the ${planNames[plan]} plan.`);
+    if (plan && planNames[plan]) {
+      setMessage(t === "quote" ? `I'd like a quote for the ${planNames[plan]} plan.` : `I'm interested in the ${planNames[plan]} plan.`);
+    }
   }, []);
 
   // The "Who should I talk to?" cards pick a topic without reloading the page.

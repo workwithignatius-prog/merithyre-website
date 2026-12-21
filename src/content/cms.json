@@ -295,7 +295,7 @@
         "tag": "",
         "featured": false,
         "cta": {
-          "text": "Get started",
+          "text": "Start free trial",
           "href": "https://app.merithyre.ai/"
         }
       },
@@ -319,7 +319,7 @@
           "Priority email support, 24-hour SLA"
         ],
         "cta": {
-          "text": "Get started",
+          "text": "Start free trial",
           "href": "https://app.merithyre.ai/"
         }
       },
@@ -343,7 +343,7 @@
         "tag": "",
         "featured": false,
         "cta": {
-          "text": "Get started",
+          "text": "Start free trial",
           "href": "https://app.merithyre.ai/"
         }
       }
@@ -365,9 +365,10 @@
       "fromLabel": "From",
       "terms": "/ month · annual contract",
       "cta": {
-        "text": "Talk to sales",
-        "href": "/contact-us/?topic=demo&plan=enterprise"
-      }
+        "text": "Get a quote",
+        "href": "/contact-us/?topic=quote&plan=enterprise"
+      },
+      "quoteNote": "We reply within one business day"
     },
     "addOns": [
       {
@@ -394,7 +395,7 @@
     "faqs": [
       {
         "q": "Is there a free trial?",
-        "a": "Yes. Every new account gets $10 in free credit to spend on any feature. Sign up with your work email, click the verification link we send, and your trial is approved automatically."
+        "a": "Yes, on every plan. Pick Starter, Growth or Scale and press Start free trial: you get $10 in free credit to spend on any feature, on your own roles. Sign up with your work email and click the verification link we send, and your trial is approved automatically. When you're ready, you carry on with the plan you picked. Enterprise starts with a quote."
       },
       {
         "q": "How much does annual billing save?",
@@ -426,15 +427,11 @@
       }
     ],
     "trial": {
-      "name": "Free Trial",
-      "tag": "$10 free credit",
-      "blurb": "Get $10 in free credit and spend it on any feature, on your own real roles.",
-      "price": "$0",
-      "unit": "to start",
-      "meterLabel": "Free credit",
-      "meterNote": "Spend it on sourcing, screening or interviews",
+      "name": "Free trial",
+      "tag": "Free trial on every plan",
+      "blurb": "Pick a plan and start with $10 in free credit to try every feature on your own roles. When you're ready, you carry on with the plan you picked.",
       "cta": {
-        "text": "Start a Free Trial",
+        "text": "Start free trial",
         "href": "https://app.merithyre.ai/"
       }
     },
@@ -452,7 +449,8 @@
       "billedMonthly": "Billed monthly, cancel any time",
       "or": "or",
       "billedAnnually": "/ month billed annually",
-      "addOnPeriod": "per month"
+      "addOnPeriod": "per month",
+      "trialThen": "free credit, then"
     },
     "slider": {
       "question": "How many recruiters on your desk?",
@@ -469,7 +467,7 @@
       "Prices in USD",
       "Annual billing saves about 20%",
       "No per-role or per-hire fees",
-      "$10 free credit to start"
+      "Free trial on every plan"
     ]
   },
   "testimonials": [
@@ -1349,6 +1347,7 @@
         "topicLabel": "What can we help with?",
         "topics": {
           "demo": "Book a live demo",
+          "quote": "Get an Enterprise quote",
           "product": "Product question",
           "pricing": "Pricing",
           "partnership": "Partnerships",
